@@ -5231,7 +5231,31 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       d.setDate(d.getDate() - 1);
     }
     return n;
+  }, tmTop2 = function() {
+    const e = $("timeTop");
+    if (e) e.textContent = tmFmt(TM.d[today()], true);
+    const x = $("tmToday");
+    if (x && !$("home").hidden) x.textContent = tmFmt(TM.d[today()]);
+  }, tmRender2 = function() {
+    let box = $("tmBox");
+    const st = document.querySelector("#home .stats");
+    if (!st) return;
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "tmBox";
+      const h = st.previousElementSibling && st.previousElementSibling.classList.contains("h2") ? st.previousElementSibling : st;
+      h.parentNode.insertBefore(box, h);
+    }
+    const d = /* @__PURE__ */ new Date(), days = [];
+    for (let i = 6; i >= 0; i--) {
+      const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i);
+      days.push({ k: dkey(x), l: i ? ["CN", "T2", "T3", "T4", "T5", "T6", "T7"][x.getDay()] + " " + x.getDate() + "/" + (x.getMonth() + 1) : "Hôm nay", s: TM.d[dkey(x)] || 0 });
+    }
+    const t = TM.d[today()] || 0, wk = days.reduce((a, x) => a + x.s, 0), tot = Object.values(TM.d).reduce((a, b) => a + b, 0), mx = Math.max(TMG * 60, ...days.map((x) => x.s));
+    box.innerHTML = '<h2 class="h2">Thời gian học</h2><div class="stats st4"><div class="stat"><small>Hôm nay</small><b id="tmToday">'.concat(tmFmt(t), "</b> <span>/ ").concat(TMG, ' phút</span><div class="mini"><i style="width:').concat(Math.min(100, t / (TMG * 60) * 100), '%"></i></div></div><div class="stat"><small>7 ngày qua</small><b>').concat(tmFmt(wk), '</b></div><div class="stat"><small>Trung bình/ngày</small><b>').concat(tmFmt(wk / 7), '</b></div><div class="stat"><small>Tổng cộng</small><b>').concat(tmFmt(tot), '</b></div></div>\n  <div class="panel" style="margin-top:12px">').concat(days.map((x) => '<div style="display:grid;grid-template-columns:5.5em minmax(0,1fr) 5.5em;align-items:center;gap:10px;margin:6px 0"><small>'.concat(x.l, '</small><div style="height:12px;border-radius:6px;background:var(--line);overflow:hidden"><i style="display:block;height:100%;width:').concat(x.s / mx * 100, "%;background:").concat(x.s >= TMG * 60 ? "var(--ok)" : "var(--blue)", ';border-radius:6px"></i></div><small style="text-align:end">').concat(tmFmt(x.s), "</small></div>")).join(""), '<p class="sub" style="margin:10px 0 0">Chỉ tính khi đang mở trang học trên màn hình. Thoát ra ngoài, chuyển ứng dụng, khoá màn hình hoặc 5 phút không chạm vào trang thì dừng tính.</p></div>');
   }, renderHome2 = function() {
+    tmRender2();
+    tmTop2();
     const t = ST.days[today()] || 0;
     $("sToday").textContent = t;
     $("sGoal").textContent = GOAL;
@@ -7342,7 +7366,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     $("lc").textContent = "".concat(r.length, " từ · bấm vào một từ để mở thẻ của nó");
     $("words").innerHTML = r.length ? r.map((w) => '<button class="w '.concat(isKnown(w.i) ? "known" : "", '" data-i="').concat(w.i, '"><span class="c hz">').concat(esc(w.h), '</span><span class="p">').concat(esc(w.p), '</span><span class="m">').concat(esc(w.m)).concat(w.hv ? " · <i>".concat(esc(w.hv), "</i>") : "", "</span></button>")).join("") : '<p class="empty">Không tìm thấy từ nào.</p>';
   };
-  var start = start2, renderProg = renderProg2, region = region2, loadVoices = loadVoices2, syncV = syncV2, webDict = webDict2, sayDevice = sayDevice2, say = say2, track = track2, streak = streak2, renderHome = renderHome2, setTab = setTab2, renderCard = renderCard2, flip = flip2, move = move2, pickOthers = pickOthers2, newQ = newQ2, newT = newT2, sPool = sPool2, sFill = sFill2, sBase = sBase2, sList = sList2, lcsMarks = lcsMarks2, scoreView = scoreView2, stopCd = stopCd2, startCd = startCd2, sRender = sRender2, reveal = reveal2, shadowScore = shadowScore2, micStart = micStart2, speakReady = speakReady2, scnList = scnList2, convIdle = convIdle2, bubble = bubble2, renderLog = renderLog2, cStat = cStat2, stopTimer = stopTimer2, startTimer = startTimer2, showHint = showHint2, buildPrompt = buildPrompt2, scriptBuild = scriptBuild2, scriptJudge = scriptJudge2, scriptTurn = scriptTurn2, finish = finish2, sendUser = sendUser2, cPartial = cPartial2, cState = cState2, stagePct = stagePct2, stageState = stageState2, curStageIdx = curStageIdx2, markStep = markStep2, nextTarget = nextTarget2, stageLabel = stageLabel2, pbMini = pbMini2, pbApply = pbApply2, drawRoad = drawRoad2, pbClose = pbClose2, renderStage = renderStage2, renderPath = renderPath2, cleanup = cleanup2, openLesson = openLesson2, renderLesson = renderLesson2, goNext = goNext2, finishBar = finishBar2, rLearn = rLearn2, rPick = rPick2, pickAnswer = pickAnswer2, rWords = rWords2, rLines = rLines2, lineMic = lineMic2, rDialog = rDialog2, dRender = dRender2, dTimer = dTimer2, dHint = dHint2, dEnd = dEnd2, dMic = dMic2, rClaude = rClaude2, fillLv = fillLv2, setLevel = setLevel2, hwLoad = hwLoad2, strokesFor = strokesFor2, wFill = wFill2, wBuild = wBuild2, padSize = padSize2, wStop = wStop2, wWord = wWord2, wShow = wShow2, wChips = wChips2, wChar = wChar2, shChars = shChars2, shStop = shStop2, shLayout = shLayout2, shShow = shShow2, shActivate = shActivate2, lesFill = lesFill2, sentsOf = sentsOf2, wordsOf = wordsOf2, segment = segment2, scoreRow = scoreRow2, mcq = mcq2, lnOpen = lnOpen2, lnNext = lnNext2, rdOpen = rdOpen2, rdNext = rdNext2, unlocked = unlocked2, qReply = qReply2, srSeed = srSeed2, srAns = srAns2, renderRvCard = renderRvCard2, rvStart = rvStart2, rvNext = rvNext2, ckBuild = ckBuild2, rCheck = rCheck2, cwRun = cwRun2, rCompose = rCompose2, spRun = spRun2, ckSkills = ckSkills2, grQ = grQ2, grCard = grCard2, grRun = grRun2, rGram = rGram2, grOpen = grOpen2, grShow = grShow2, ckRender = ckRender2, rLocked = rLocked2, renderList = renderList2;
+  var start = start2, renderProg = renderProg2, region = region2, loadVoices = loadVoices2, syncV = syncV2, webDict = webDict2, sayDevice = sayDevice2, say = say2, track = track2, streak = streak2, tmTop = tmTop2, tmRender = tmRender2, renderHome = renderHome2, setTab = setTab2, renderCard = renderCard2, flip = flip2, move = move2, pickOthers = pickOthers2, newQ = newQ2, newT = newT2, sPool = sPool2, sFill = sFill2, sBase = sBase2, sList = sList2, lcsMarks = lcsMarks2, scoreView = scoreView2, stopCd = stopCd2, startCd = startCd2, sRender = sRender2, reveal = reveal2, shadowScore = shadowScore2, micStart = micStart2, speakReady = speakReady2, scnList = scnList2, convIdle = convIdle2, bubble = bubble2, renderLog = renderLog2, cStat = cStat2, stopTimer = stopTimer2, startTimer = startTimer2, showHint = showHint2, buildPrompt = buildPrompt2, scriptBuild = scriptBuild2, scriptJudge = scriptJudge2, scriptTurn = scriptTurn2, finish = finish2, sendUser = sendUser2, cPartial = cPartial2, cState = cState2, stagePct = stagePct2, stageState = stageState2, curStageIdx = curStageIdx2, markStep = markStep2, nextTarget = nextTarget2, stageLabel = stageLabel2, pbMini = pbMini2, pbApply = pbApply2, drawRoad = drawRoad2, pbClose = pbClose2, renderStage = renderStage2, renderPath = renderPath2, cleanup = cleanup2, openLesson = openLesson2, renderLesson = renderLesson2, goNext = goNext2, finishBar = finishBar2, rLearn = rLearn2, rPick = rPick2, pickAnswer = pickAnswer2, rWords = rWords2, rLines = rLines2, lineMic = lineMic2, rDialog = rDialog2, dRender = dRender2, dTimer = dTimer2, dHint = dHint2, dEnd = dEnd2, dMic = dMic2, rClaude = rClaude2, fillLv = fillLv2, setLevel = setLevel2, hwLoad = hwLoad2, strokesFor = strokesFor2, wFill = wFill2, wBuild = wBuild2, padSize = padSize2, wStop = wStop2, wWord = wWord2, wShow = wShow2, wChips = wChips2, wChar = wChar2, shChars = shChars2, shStop = shStop2, shLayout = shLayout2, shShow = shShow2, shActivate = shActivate2, lesFill = lesFill2, sentsOf = sentsOf2, wordsOf = wordsOf2, segment = segment2, scoreRow = scoreRow2, mcq = mcq2, lnOpen = lnOpen2, lnNext = lnNext2, rdOpen = rdOpen2, rdNext = rdNext2, unlocked = unlocked2, qReply = qReply2, srSeed = srSeed2, srAns = srAns2, renderRvCard = renderRvCard2, rvStart = rvStart2, rvNext = rvNext2, ckBuild = ckBuild2, rCheck = rCheck2, cwRun = cwRun2, rCompose = rCompose2, spRun = spRun2, ckSkills = ckSkills2, grQ = grQ2, grCard = grCard2, grRun = grRun2, rGram = rGram2, grOpen = grOpen2, grShow = grShow2, ckRender = ckRender2, rLocked = rLocked2, renderList = renderList2;
   const shuffle = (a) => {
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -7524,6 +7548,60 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   const dkey = (d) => "".concat(d.getFullYear(), "-").concat(String(d.getMonth() + 1).padStart(2, "0"), "-").concat(String(d.getDate()).padStart(2, "0"));
   const today = () => dkey(/* @__PURE__ */ new Date());
   const GOAL = 20;
+  var TMK = "study-time-v1", TM = (() => {
+    try {
+      const o = JSON.parse(localStorage.getItem(TMK) || "null");
+      return o && o.d ? o : { d: {} };
+    } catch (e) {
+      return { d: {} };
+    }
+  })(), TMG = 30, tmAct = Date.now(), tmLast = Date.now(), tmDirty = 0;
+  const tmSave = () => {
+    try {
+      localStorage.setItem(TMK, JSON.stringify(TM));
+    } catch (e) {
+    }
+  };
+  const tmFmt = (s, sh) => {
+    const m = Math.floor((s || 0) / 60);
+    if (m < 60) return sh ? m + "p" : m + " phút";
+    const h = Math.floor(m / 60), r = m % 60;
+    return sh ? h + "g" + (r ? r + "p" : "") : h + " giờ" + (r ? " " + r + " phút" : "");
+  };
+  {
+    const sc2 = $("streakTop") && $("streakTop").closest(".chip");
+    if (sc2 && !$("timeTop")) {
+      const c = document.createElement("span");
+      c.className = "chip tmchip";
+      c.title = "Thời gian học hôm nay";
+      c.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><b id="timeTop">0p</b><span class="tmlbl">hôm nay</span>';
+      sc2.parentNode.insertBefore(c, sc2.nextSibling);
+      const s = document.createElement("style");
+      s.textContent = "@media(max-width:700px){.tmlbl{display:none}}";
+      document.head.appendChild(s);
+    }
+  }
+  ["pointerdown", "keydown", "touchstart", "wheel", "scroll", "input"].forEach((ev) => addEventListener(ev, () => {
+    tmAct = Date.now();
+  }, { passive: true, capture: true }));
+  setInterval(() => {
+    const now = Date.now(), dt = Math.min(now - tmLast, 5e3);
+    tmLast = now;
+    if (document.visibilityState !== "visible" || now - tmAct > 3e5) return;
+    const k = today();
+    TM.d[k] = (TM.d[k] || 0) + dt / 1e3;
+    if (++tmDirty >= 10) {
+      tmDirty = 0;
+      tmSave();
+    }
+    tmTop2();
+  }, 1e3);
+  document.addEventListener("visibilitychange", () => {
+    tmLast = Date.now();
+    if (document.visibilityState === "visible") tmAct = Date.now();
+    else tmSave();
+  });
+  addEventListener("pagehide", tmSave);
   $("hWeak").onclick = (e) => {
     const b = e.target.closest("button");
     if (!b) return;
