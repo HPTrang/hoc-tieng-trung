@@ -6300,7 +6300,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       return;
     }
     const w = L[X.i], sc2 = X.sc[w.h];
-    B.innerHTML = '<div class="q pk">'.concat(pBar(X.i, L.length), '<p class="sub">Từ ').concat(X.i + 1, "/").concat(L.length, ' · Nghe rồi đọc to theo, chú ý thanh điệu</p>\n  <div class="prompt hz" id="pwHz">').concat(esc(w.h), '</div><p style="font-size:26px;font-weight:700;margin:4px 0">').concat(esc(w.p), '</p><p style="margin:0 0 12px">').concat(esc(w.v)).concat(w.hv ? ' <small class="sub">· '.concat(esc(w.hv), "</small>") : "", '</p>\n  <div class="row" style="justify-content:center"><button class="btn" data-say="').concat(esc(w.h), '">Nghe</button><button class="btn" data-slow="').concat(esc(w.h), '">Nghe chậm</button><button class="btn pri" id="pwMic">🎤 Bấm để nói</button></div>\n  <div class="fb" id="pwFb">').concat(sc2 != null ? "Điểm của từ này: <b>".concat(sc2, "%</b>") : "", "</div>\n  ").concat(dict ? '<div class="row" style="justify-content:center"><button class="btn" id="pwSelf" '.concat(X.fail[w.h] ? "" : "hidden", ">Máy nghe nhầm, tôi đọc đúng</button></div>") : '<p class="sub" style="margin:6px 0 0">Bấm 🎤, đọc to, rồi nghe lại giọng mình so với mẫu. Mở trang bằng Safari thì máy tự chấm điểm.</p>', '\n  <form id="pwForm" class="cform" style="max-width:440px;margin:10px auto 0"><input id="pwIn" type="text" autocomplete="off" lang="zh-CN" placeholder="Bấm vào đây, rồi bấm 🎤 trên bàn phím và đọc"><button class="btn" type="submit">Chấm</button></form>\n  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="pwPrev" ').concat(X.i && !X.one ? "" : "disabled", '>← Từ trước</button><button class="btn" id="pwNext">').concat(X.one || X.i >= L.length - 1 ? "Xem kết quả" : "Từ tiếp →", "</button></div></div>");
+    B.innerHTML = '<div class="q pk">'.concat(pBar(X.i, L.length), '<p class="sub">Từ ').concat(X.i + 1, "/").concat(L.length, ' · Nghe rồi đọc to theo, chú ý thanh điệu</p>\n  <div class="prompt hz" id="pwHz">').concat(esc(w.h), '</div><p style="font-size:26px;font-weight:700;margin:4px 0">').concat(esc(w.p), '</p><p style="margin:0 0 12px">').concat(esc(w.v)).concat(w.hv ? ' <small class="sub">· '.concat(esc(w.hv), "</small>") : "", '</p>\n  <div class="row" style="justify-content:center"><button class="btn" data-say="').concat(esc(w.h), '">Nghe</button><button class="btn" data-slow="').concat(esc(w.h), '">Nghe chậm</button><button class="btn pri" id="pwMic">🎤 Bấm để nói</button></div>\n  <div class="fb" id="pwFb">').concat(sc2 != null ? "Điểm của từ này: <b>".concat(sc2, "%</b>") : "", "</div>\n  ").concat(dict ? '<div class="row" style="justify-content:center"><button class="btn" id="pwSelf" '.concat(X.fail[w.h] ? "" : "hidden", ">Máy nghe nhầm, tôi đọc đúng</button></div>") : '<p class="sub" style="margin:6px 0 0">Bấm 🎤, đọc to rồi bấm Dừng: máy chấm thanh điệu và vẽ đường giọng của bạn so với chuẩn.</p>', '\n  <form id="pwForm" class="cform" style="max-width:440px;margin:10px auto 0"><input id="pwIn" type="text" autocomplete="off" lang="zh-CN" placeholder="Bấm vào đây, rồi bấm 🎤 trên bàn phím và đọc"><button class="btn" type="submit">Chấm</button></form>\n  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="pwPrev" ').concat(X.i && !X.one ? "" : "disabled", '>← Từ trước</button><button class="btn" id="pwNext">').concat(X.one || X.i >= L.length - 1 ? "Xem kết quả" : "Từ tiếp →", "</button></div></div>");
     const go = (d) => {
       if (lLive && dict) dict.stop().catch(() => {
       });
@@ -6325,7 +6325,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         $("pwFb").innerHTML = "Nghe chậm mẫu rồi bấm 🎤 thử lại nhé.";
         say2(w.h, 0.7);
       }
-    });
+    }, (blob, mine) => pwTone(w, blob, mine, () => go(1)));
     $("pwForm").onsubmit = (e) => {
       e.preventDefault();
       const v = $("pwIn").value.trim();
@@ -6357,6 +6357,195 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     setTimeout(() => {
       if (X.pw === L && L[X.i] === w && !lLive) say2(w.h);
     }, 300);
+  }, pySyl2 = function(p) {
+    return String(p).toLowerCase().replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]+/g, " ").match(PYRE) || [];
+  }, sylTone2 = function(s) {
+    if (/[āēīōūǖ]/.test(s)) return 1;
+    if (/[áéíóúǘ]/.test(s)) return 2;
+    if (/[ǎěǐǒǔǚ]/.test(s)) return 3;
+    if (/[àèìòùǜ]/.test(s)) return 4;
+    return 0;
+  }, yinF02 = function(x, sr) {
+    const W2 = Math.round(sr * 0.04), H = Math.round(sr * 0.01), minL = Math.floor(sr / 500), maxL = Math.ceil(sr / 70), out = [];
+    let mx = 0;
+    const rms = [];
+    for (let i = 0; i + W2 + maxL < x.length; i += H) {
+      let e = 0;
+      for (let j = 0; j < W2; j++) e += x[i + j] * x[i + j];
+      e = Math.sqrt(e / W2);
+      rms.push(e);
+      if (e > mx) mx = e;
+    }
+    const d = new Float32Array(maxL + 1);
+    for (let f = 0, i = 0; f < rms.length; f++, i += H) {
+      if (rms[f] < Math.max(8e-3, mx * 0.12)) {
+        out.push({ f0: 0, e: rms[f] });
+        continue;
+      }
+      let run = 0, tau = -1;
+      d[0] = 1;
+      for (let t = 1; t <= maxL; t++) {
+        let s = 0;
+        for (let j = 0; j < W2; j++) {
+          const v = x[i + j] - x[i + j + t];
+          s += v * v;
+        }
+        run += s;
+        d[t] = run ? s * t / run : 1;
+      }
+      for (let t = minL; t < maxL; t++) {
+        if (d[t] < 0.15) {
+          while (t + 1 < maxL && d[t + 1] < d[t]) t++;
+          tau = t;
+          break;
+        }
+      }
+      if (tau < 0) {
+        out.push({ f0: 0, e: rms[f] });
+        continue;
+      }
+      const a = d[tau - 1], b = d[tau], c = d[tau + 1], den = a - 2 * b + c, tt = den ? tau + (a - c) / (2 * den) : tau;
+      out.push({ f0: sr / tt, e: rms[f] });
+    }
+    return out;
+  }, toneAnalyze2 = function(x, sr, exp) {
+    const k = Math.max(1, Math.floor(sr / 12e3));
+    if (k > 1) {
+      const y = new Float32Array(Math.floor(x.length / k));
+      for (let i = 0; i < y.length; i++) {
+        let s = 0;
+        for (let j = 0; j < k; j++) s += x[i * k + j];
+        y[i] = s / k;
+      }
+      x = y;
+      sr = sr / k;
+    }
+    const fr = yinF02(x, sr);
+    let st = fr.map((o) => o.f0 ? 12 * Math.log2(o.f0 / 100) : null);
+    const med = (a) => {
+      const b = a.filter((v) => v != null).sort((p, q) => p - q);
+      return b.length ? b[b.length >> 1] : null;
+    };
+    st = st.map((v, i) => {
+      if (v == null) return null;
+      const m = med(st.slice(Math.max(0, i - 3), i + 4));
+      return m != null && Math.abs(v - m) > 5 ? null : v;
+    });
+    const ref = med(st);
+    if (ref == null) return { err: "quiet" };
+    let isl = [], cur2 = null;
+    st.forEach((v, i) => {
+      if (v != null) {
+        if (cur2 && i - cur2[1] <= 3) cur2[1] = i;
+        else {
+          cur2 = [i, i];
+          isl.push(cur2);
+        }
+      }
+    });
+    isl = isl.filter((a) => a[1] - a[0] >= 4);
+    const N = exp.length;
+    if (!isl.length) return { err: "quiet" };
+    while (isl.length > N) {
+      let bi = 1, bg = 1e9;
+      for (let i = 1; i < isl.length; i++) {
+        const g = isl[i][0] - isl[i - 1][1];
+        if (g < bg) {
+          bg = g;
+          bi = i;
+        }
+      }
+      isl[bi - 1] = [isl[bi - 1][0], isl[bi][1]];
+      isl.splice(bi, 1);
+    }
+    let guard = 0;
+    while (isl.length < N && guard++ < 20) {
+      let li = 0;
+      isl.forEach((a2, i) => {
+        if (a2[1] - a2[0] > isl[li][1] - isl[li][0]) li = i;
+      });
+      const a = isl[li], L = a[1] - a[0];
+      if (L < 8) break;
+      let cut = a[0] + Math.round(L / 2), me = 1e9;
+      for (let i = a[0] + Math.round(L * 0.25); i <= a[0] + Math.round(L * 0.75); i++) {
+        if (fr[i].e < me) {
+          me = fr[i].e;
+          cut = i;
+        }
+      }
+      isl.splice(li, 1, [a[0], cut - 1], [cut + 1, a[1]]);
+    }
+    if (isl.length !== N) return { err: "count", got: isl.length, ref, st, isl };
+    const res = isl.map((a, si) => {
+      const L = a[1] - a[0], t0 = a[0] + Math.round(L * 0.08), t1 = a[1] - Math.round(L * 0.12);
+      const v = [];
+      for (let i = t0; i <= t1; i++) if (st[i] != null) v.push(st[i] - ref);
+      const c = [0, 1, 2, 3, 4].map((j) => {
+        const s2 = v.slice(Math.floor(j * v.length / 5), Math.max(Math.floor((j + 1) * v.length / 5), Math.floor(j * v.length / 5) + 1));
+        return s2.reduce((p, q) => p + q, 0) / s2.length;
+      });
+      const mn = Math.min(...c), mxv = Math.max(...c), imn = c.indexOf(mn), s = c[4] - c[0], drop = c[0] - mn, rise = c[4] - mn, rng = mxv - mn, mean = c.reduce((p, q) => p + q, 0) / 5;
+      const fall = s <= -2.5 && imn >= 3, rs = s >= 2 && imn <= 1, dip = drop >= 1.3 && rise >= 1 && imn >= 1 && imn <= 3 && rng >= 1.5, flat = rng < 2.2 && !fall, low = N > 1 && mean <= -1.2;
+      const e = exp[si], fin = si === N - 1, nx3 = exp[si + 1] === 3;
+      let ok;
+      if (e === 0) ok = true;
+      else if (e === 1) ok = flat && !low;
+      else if (e === 2) ok = (rs || s >= 1.5 && imn <= 2 && !fall) && drop < 1.3;
+      else if (e === 3) ok = dip || !fin && (low || s <= -1) && !rs || fin && rise >= 2 && drop >= 0.8 || nx3 && (rs || s >= 1.5 && imn <= 2) || N > 1 && low && !rs;
+      else ok = fall || s <= -3;
+      const got = fall ? 4 : dip ? 3 : rs ? 2 : flat ? 1 : 0;
+      return { c, ok, got, exp: e };
+    });
+    return { res, ref, st, isl, pct: Math.round(res.filter((r) => r.ok).length / N * 100) };
+  }, decodeBlob2 = function(blob) {
+    return blob.arrayBuffer ? blob.arrayBuffer() : new Promise((ok, no) => {
+      const r = new FileReader();
+      r.onload = () => ok(r.result);
+      r.onerror = no;
+      r.readAsArrayBuffer(blob);
+    });
+  }, decodeAudio2 = function(buf) {
+    const C2 = window.AudioContext || window.webkitAudioContext;
+    if (!C2) return Promise.reject(new Error("noac"));
+    ACX = ACX || new C2();
+    return new Promise((ok, no) => {
+      try {
+        const p = ACX.decodeAudioData(buf, ok, no);
+        if (p && p.then) p.then(ok, no);
+      } catch (e) {
+        no(e);
+      }
+    });
+  }, toneDraw2 = function(cv, r, exp) {
+    const g = cv.getContext("2d"), W2 = cv.width, H = cv.height;
+    g.clearRect(0, 0, W2, H);
+    if (!r || !r.res) return;
+    const N = r.res.length, cw = W2 / N, yy = (v) => H / 2 - v * H / 16;
+    g.lineWidth = 2;
+    const tpl = { 1: [4, 4, 4, 4, 4], 2: [-1, 0, 1.5, 3, 4.5], 3: [-1, -3, -4.5, -3.5, -1], 4: [4, 2, 0, -2, -4], 0: [0, 0, 0, 0, 0] };
+    r.res.forEach((o, i) => {
+      const x0 = i * cw + cw * 0.1, dx = cw * 0.8 / 4;
+      if (i) {
+        g.strokeStyle = "rgba(120,140,180,.3)";
+        g.setLineDash([3, 4]);
+        g.beginPath();
+        g.moveTo(i * cw, 4);
+        g.lineTo(i * cw, H - 4);
+        g.stroke();
+      }
+      g.setLineDash([6, 5]);
+      g.strokeStyle = "rgba(120,140,180,.7)";
+      g.beginPath();
+      tpl[exp[i]].forEach((v, j) => j ? g.lineTo(x0 + j * dx, yy(v)) : g.moveTo(x0, yy(v)));
+      g.stroke();
+      g.setLineDash([]);
+      g.strokeStyle = o.ok ? "#1a9e5a" : "#d93b3b";
+      g.lineWidth = 4;
+      g.beginPath();
+      o.c.forEach((v, j) => j ? g.lineTo(x0 + j * dx, yy(v)) : g.moveTo(x0, yy(v)));
+      g.stroke();
+      g.lineWidth = 2;
+    });
   }, pwScore2 = function(w, said) {
     const fb = $("pwFb"), r = lcsMarks2(w.h, said), pct = r.pct;
     X.sc[w.h] = Math.max(X.sc[w.h] || 0, pct);
@@ -7763,7 +7952,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     $("lc").textContent = "".concat(r.length, " từ · bấm vào một từ để mở thẻ của nó");
     $("words").innerHTML = r.length ? r.map((w) => '<button class="w '.concat(isKnown(w.i) ? "known" : "", '" data-i="').concat(w.i, '"><span class="c hz">').concat(esc(w.h), '</span><span class="p">').concat(esc(w.p), '</span><span class="m">').concat(esc(w.m)).concat(w.hv ? " · <i>".concat(esc(w.hv), "</i>") : "", "</span></button>")).join("") : '<p class="empty">Không tìm thấy từ nào.</p>';
   };
-  var rdParse = rdParse2, addPract = addPract2, start = start2, renderProg = renderProg2, region = region2, loadVoices = loadVoices2, syncV = syncV2, micTip = micTip2, webDict = webDict2, sayDevice = sayDevice2, say = say2, track = track2, streak = streak2, tmTop = tmTop2, tmRender = tmRender2, renderHome = renderHome2, setTab = setTab2, renderCard = renderCard2, flip = flip2, move = move2, pickOthers = pickOthers2, newQ = newQ2, newT = newT2, sPool = sPool2, sFill = sFill2, sBase = sBase2, sList = sList2, lcsMarks = lcsMarks2, scoreView = scoreView2, stopCd = stopCd2, startCd = startCd2, sRender = sRender2, reveal = reveal2, shadowScore = shadowScore2, micStart = micStart2, speakReady = speakReady2, scnList = scnList2, convIdle = convIdle2, bubble = bubble2, renderLog = renderLog2, cStat = cStat2, stopTimer = stopTimer2, startTimer = startTimer2, showHint = showHint2, buildPrompt = buildPrompt2, scriptBuild = scriptBuild2, scriptJudge = scriptJudge2, scriptTurn = scriptTurn2, finish = finish2, sendUser = sendUser2, cPartial = cPartial2, cState = cState2, stagePct = stagePct2, stageState = stageState2, curStageIdx = curStageIdx2, markStep = markStep2, nextTarget = nextTarget2, stageLabel = stageLabel2, pbMini = pbMini2, pbApply = pbApply2, drawRoad = drawRoad2, pbClose = pbClose2, renderStage = renderStage2, renderPath = renderPath2, cleanup = cleanup2, openLesson = openLesson2, renderLesson = renderLesson2, goNext = goNext2, finishBar = finishBar2, rLearn = rLearn2, rPick = rPick2, pickAnswer = pickAnswer2, rWords = rWords2, rLines = rLines2, lineMic = lineMic2, rDialog = rDialog2, dRender = dRender2, dTimer = dTimer2, dHint = dHint2, dEnd = dEnd2, dMic = dMic2, rClaude = rClaude2, pRes = pRes2, rPw = rPw2, pwScore = pwScore2, pwMic = pwMic2, lsBuild = lsBuild2, rLs = rLs2, rRd = rRd2, fillLv = fillLv2, setLevel = setLevel2, hwLoad = hwLoad2, strokesFor = strokesFor2, wFill = wFill2, wBuild = wBuild2, padSize = padSize2, wStop = wStop2, wWord = wWord2, wShow = wShow2, wChips = wChips2, wChar = wChar2, shChars = shChars2, shStop = shStop2, shLayout = shLayout2, shShow = shShow2, shActivate = shActivate2, lesFill = lesFill2, sentsOf = sentsOf2, wordsOf = wordsOf2, segment = segment2, scoreRow = scoreRow2, mcq = mcq2, lnOpen = lnOpen2, lnNext = lnNext2, rdOpen = rdOpen2, rdNext = rdNext2, unlocked = unlocked2, qReply = qReply2, srSeed = srSeed2, srAns = srAns2, renderRvCard = renderRvCard2, rvStart = rvStart2, rvNext = rvNext2, ckBuild = ckBuild2, rCheck = rCheck2, cwRun = cwRun2, rCompose = rCompose2, spRun = spRun2, ckSkills = ckSkills2, grQ = grQ2, grCard = grCard2, grRun = grRun2, rGram = rGram2, grOpen = grOpen2, grShow = grShow2, ckRender = ckRender2, rLocked = rLocked2, renderList = renderList2;
+  var rdParse = rdParse2, addPract = addPract2, start = start2, renderProg = renderProg2, region = region2, loadVoices = loadVoices2, syncV = syncV2, micTip = micTip2, webDict = webDict2, sayDevice = sayDevice2, say = say2, track = track2, streak = streak2, tmTop = tmTop2, tmRender = tmRender2, renderHome = renderHome2, setTab = setTab2, renderCard = renderCard2, flip = flip2, move = move2, pickOthers = pickOthers2, newQ = newQ2, newT = newT2, sPool = sPool2, sFill = sFill2, sBase = sBase2, sList = sList2, lcsMarks = lcsMarks2, scoreView = scoreView2, stopCd = stopCd2, startCd = startCd2, sRender = sRender2, reveal = reveal2, shadowScore = shadowScore2, micStart = micStart2, speakReady = speakReady2, scnList = scnList2, convIdle = convIdle2, bubble = bubble2, renderLog = renderLog2, cStat = cStat2, stopTimer = stopTimer2, startTimer = startTimer2, showHint = showHint2, buildPrompt = buildPrompt2, scriptBuild = scriptBuild2, scriptJudge = scriptJudge2, scriptTurn = scriptTurn2, finish = finish2, sendUser = sendUser2, cPartial = cPartial2, cState = cState2, stagePct = stagePct2, stageState = stageState2, curStageIdx = curStageIdx2, markStep = markStep2, nextTarget = nextTarget2, stageLabel = stageLabel2, pbMini = pbMini2, pbApply = pbApply2, drawRoad = drawRoad2, pbClose = pbClose2, renderStage = renderStage2, renderPath = renderPath2, cleanup = cleanup2, openLesson = openLesson2, renderLesson = renderLesson2, goNext = goNext2, finishBar = finishBar2, rLearn = rLearn2, rPick = rPick2, pickAnswer = pickAnswer2, rWords = rWords2, rLines = rLines2, lineMic = lineMic2, rDialog = rDialog2, dRender = dRender2, dTimer = dTimer2, dHint = dHint2, dEnd = dEnd2, dMic = dMic2, rClaude = rClaude2, pRes = pRes2, rPw = rPw2, pySyl = pySyl2, sylTone = sylTone2, yinF0 = yinF02, toneAnalyze = toneAnalyze2, decodeBlob = decodeBlob2, decodeAudio = decodeAudio2, toneDraw = toneDraw2, pwScore = pwScore2, pwMic = pwMic2, lsBuild = lsBuild2, rLs = rLs2, rRd = rRd2, fillLv = fillLv2, setLevel = setLevel2, hwLoad = hwLoad2, strokesFor = strokesFor2, wFill = wFill2, wBuild = wBuild2, padSize = padSize2, wStop = wStop2, wWord = wWord2, wShow = wShow2, wChips = wChips2, wChar = wChar2, shChars = shChars2, shStop = shStop2, shLayout = shLayout2, shShow = shShow2, shActivate = shActivate2, lesFill = lesFill2, sentsOf = sentsOf2, wordsOf = wordsOf2, segment = segment2, scoreRow = scoreRow2, mcq = mcq2, lnOpen = lnOpen2, lnNext = lnNext2, rdOpen = rdOpen2, rdNext = rdNext2, unlocked = unlocked2, qReply = qReply2, srSeed = srSeed2, srAns = srAns2, renderRvCard = renderRvCard2, rvStart = rvStart2, rvNext = rvNext2, ckBuild = ckBuild2, rCheck = rCheck2, cwRun = cwRun2, rCompose = rCompose2, spRun = spRun2, ckSkills = ckSkills2, grQ = grQ2, grCard = grCard2, grRun = grRun2, rGram = rGram2, grOpen = grOpen2, grShow = grShow2, ckRender = ckRender2, rLocked = rLocked2, renderList = renderList2;
   const shuffle = (a) => {
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -8754,7 +8943,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   };
   let REC = null;
   const canRec = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
-  async function recRun(btn, fb, txt, rate) {
+  async function recRun(btn, fb, txt, rate, auto) {
     if (REC && REC.state === "recording") {
       REC.stop();
       return;
@@ -8796,11 +8985,15 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         fb.textContent = "Chưa ghi được tiếng, thử lại nhé.";
         return;
       }
-      const url = URL.createObjectURL(new Blob(ch, { type: r.mimeType || "audio/mp4" })), mine = () => {
+      const blob = new Blob(ch, { type: r.mimeType || "audio/mp4" }), url = URL.createObjectURL(blob), mine = () => {
         const a = new Audio(url);
         a.play().catch(() => {
         });
       };
+      if (auto) {
+        auto(blob, mine);
+        return;
+      }
       fb.innerHTML = '<div style="margin:6px 0">Nghe giọng bạn rồi so với mẫu:</div><div class="row" style="justify-content:center"><button class="btn" data-rm="1">▶ Giọng tôi</button><button class="btn" data-say="'.concat(esc(txt), '">▶ Giọng mẫu</button></div><div style="margin:8px 0 4px">Bạn thấy giống mẫu chưa (nhất là thanh điệu)?</div><div class="row" style="justify-content:center"><button class="btn" data-rr="0">Chưa giống</button><button class="btn pri" data-rr="1">Giống rồi</button></div>');
       fb.querySelector("[data-rm]").onclick = mine;
       fb.querySelectorAll("[data-rr]").forEach((b) => b.onclick = () => rate(b.dataset.rr === "1"));
@@ -8813,6 +9006,51 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     r._t = setTimeout(() => {
       if (r.state === "recording") r.stop();
     }, 6e3);
+  }
+  const TV = "[aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]";
+  const PYRE = new RegExp("(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(" + TV + "+)(ng(?!" + TV + ")|n(?!" + TV + ")|r(?!" + TV + "))?", "gi");
+  window.toneAnalyze = toneAnalyze2;
+  window.pySyl = pySyl2;
+  window.toneScoreT = (b, w) => toneScore(b, w);
+  let ACX = null;
+  const TNM = ["nhẹ", "ngang (1)", "lên (2)", "xuống-lên (3)", "xuống (4)"];
+  async function toneScore(blob, w) {
+    const syl = pySyl2(w.p), exp = syl.map(sylTone2);
+    if (!exp.length) return null;
+    const ab = await decodeAudio2(await decodeBlob2(blob));
+    const x = ab.getChannelData(0);
+    return { r: toneAnalyze2(x, ab.sampleRate, exp), exp, syl };
+  }
+  async function pwTone(w, blob, mine, next) {
+    const fb = $("pwFb");
+    fb.textContent = "Đang chấm…";
+    let o = null;
+    try {
+      o = await toneScore(blob, w);
+    } catch (e) {
+      o = null;
+    }
+    const play = '<div class="row" style="justify-content:center;margin-top:8px"><button class="btn" data-rm="1">▶ Giọng tôi</button><button class="btn" data-say="'.concat(esc(w.h), '">▶ Giọng mẫu</button></div>');
+    if (!o || !o.r || o.r.err) {
+      const m = !o ? "Chưa chấm được bản ghi này." : o.r.err === "quiet" ? "Chưa nghe rõ giọng. Đọc to, gần micro hơn rồi bấm 🎤 lại." : "Máy tách được ".concat(o.r.got, " âm, từ này có ").concat(o.exp.length, " âm. Đọc rõ từng âm rồi thử lại.");
+      fb.innerHTML = '<div style="color:var(--bad)">'.concat(m, "</div>").concat(play);
+      fb.querySelector("[data-rm]").onclick = mine;
+      return;
+    }
+    const r = o.r, pct = r.pct;
+    X.sc[w.h] = Math.max(X.sc[w.h] || 0, pct);
+    track2(pct >= 70);
+    if (pct < 70) X.fail[w.h] = 1;
+    const rows = r.res.map((x, i) => '<span style="display:inline-block;margin:2px 8px"><b>'.concat(esc(o.syl[i]), "</b> ").concat(x.exp === 0 ? '<span class="sub">(thanh nhẹ)</span>' : x.ok ? '<b style="color:var(--ok)">✓</b>' : '<b style="color:var(--bad)">✗</b> <span class="sub">cần '.concat(TNM[x.exp]).concat(x.got ? ", bạn đọc giống " + TNM[x.got] : "", "</span>"), "</span>")).join("");
+    fb.innerHTML = '<div><b style="font-size:22px;color:'.concat(pct >= 70 ? "var(--ok)" : "var(--bad)", '">Thanh điệu ').concat(pct, "%</b>").concat(pct >= 70 ? " · Tốt!" : " · Nghe chậm mẫu rồi thử lại.", '</div><div style="margin:4px 0">').concat(rows, '</div>\n  <canvas id="pwCv" width="').concat(Math.min(520, (B.clientWidth || 520) - 40), '" height="120" style="max-width:100%;background:var(--card,#fff);border:1px solid var(--line);border-radius:10px"></canvas>\n  <div class="sub" style="font-size:13px">Nét liền: giọng bạn · nét đứt: dáng thanh chuẩn</div>').concat(play, "\n  ").concat(pct < 70 ? '<div class="row" style="justify-content:center;margin-top:6px"><button class="btn" data-ovr="1">Máy chấm sai, tôi đọc đúng</button></div>' : "");
+    fb.querySelector("[data-rm]").onclick = mine;
+    const ov = fb.querySelector("[data-ovr]");
+    if (ov) ov.onclick = () => {
+      X.sc[w.h] = Math.max(X.sc[w.h] || 0, 75);
+      next();
+    };
+    toneDraw2($("pwCv"), r, o.exp);
+    if (pct < 70) say2(w.h, 0.7);
   }
   async function rHw(s, l) {
     if (!X.hw) {
