@@ -6300,7 +6300,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       return;
     }
     const w = L[X.i], sc2 = X.sc[w.h];
-    B.innerHTML = '<div class="q pk">'.concat(pBar(X.i, L.length), '<p class="sub">Từ ').concat(X.i + 1, "/").concat(L.length, ' · Nghe rồi đọc to theo, chú ý thanh điệu</p>\n  <div class="prompt hz" id="pwHz">').concat(esc(w.h), '</div><p style="font-size:26px;font-weight:700;margin:4px 0">').concat(esc(w.p), '</p><p style="margin:0 0 12px">').concat(esc(w.v)).concat(w.hv ? ' <small class="sub">· '.concat(esc(w.hv), "</small>") : "", '</p>\n  <div class="row" style="justify-content:center"><button class="btn" data-say="').concat(esc(w.h), '">Nghe</button><button class="btn" data-slow="').concat(esc(w.h), '">Nghe chậm</button>').concat(dict ? '<button class="btn pri" id="pwMic">Bấm để nói</button>' : "", '</div>\n  <div class="fb" id="pwFb">').concat(sc2 != null ? "Điểm của từ này: <b>".concat(sc2, "%</b>") : "", "</div>\n  ").concat(dict ? '<div class="row" style="justify-content:center"><button class="btn" id="pwSelf" '.concat(X.fail[w.h] ? "" : "hidden", ">Máy nghe nhầm, tôi đọc đúng</button></div>") : '<p class="sub">Máy chưa nghe được giọng nói. Đọc to 3 lần rồi tự chấm:</p><div class="row" style="justify-content:center"><button class="btn" id="pwBad">Chưa chuẩn</button><button class="btn pri" id="pwOk">Đọc chuẩn rồi</button></div>', '\n  <form id="pwForm" class="cform" style="max-width:440px;margin:10px auto 0"><input id="pwIn" type="text" autocomplete="off" lang="zh-CN" placeholder="Hoặc bấm 🎤 trên bàn phím rồi đọc"><button class="btn" type="submit">Chấm</button></form>\n  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="pwPrev" ').concat(X.i && !X.one ? "" : "disabled", '>← Từ trước</button><button class="btn" id="pwNext">').concat(X.one || X.i >= L.length - 1 ? "Xem kết quả" : "Từ tiếp →", "</button></div></div>");
+    B.innerHTML = '<div class="q pk">'.concat(pBar(X.i, L.length), '<p class="sub">Từ ').concat(X.i + 1, "/").concat(L.length, ' · Nghe rồi đọc to theo, chú ý thanh điệu</p>\n  <div class="prompt hz" id="pwHz">').concat(esc(w.h), '</div><p style="font-size:26px;font-weight:700;margin:4px 0">').concat(esc(w.p), '</p><p style="margin:0 0 12px">').concat(esc(w.v)).concat(w.hv ? ' <small class="sub">· '.concat(esc(w.hv), "</small>") : "", '</p>\n  <div class="row" style="justify-content:center"><button class="btn" data-say="').concat(esc(w.h), '">Nghe</button><button class="btn" data-slow="').concat(esc(w.h), '">Nghe chậm</button>').concat(dict ? '<button class="btn pri" id="pwMic">Bấm để nói</button>' : "", '</div>\n  <div class="fb" id="pwFb">').concat(sc2 != null ? "Điểm của từ này: <b>".concat(sc2, "%</b>") : "", "</div>\n  ").concat(dict ? '<div class="row" style="justify-content:center"><button class="btn" id="pwSelf" '.concat(X.fail[w.h] ? "" : "hidden", ">Máy nghe nhầm, tôi đọc đúng</button></div>") : '<p class="sub" style="text-align:left;max-width:520px;margin:10px auto">Trình duyệt này chưa cho trang nghe giọng'.concat(isCriOS ? " (Chrome trên iPad)" : "", '. Có 2 cách:<br>• <b>Mở trang bằng Safari</b> để có nút “🎤 Bấm để nói”.<br>• Hoặc bấm vào <b>ô bên dưới</b>, rồi bấm nút <b>🎤 trên bàn phím</b> và đọc. Bàn phím phải là <b>tiếng Trung (Bính âm)</b> thì máy mới nghe ra chữ Hán. Đọc xong trang tự chấm.</p><p class="sub">Hoặc đọc to 3 lần rồi tự chấm:</p><div class="row" style="justify-content:center"><button class="btn" id="pwBad">Chưa chuẩn</button><button class="btn pri" id="pwOk">Đọc chuẩn rồi</button></div>'), '\n  <form id="pwForm" class="cform" style="max-width:440px;margin:10px auto 0"><input id="pwIn" type="text" autocomplete="off" lang="zh-CN" placeholder="Bấm vào đây, rồi bấm 🎤 trên bàn phím và đọc"><button class="btn" type="submit">Chấm</button></form>\n  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="pwPrev" ').concat(X.i && !X.one ? "" : "disabled", '>← Từ trước</button><button class="btn" id="pwNext">').concat(X.one || X.i >= L.length - 1 ? "Xem kết quả" : "Từ tiếp →", "</button></div></div>");
     const go = (d) => {
       if (lLive && dict) dict.stop().catch(() => {
       });
@@ -6332,6 +6332,19 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       $("pwIn").blur();
       pwScore2(w, v);
     };
+    {
+      let tm = 0;
+      $("pwIn").oninput = () => {
+        clearTimeout(tm);
+        tm = setTimeout(() => {
+          const v = $("pwIn").value.trim();
+          if (/[\u3400-\u9fff]/.test(v)) {
+            $("pwIn").value = "";
+            pwScore2(w, v);
+          }
+        }, 1600);
+      };
+    }
     if (dict) {
       $("pwMic").onclick = () => pwMic2(w);
       $("pwSelf").onclick = () => {
