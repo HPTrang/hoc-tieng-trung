@@ -10503,7 +10503,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         }
       }
       return n ? "Đã qua " + n + "/8 ải · " + k + " sao" : "Chưa chơi";
-    }() + '</i></button></div><p class="gm-note">Đang dùng ' + nW + " từ. Từ bạn hay sai (" + nWrong + ") sẽ xuất hiện nhiều hơn cho đến khi nhớ.</p>");
+    }() + '</i></button><button class="gm-card" data-play="build"><span class="gi">🧱</span><b>Lắp chữ</b><span>Xem nghĩa và pinyin, chạm từng chữ Hán theo đúng thứ tự để lắp thành từ. Có chữ nhiễu giống mặt chữ.</span><i>' + (best("build") != null ? "Kỷ lục: " + best("build") + " điểm" : "Chưa chơi") + '</i></button><button class="gm-card" data-play="flip"><span class="gi">🃏</span><b>Lật thẻ</b><span>Lật 12 thẻ úp, tìm cặp chữ Hán ↔ pinyin. Càng ít lượt càng giỏi.</span><i>' + (best("flip") != null ? "Kỷ lục: " + best("flip") + " lượt" : "Chưa chơi") + '</i></button><button class="gm-card" data-play="tf"><span class="gi">✅</span><b>Đúng hay sai</b><span>Chữ này nghĩa là… / đọc là… đúng không? Trả lời thật nhanh trong 45 giây.</span><i>' + (best("tf") != null ? "Kỷ lục: " + best("tf") + " điểm" : "Chưa chơi") + '</i></button><button class="gm-card" data-play="rain"><span class="gi">🌧️</span><b>Mưa chữ</b><span>Chữ rơi từ trên xuống, chạm đúng chữ có nghĩa đã cho trước khi chạm đáy. Càng chơi càng nhanh.</span><i>' + (best("rain") != null ? "Kỷ lục: " + best("rain") + " điểm" : "Chưa chơi") + '</i></button></div><p class="gm-note">Đang dùng ' + nW + " từ. Từ bạn hay sai (" + nWrong + ") sẽ xuất hiện nhiều hơn cho đến khi nhớ.</p>");
     root.querySelector("#gmLv").onchange = function(e) {
       G.lv = e.target.value;
       G.src = "all";
@@ -10515,7 +10515,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     };
     [].forEach.call(root.querySelectorAll("[data-play]"), function(b) {
       b.onclick = function() {
-        ({ match, speed, listen, tower })[b.dataset.play]();
+        ({ match, speed, listen, tower, build, flip, tf, rain })[b.dataset.play]();
       };
     });
   }
@@ -10537,7 +10537,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   }
   function match() {
     stop();
-    var ROUNDS = 3, N = 6, r = 0, t0 = Date.now(), miss = 0, wrong = [];
+    var my = GEN, ROUNDS = 3, N = 6, r = 0, t0 = Date.now(), miss = 0, wrong = [];
     var all = deck(N * ROUNDS);
     function round() {
       var ws = [], sm = {};
@@ -10590,6 +10590,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
           if (!left) {
             r++;
             setTimeout(function() {
+              if (my !== GEN || !root) return;
               if (r < ROUNDS) round();
               else finish();
             }, 450);
@@ -10623,9 +10624,9 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   }
   function speed() {
     stop();
-    var T = 6e4, end = Date.now() + T, score = 0, combo = 0, n = 0, okN = 0, wrong = [], q = deck(400), qi = 0, lock = false;
+    var my = GEN, T = 6e4, end = Date.now() + T, score = 0, combo = 0, n = 0, okN = 0, wrong = [], q = deck(400), qi = 0, lock = false;
     function next() {
-      if (!root) return;
+      if (!root || my !== GEN) return;
       var w = q[qi++ % q.length];
       var opts = shuf([w].concat(distract(w, 3, "m")));
       lock = false;
@@ -10680,9 +10681,9 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   }
   function listen() {
     stop();
-    var lives = 3, streak = 0, wrong = [], q = deck(400), qi = 0, lock = false;
+    var my = GEN, lives = 3, streak = 0, wrong = [], q = deck(400), qi = 0, lock = false;
     function next() {
-      if (!root) return;
+      if (!root || my !== GEN) return;
       var w = q[qi++ % q.length];
       var opts = shuf([w].concat(distract(w, 3, "h")));
       lock = false;
@@ -10904,6 +10905,320 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     next();
   }
   st.textContent += "\n.gm-tw{display:grid;gap:10px}\n.gm-lv{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 16px;font:inherit;cursor:pointer;box-shadow:var(--sh)}\n.gm-lv .n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}\n.gm-lv .tx small{display:block;color:var(--mute);margin-top:2px}\n.gm-lv .st{color:var(--warn);font-size:20px;letter-spacing:2px;white-space:nowrap}.gm-lv .st i,.gm-stars i{font-style:normal;opacity:.22}\n.gm-lv.lock{opacity:.5;cursor:default;box-shadow:none}.gm-lv.lock .n{background:var(--mute)}\n.gm-stars{font-size:40px;color:var(--warn);letter-spacing:4px}\n.gm-mean{font-size:26px;font-weight:700;padding:18px 0 4px}\n";
+  function build() {
+    stop();
+    var my = GEN, b = wrongBank(), P = pool().filter(function(w) {
+      return w.h.length >= 2 && w.h.length <= 4;
+    });
+    if (P.length < 6) P = levelWords(curLv()).filter(function(w) {
+      return w.h.length >= 2 && w.h.length <= 4;
+    });
+    var seen = {}, Q = [];
+    shuf(P.filter(function(w) {
+      return b[w.h];
+    })).slice(0, 3).concat(shuf(P)).forEach(function(w) {
+      if (Q.length < 10 && !seen[w.h]) {
+        seen[w.h] = 1;
+        Q.push(w);
+      }
+    });
+    var allC = [];
+    levelWords(curLv()).forEach(function(w) {
+      w.h.split("").forEach(function(c) {
+        if (han(c) && allC.indexOf(c) < 0) allC.push(c);
+      });
+    });
+    var qi = 0, score = 0, wrong = [];
+    function next() {
+      if (!root || my !== GEN) return;
+      if (qi >= Q.length) return fin();
+      var w = Q[qi], ch = w.h.split(""), got = 0, miss = 0, done = false;
+      var near = [];
+      pool().forEach(function(x) {
+        x.h.split("").forEach(function(c) {
+          if (ch.indexOf(c) < 0 && near.indexOf(c) < 0 && x.h !== w.h && x.h.split("").some(function(y) {
+            return ch.indexOf(y) >= 0;
+          })) near.push(c);
+        });
+      });
+      var dec = [], nd = Math.max(3, 7 - ch.length);
+      shuf(near).concat(shuf(allC)).forEach(function(c) {
+        if (dec.length < nd && ch.indexOf(c) < 0 && dec.indexOf(c) < 0) dec.push(c);
+      });
+      var tray = shuf(ch.concat(dec));
+      frame("Lắp chữ", '<div class="gm-bar"><span>Từ ' + (qi + 1) + "/" + Q.length + "</span><span>Điểm <b>" + score + '</b></span><span></span></div><div class="gm-prog"><i style="width:' + qi / Q.length * 100 + '%"></i></div><div class="gm-q"><div class="gm-mean">' + esc(w.m) + '</div><div class="py" id="gmPy">' + esc(w.p) + '</div></div><div class="gm-slots">' + ch.map(function() {
+        return '<div class="gm-slot"></div>';
+      }).join("") + '</div><div class="gm-tray">' + tray.map(function(c, i) {
+        return '<button data-i="' + i + '">' + esc(c) + "</button>";
+      }).join("") + '</div><div class="gm-row"><button class="gm-btn" id="gmHint">🔊 Nghe từ</button></div><p class="gm-note">Chạm từng chữ theo đúng thứ tự. Sai 2 lần thì xem đáp án.</p>', true);
+      root.querySelector("#gmHint").onclick = function() {
+        say(w.h);
+      };
+      var slots = root.querySelectorAll(".gm-slot");
+      root.querySelector(".gm-tray").onclick = function(e) {
+        var bt = e.target.closest("button");
+        if (!bt || done || bt.classList.contains("used")) return;
+        var c = tray[+bt.dataset.i];
+        if (c === ch[got]) {
+          bt.classList.add("used");
+          slots[got].textContent = c;
+          slots[got].classList.add("f");
+          got++;
+          buzz(true);
+          if (got === ch.length) {
+            done = true;
+            score += miss ? 5 : 10;
+            if (!miss) markRight(w);
+            say(w.h);
+            qi++;
+            setTimeout(next, 900);
+          }
+        } else {
+          miss++;
+          buzz(false);
+          bt.classList.remove("bad");
+          void bt.offsetWidth;
+          bt.classList.add("bad");
+          if (miss >= 2) {
+            done = true;
+            markWrong(w);
+            uniqPush(wrong, w);
+            for (var k = got; k < ch.length; k++) {
+              slots[k].textContent = ch[k];
+              slots[k].classList.add("f");
+              slots[k].style.borderColor = "var(--bad)";
+            }
+            say(w.h);
+            qi++;
+            setTimeout(next, 1800);
+          }
+        }
+      };
+    }
+    function fin() {
+      stop();
+      var nb = setBest("build", score);
+      endScreen("Lắp chữ", score + " điểm", nb, "Kỷ lục: " + best("build") + " điểm · đúng ngay lần đầu được 10 điểm", wrong, build);
+    }
+    next();
+  }
+  function flip() {
+    stop();
+    var my = GEN, ws = [], sp = {}, sh = {};
+    deck(40).forEach(function(w) {
+      var p = w.p.toLowerCase();
+      if (ws.length < 6 && !sp[p] && !sh[w.h] && w.p) {
+        sp[p] = 1;
+        sh[w.h] = 1;
+        ws.push(w);
+      }
+    });
+    var cards = [];
+    ws.forEach(function(w, i) {
+      cards.push({ i, k: "h", t: w.h });
+      cards.push({ i, k: "p", t: w.p });
+    });
+    cards = shuf(cards);
+    var open2 = [], matched = 0, moves = 0, t0 = Date.now(), busy = false;
+    frame("Lật thẻ", '<div class="gm-bar"><span>Cặp <b id="gmM">0</b>/' + ws.length + '</span><span class="gt" id="gmT">0 giây</span><span>Lượt <b id="gmMv">0</b></span></div><div class="gm-grid">' + cards.map(function(c, j) {
+      return '<button class="gm-t gm-fc ' + (c.k === "h" ? "hz" : "vi") + '" data-j="' + j + '">' + esc(c.t) + "</button>";
+    }).join("") + '</div><p class="gm-note">Lật 2 thẻ một lượt, tìm chữ Hán và pinyin cùng một từ.</p>', true);
+    timer = setInterval(function() {
+      var el = root && root.querySelector("#gmT");
+      if (el) el.textContent = Math.round((Date.now() - t0) / 1e3) + " giây";
+    }, 500);
+    root.querySelector(".gm-grid").onclick = function(e) {
+      var bt = e.target.closest("button");
+      if (!bt || busy || bt.classList.contains("up") || bt.classList.contains("ok")) return;
+      var c = cards[+bt.dataset.j];
+      bt.classList.add("up");
+      if (c.k === "h") say(ws[c.i].h);
+      open2.push({ b: bt, c });
+      if (open2.length < 2) return;
+      moves++;
+      root.querySelector("#gmMv").textContent = moves;
+      var a = open2[0], z = open2[1];
+      open2 = [];
+      if (a.c.i === z.c.i) {
+        a.b.classList.add("ok");
+        z.b.classList.add("ok");
+        buzz(true);
+        matched++;
+        root.querySelector("#gmM").textContent = matched;
+        say(ws[a.c.i].h);
+        if (matched === ws.length) setTimeout(function() {
+          if (my !== GEN || !root) return;
+          stop();
+          var sec = Math.round((Date.now() - t0) / 1e3), nb = setBest("flip", moves, true);
+          endScreen("Lật thẻ", moves + " lượt", nb, "Kỷ lục: " + best("flip") + " lượt · lần này " + sec + " giây", [], flip);
+        }, 700);
+      } else {
+        busy = true;
+        buzz(false);
+        setTimeout(function() {
+          a.b.classList.remove("up");
+          z.b.classList.remove("up");
+          busy = false;
+        }, 950);
+      }
+    };
+  }
+  function tf() {
+    stop();
+    var my = GEN, T = 45e3, end = Date.now() + T, score = 0, combo = 0, n = 0, okN = 0, wrong = [], q = deck(400), qi = 0;
+    function mul() {
+      return combo >= 10 ? 3 : combo >= 4 ? 2 : 1;
+    }
+    function next() {
+      if (!root || my !== GEN) return;
+      var w = q[qi++ % q.length], lock = false, truth = Math.random() < 0.5, kind = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(w.p) && Math.random() < 0.45 ? "p" : "m", shown;
+      if (truth) shown = w[kind];
+      else if (kind === "p") {
+        var v = toneVar(w.p);
+        shown = v[0] || (distract(w, 1, "p")[0] || {}).p;
+      } else shown = (distract(w, 1, "m")[0] || {}).m;
+      if (!shown) {
+        truth = true;
+        shown = w[kind];
+      }
+      frame("Đúng hay sai", '<div class="gm-bar"><span>Điểm <b>' + score + '</b></span><span class="gm-combo">' + (combo >= 4 ? "Combo x" + mul() : "") + '</span><span class="gt" id="gmT"></span></div><div class="gm-prog"><i id="gmP"></i></div><div class="gm-q"><div class="big">' + esc(w.h) + '</div><div class="gm-claim">' + (kind === "p" ? "đọc là " : "nghĩa là ") + '<span style="color:var(--blue)">' + esc(shown) + '</span></div><div class="py" id="gmPy"></div></div><div class="gm-tf"><button class="no" data-v="0">✗ Sai</button><button class="yes" data-v="1">✓ Đúng</button></div><p class="gm-note">Sai bị trừ 2 giây. Đúng liên tiếp được nhân điểm.</p>', true);
+      tick();
+      root.querySelector(".gm-tf").onclick = function(e) {
+        var bt = e.target.closest("button");
+        if (!bt || lock) return;
+        lock = true;
+        n++;
+        var good = bt.dataset.v === "1" === truth;
+        root.querySelector("#gmPy").textContent = w.p + " · " + w.m;
+        if (good) {
+          combo++;
+          okN++;
+          score += 10 * mul();
+          buzz(true);
+          markRight(w);
+          bt.style.borderColor = "var(--ok)";
+        } else {
+          combo = 0;
+          end -= 2e3;
+          buzz(false);
+          markWrong(w);
+          uniqPush(wrong, w);
+          bt.style.borderColor = "var(--bad)";
+        }
+        say(w.h, 1);
+        setTimeout(next, good ? 450 : 1200);
+      };
+    }
+    function tick() {
+      if (my !== GEN) return;
+      var left = Math.max(0, end - Date.now()), t = root && root.querySelector("#gmT"), p = root && root.querySelector("#gmP");
+      if (t) t.textContent = Math.ceil(left / 1e3) + " giây";
+      if (p) p.style.width = left / T * 100 + "%";
+      if (!left) {
+        stop();
+        var nb = setBest("tf", score);
+        endScreen("Đúng hay sai", score + " điểm", nb, "Kỷ lục: " + best("tf") + " điểm · đúng " + okN + "/" + n + " câu", wrong, tf);
+      }
+    }
+    timer = setInterval(tick, 200);
+    next();
+  }
+  function rain() {
+    stop();
+    var my = GEN, lives = 3, score = 0, hits = 0, lvl = 1, wrong = [], q = deck(400), qi = 0, wave = null, last = 0;
+    frame("Mưa chữ", '<div class="gm-bar"><span id="gmL"></span><span>Điểm <b id="gmS">0</b></span><span>Cấp <b id="gmLv">1</b></span></div><div class="gm-target" id="gmTg"></div><div class="gm-field" id="gmF"></div><p class="gm-note">Chạm đúng chữ có nghĩa ở trên trước khi nó rơi chạm đáy. Cứ 5 từ đúng lên 1 cấp, rơi nhanh hơn.</p>', true);
+    var F = root.querySelector("#gmF");
+    function hud() {
+      root.querySelector("#gmL").innerHTML = "❤️".repeat(lives) + '<span style="opacity:.25">' + "❤️".repeat(3 - lives) + "</span>";
+      root.querySelector("#gmS").textContent = score;
+      root.querySelector("#gmLv").textContent = lvl;
+    }
+    function newWave() {
+      if (!root || my !== GEN) return;
+      var t = q[qi++ % q.length], k = lvl >= 3 ? 4 : 3, ws = shuf([t].concat(distract(t, k - 1, "h")));
+      F.innerHTML = "";
+      root.querySelector("#gmTg").innerHTML = esc(t.m) + (lvl <= 2 ? ' <small style="color:var(--mute);font-weight:500">' + esc(t.p) + "</small>" : "");
+      wave = { t, done: false, items: ws.map(function(w, i) {
+        var el = document.createElement("button");
+        el.className = "gm-drop";
+        el.textContent = w.h;
+        el.style.left = (i + 0.5) / ws.length * 100 + "%";
+        F.appendChild(el);
+        var it = { w, el, y: -50 - Math.random() * 90 };
+        el.onclick = function() {
+          hit(it);
+        };
+        return it;
+      }) };
+      last = Date.now();
+    }
+    function lose(msg) {
+      lives--;
+      buzz(false);
+      markWrong(wave.t);
+      uniqPush(wrong, wave.t);
+      hud();
+      root.querySelector("#gmTg").innerHTML = msg + ': <span class="hz">' + esc(wave.t.h) + "</span> " + esc(wave.t.p);
+      say(wave.t.h);
+      if (lives <= 0) {
+        wave.done = true;
+        setTimeout(function() {
+          if (my !== GEN || !root) return;
+          stop();
+          var nb = setBest("rain", score);
+          endScreen("Mưa chữ", score + " điểm", nb, "Kỷ lục: " + best("rain") + " điểm · đạt cấp " + lvl, wrong, rain);
+        }, 1200);
+      }
+    }
+    function hit(it) {
+      if (!wave || wave.done) return;
+      if (it.w === wave.t) {
+        wave.done = true;
+        it.el.classList.add("ok");
+        score += 10 * lvl;
+        hits++;
+        if (hits % 5 === 0) lvl++;
+        buzz(true);
+        markRight(it.w);
+        say(it.w.h);
+        hud();
+        setTimeout(newWave, 600);
+      } else {
+        it.el.classList.add("bad");
+        it.el.disabled = true;
+        lose("Sai rồi, đáp án");
+        if (lives > 0) {
+          wave.done = true;
+          wave.items.forEach(function(x) {
+            if (x.w === wave.t) x.el.classList.add("ok");
+          });
+          setTimeout(newWave, 1500);
+        }
+      }
+    }
+    timer = setInterval(function() {
+      if (!root || my !== GEN || !wave) return;
+      var now = Date.now(), dt = (now - last) / 1e3;
+      last = now;
+      if (wave.done) return;
+      var H = F.clientHeight, v = 38 + lvl * 10;
+      for (var i = 0; i < wave.items.length; i++) {
+        var it = wave.items[i];
+        it.y += v * dt;
+        it.el.style.top = it.y + "px";
+        if (it.y > H - 46 && it.w === wave.t) {
+          wave.done = true;
+          it.el.classList.add("bad");
+          lose("Rơi mất rồi");
+          if (lives > 0) setTimeout(newWave, 1500);
+          return;
+        }
+      }
+    }, 30);
+    hud();
+    newWave();
+  }
+  st.textContent += "\n.gm-slots{display:flex;gap:8px;justify-content:center;margin:12px 0 16px}\n.gm-slot{width:66px;height:74px;border:2px dashed var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif SC',serif;font-size:40px;background:var(--card)}\n.gm-slot.f{border-style:solid;border-color:var(--ok)}\n.gm-tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}\n.gm-tray button{width:74px;height:74px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;font-family:'Noto Serif SC',serif;font-size:38px;cursor:pointer;touch-action:manipulation}\n.gm-tray button.used{opacity:.2;pointer-events:none}.gm-tray button.bad{border-color:var(--bad);animation:gmshake .3s}\n.gm-fc{min-height:96px}.gm-fc:not(.up):not(.ok){background:var(--blue);border-color:var(--blue);color:transparent}\n.gm-fc.up{border-color:var(--blue)}.gm-t.gm-fc.ok{opacity:.55;border-color:var(--ok);pointer-events:none}\n.gm-claim{font-size:24px;font-weight:700;margin-top:10px}\n.gm-tf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}\n.gm-tf button{min-height:84px;border-radius:18px;font:inherit;font-size:22px;font-weight:800;border:2px solid var(--line);background:var(--card);cursor:pointer;touch-action:manipulation}\n.gm-tf .no{color:var(--bad)}.gm-tf .yes{color:var(--ok)}\n.gm-target{text-align:center;font-size:22px;font-weight:700;min-height:32px}\n.gm-field{position:relative;height:max(340px,52vh);border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;margin-top:10px;touch-action:manipulation}\n.gm-drop{position:absolute;top:-60px;transform:translateX(-50%);border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:6px 12px;font-family:'Noto Serif SC',serif;font-size:30px;cursor:pointer;white-space:nowrap;touch-action:manipulation}\n.gm-drop.bad{border-color:var(--bad)}.gm-drop.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}\n";
   function mount() {
     if (document.querySelector(".gm-open")) return;
     var b = document.createElement("button");
