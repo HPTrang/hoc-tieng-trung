@@ -4399,7 +4399,8 @@ html.nogap .skl>*{margin:4px 4px}</style><script>(function(){try{var d=document.
 
   <section id="write" hidden>
     <div class="wtop"><div class="sles"><label for="wLes">Luyện theo</label><select id="wLes" class="sel"></select></div>
-      <div class="seg" id="wMode" role="tablist" aria-label="Cách luyện"><button class="btn" data-m="see">1 · Xem nét</button><button class="btn" data-m="trace">2 · Tô theo</button><button class="btn" data-m="self">3 · Tự viết</button><button class="btn" data-m="sheet">4 · Trang luyện</button></div></div>
+      <div class="seg" id="wMode" role="tablist" aria-label="Cách luyện"><button class="btn" data-m="see">1 · Xem nét</button><button class="btn" data-m="trace">2 · Tô theo</button><button class="btn" data-m="self">3 · Tự viết</button><button class="btn" data-m="sheet">4 · Trang luyện</button><button class="btn" data-m="dict">5 · Chính tả</button><button class="btn" data-m="err">6 · Chữ hay sai</button></div></div>
+    <div id="wDict" hidden></div>
     <div id="wSheet" hidden>
       <div class="panel shead">
         <div class="shc"><span class="shbig" id="shChar"></span><div><b id="shPy"></b><small id="shWord"></small></div></div>
@@ -5141,7 +5142,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       if (x.t === "words") wi = i;
     });
     if (wi < 0) return;
-    st.splice(wi + 1, 0, { t: "pw", name: "Phát âm từ" }, { t: "hw", name: "Viết chữ" });
+    st.splice(wi + 1, 0, { t: "pw", name: "Phát âm từ" }, { t: "hw", name: "Viết chữ" }, { t: "dw", name: "Chính tả" });
     let di = st.findIndex((x) => x.t === "dialog");
     if (di < 0) di = st.findIndex((x) => x.t === "compose" || x.t === "claude" || x.t === "check");
     if (di < 0) di = st.length;
@@ -6073,7 +6074,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     $("tSub").textContent = "".concat(stageLabel2(st), " · ").concat(l.desc);
     $("lSteps").innerHTML = l.steps.map((x, i) => '<button class="stp '.concat(i === LS.i ? "on" : "", " ").concat(stepDone(l.id, i) ? "ok" : "", '" data-i="').concat(i, '"><span>').concat(stepDone(l.id, i) ? "✓" : !unlocked2(l) && x.t !== "check" ? "🔒" : i + 1, "</span>").concat(esc(x.name), "</button>")).join("");
     if (!unlocked2(l) && s.t !== "check") rLocked2(s, l);
-    else ({ learn: rLearn2, pick: rPick2, words: rWords2, lines: rLines2, dialog: rDialog2, claude: rClaude2, check: rCheck2, gram: rGram2, compose: rCompose2, pw: rPw2, hw: rHw, ls: rLs2, rd: rRd2 })[s.t](s, l);
+    else ({ learn: rLearn2, pick: rPick2, words: rWords2, lines: rLines2, dialog: rDialog2, claude: rClaude2, check: rCheck2, gram: rGram2, compose: rCompose2, pw: rPw2, hw: rHw, dw: rDw2, ls: rLs2, rd: rRd2 })[s.t](s, l);
     drawRoad2();
   }, goNext2 = function() {
     const l = LB[LS.id];
@@ -6843,6 +6844,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     return Math.max(240, Math.min(460, w, Math.max(h, 300)));
   }, wStop2 = function() {
     WS.tok++;
+    if (typeof dwStop2 === "function") dwStop2();
     try {
       WS.writer && WS.writer.cancelQuiz();
     } catch (e) {
@@ -6854,11 +6856,16 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     wStop2();
     const w = wWord2();
     for (const b of $("wMode").querySelectorAll("button")) b.classList.toggle("on", b.dataset.m === WO.mode);
-    const sh = WO.mode === "sheet";
+    const sh = WO.mode === "sheet", dm = WO.mode === "dict" || WO.mode === "err";
     $("wSheet").hidden = !sh;
-    document.querySelector("#write .wgrid").hidden = sh;
+    $("wDict").hidden = !dm;
+    document.querySelector("#write .wgrid").hidden = sh || dm;
     if (sh) {
       shShow2();
+      return;
+    }
+    if (dm) {
+      wdShow2();
       return;
     }
     if (!w) {
@@ -6914,7 +6921,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     WS.writer = wr;
     const st = $("wStat");
     st.className = "wstat";
-    const nS = WS.data[c].strokes.length;
+    const nS = WS.data[c].strokes.length, m0 = WS.mist;
     if (WO.mode === "see") {
       st.textContent = "Chữ ".concat(c, " có ").concat(nS, " nét");
       (_a2 = wr.showCharacter) == null ? void 0 : _a2.call(wr);
@@ -6958,6 +6965,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       onComplete: () => {
         if (tok !== WS.tok) return;
         WS.done[WS.ci] = true;
+        if (WO.mode === "self") weRec2(c, WS.mist - m0 < 3);
         if (WS.ci < cs.length - 1) {
           st.className = "wstat good";
           st.textContent = "Đúng rồi! Sang chữ tiếp…";
@@ -8381,8 +8389,219 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         location.reload();
       }
     };
+  }, weRec2 = function(c, ok) {
+    const r = WE[c] || (WE[c] = { b: 0, g: 0, s: 0 });
+    if (ok) {
+      r.g++;
+      r.s = (r.s || 0) + 1;
+    } else {
+      r.b++;
+      r.s = 0;
+    }
+    r.t = Date.now();
+    saveWE();
+    if (typeof wdBtn2 === "function") wdBtn2();
+  }, dwRun2 = function(box, items, o) {
+    const st = { q: items.map((x) => ({ w: x, re: false })), i: 0, first: {}, tok: 0, wr: null };
+    const alive = () => o.alive();
+    async function show() {
+      if (!alive()) return;
+      if (st.i >= st.q.length) return end();
+      const it = st.q[st.i], w = it.w, cs = hanChars(w.h);
+      let ci = 0, wBad = false;
+      const sz = Math.max(220, Math.min(360, (box.clientWidth || 360) - 24, innerHeight - 380));
+      box.innerHTML = '<div class="q pk">'.concat(pBar(st.i, st.q.length), '<p class="sub">').concat(esc(o.title), " · ").concat(st.i + 1, "/").concat(st.q.length).concat(it.re ? ' · <b style="color:var(--bad)">viết lại từ sai</b>' : "", '</p>\n    <div class="row" style="justify-content:center"><button class="btn pri" data-dw="say">▶ Nghe</button><button class="btn" data-dw="slow">Nghe chậm</button></div>\n    <p style="font-size:20px;font-weight:700;margin:8px 0 2px;text-align:center">').concat(esc(w.m || ""), '</p><p class="sub" style="text-align:center;margin:0">').concat(esc(w.p || ""), '</p>\n    <div class="wchars" id="dwCh" style="justify-content:center;margin:8px 0"></div>\n    <div class="wpad ckpad" style="--pad:').concat(sz, 'px;margin:6px auto"><svg class="tzg" viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98"/><path d="M50 1V99M1 50H99M1 1L99 99M99 1L1 99"/></svg><div id="dwPad"></div></div>\n    <p class="wstat" id="dwSt">Đang tải nét chữ…</p>\n    <div class="row" style="justify-content:center"><button class="btn" data-dw="help">Không nhớ, xem cách viết</button><button class="btn pri" data-dw="next" hidden>Từ tiếp →</button></div>\n    <p class="note" style="text-align:center">Tự viết không có nét mờ. Sai 3 nét hoặc phải xem cách viết thì chữ đó tính là sai và được đưa vào "Chữ hay sai".</p></div>');
+      const S2 = box.querySelector("#dwSt"), chips = () => {
+        box.querySelector("#dwCh").innerHTML = cs.map((c, i) => '<span class="'.concat(i < ci ? "ok" : "", " ").concat(i === ci ? "on" : "", '">').concat(i < ci ? esc(c) : "？", "</span>")).join("");
+      };
+      chips();
+      box.querySelector("[data-dw=say]").onclick = () => say2(w.h);
+      box.querySelector("[data-dw=slow]").onclick = () => say2(w.h, 0.7);
+      setTimeout(() => {
+        if (alive() && st.q[st.i] === it) say2(w.h);
+      }, 250);
+      let data;
+      try {
+        await hwLoad2();
+        data = await o.data();
+      } catch (e) {
+        S2.textContent = "Chưa tải được nét chữ. Kiểm tra mạng rồi thử lại.";
+        return;
+      }
+      if (!alive() || st.q[st.i] !== it) return;
+      if (cs.some((c) => !data[c])) {
+        st.i++;
+        return show();
+      }
+      const tok = ++st.tok, ink = getComputedStyle(document.body).color || "#0f1a33";
+      let wr = null, helped = false, m = 0;
+      const live = () => alive() && tok === st.tok;
+      function wc() {
+        const c = cs[ci];
+        chips();
+        box.querySelector("#dwPad").innerHTML = "";
+        m = 0;
+        helped = false;
+        wr = HanziWriter.create("dwPad", c, { width: sz, height: sz, padding: Math.round(sz * 0.06), showCharacter: false, showOutline: false, strokeColor: ink, outlineColor: "rgba(120,140,180,.3)", drawingColor: "#1f5be0", drawingWidth: Math.max(14, sz / 22), highlightColor: "#3d8bff", strokeAnimationSpeed: 1.2, delayBetweenStrokes: 200, charDataLoader: (ch, f) => f(data[ch]) });
+        st.wr = wr;
+        S2.className = "wstat";
+        S2.textContent = "Chữ ".concat(ci + 1, "/").concat(cs.length, " · tự viết, không có nét mờ");
+        qz();
+      }
+      function qz() {
+        const c = cs[ci], nS = data[c].strokes.length;
+        wr.quiz({
+          showHintAfterMisses: 3,
+          leniency: 1.05,
+          highlightOnComplete: true,
+          onMistake: (d) => {
+            if (!live()) return;
+            m++;
+            S2.className = "wstat bad";
+            S2.textContent = "Nét ".concat(d.strokeNum + 1, "/").concat(nS, " chưa đúng (sai ").concat(m, ")").concat(m >= 3 ? " · đã hiện gợi ý" : "");
+          },
+          onCorrectStroke: (d) => {
+            if (!live()) return;
+            S2.className = "wstat";
+            S2.textContent = "Nét ".concat(Math.min(d.strokeNum + 2, nS), "/").concat(nS);
+          },
+          onComplete: () => {
+            if (!live()) return;
+            const good = !helped && m < 3;
+            weRec2(c, good);
+            if (!good) wBad = true;
+            else {
+              WR[c] = Math.max(WR[c] || 0, 2);
+              saveW();
+            }
+            ci++;
+            if (ci < cs.length) {
+              S2.className = "wstat " + (good ? "good" : "bad");
+              S2.textContent = good ? "Đúng! Chữ tiếp…" : "Chữ ".concat(c, " cần luyện thêm. Chữ tiếp…");
+              setTimeout(() => {
+                if (live()) wc();
+              }, 850);
+              return;
+            }
+            chips();
+            fin();
+          }
+        });
+      }
+      box.querySelector("[data-dw=help]").onclick = () => {
+        if (!wr || !live()) return;
+        helped = true;
+        try {
+          wr.cancelQuiz();
+        } catch (e) {
+        }
+        S2.className = "wstat bad";
+        S2.textContent = "Xem cách viết chữ ".concat(cs[ci], " rồi viết lại theo nét mờ");
+        wr.showOutline();
+        wr.animateCharacter({ onComplete: () => {
+          if (!live()) return;
+          wr.hideCharacter();
+          qz();
+        } });
+      };
+      function fin() {
+        const good = !wBad;
+        track2(good, w.i);
+        if (!it.re) st.first[w.h] = good;
+        if (!good && !it.re) st.q.splice(Math.min(st.i + 3, st.q.length), 0, { w, re: true });
+        S2.className = "wstat " + (good ? "good" : "bad");
+        S2.innerHTML = (good ? "Viết đúng cả từ! " : "Có chữ viết sai, từ này sẽ quay lại để viết lại. ") + '<span class="hz" style="font-size:22px">'.concat(esc(w.h), "</span> ").concat(esc(w.p || ""));
+        say2(w.h);
+        box.querySelector("[data-dw=help]").hidden = true;
+        const nx = box.querySelector("[data-dw=next]");
+        nx.hidden = false;
+        nx.textContent = st.i < st.q.length - 1 ? "Từ tiếp →" : "Xem kết quả";
+        nx.onclick = () => {
+          st.i++;
+          show();
+          window.scrollTo(0, 0);
+        };
+      }
+      wc();
+    }
+    function end() {
+      const ks = Object.keys(st.first), n = ks.length, k = ks.filter((h) => st.first[h]).length;
+      o.onEnd({ pct: n ? Math.round(k / n * 100) : 0, k, n });
+    }
+    st.stop = () => {
+      st.tok++;
+      try {
+        st.wr && st.wr.cancelQuiz();
+      } catch (e) {
+      }
+    };
+    show();
+    return st;
+  }, rDw2 = function(s, l) {
+    const items = X.dwItems || (X.dwItems = (() => {
+      const seen = /* @__PURE__ */ new Set();
+      return shuffle(keyW(l).filter((w) => {
+        const cs = hanChars(w.h);
+        if (!cs.length || cs.length > 4 || seen.has(w.h)) return false;
+        seen.add(w.h);
+        return true;
+      })).slice(0, 10).map((w) => ({ h: w.h, p: w.p, m: w.v, i: (W.find((x) => x.h === w.h) || {}).i }));
+    })());
+    const tok = LTOK;
+    X.dwr = dwRun2(B, items, { title: "Chính tả: nghe rồi tự viết", alive: () => tok === LTOK && X.dwItems === items, data: () => strokesFor2(l.stage), onEnd: (r) => {
+      const pass = r.pct >= 70;
+      if (pass) markStep2(l.id, LS.i);
+      B.innerHTML = pRes2("Kết quả chính tả", r.pct, pass, "Tự viết đúng ngay lần đầu ".concat(r.k, "/").concat(r.n, " từ. ").concat(pass ? "Đạt!" : "Cần đúng ít nhất 70%. Làm lại nhé.", " Chữ viết sai đã được đưa vào Luyện viết › Chữ hay sai."), "");
+      $("pAgain").onclick = () => {
+        X.dwItems = null;
+        rDw2(s, l);
+      };
+    } });
+  }, dwStop2 = function() {
+    if (WD) {
+      WD.stop();
+      WD = null;
+    }
+  }, wdBtn2 = function() {
+    const b = $("wMode") && $("wMode").querySelector("[data-m=err]");
+    if (b) b.textContent = "6 · Chữ hay sai (" + weList().length + ")";
+  }, wdShow2 = function() {
+    dwStop2();
+    wdBtn2();
+    const box = $("wDict"), err = WO.mode === "err", data = WS.data || {};
+    let items;
+    if (err) {
+      items = weList().filter((c) => data[c]).slice(0, 12).map((c) => {
+        const w = W.find((x) => x.h === c) || W.find((x) => x.h.includes(c)) || { h: c, p: "", m: "" };
+        let p = w.p;
+        if (w.h !== c) {
+          const sy = pySyl2(w.p), cs = hanChars(w.h);
+          p = sy.length === cs.length ? sy[cs.indexOf(c)] : "";
+        }
+        return { h: c, p, m: w.h === c ? w.m : "chữ thiếu trong 「".concat(w.h.split(c).join("＿"), "」 · ").concat(w.m), i: w.i };
+      });
+      if (!items.length) {
+        box.innerHTML = '<div class="panel" style="text-align:center"><b>Chưa có chữ hay sai 🎉</b><p class="note">Khi bạn tự viết sai một chữ (ở bài học, Chính tả, Tự viết hoặc Kiểm tra), chữ đó sẽ vào đây. Viết đúng 3 lần liên tiếp thì chữ rời khỏi danh sách.</p></div>';
+        return;
+      }
+      items = items.concat(shuffle(items.slice()));
+    } else {
+      const weak = new Set(weList());
+      const L = WS.list.filter((w) => hanChars(w.h).length <= 4);
+      items = L.map((w) => [(hanChars(w.h).some((c) => weak.has(c)) ? -2 : 0) + ((WR[w.h] || 0) >= 2 ? 1 : 0) + Math.random(), w]).sort((a, b) => a[0] - b[0]).slice(0, 10).map((x) => ({ h: x[1].h, p: x[1].p, m: x[1].m, i: x[1].i }));
+      if (!items.length) {
+        box.innerHTML = '<p class="note">Chưa có từ để luyện.</p>';
+        return;
+      }
+    }
+    const tk = WS.tok;
+    WD = dwRun2(box, items, { title: err ? "Chữ hay sai" : "Chính tả", alive: () => WS.tok === tk && S.tab === "write", data: () => Promise.resolve(data), onEnd: (r) => {
+      box.innerHTML = '<div class="q pk" style="text-align:center"><p class="sub">Kết quả '.concat(err ? "luyện chữ hay sai" : "chính tả", '</p><div class="pkbig" style="color:').concat(r.pct >= 70 ? "var(--ok)" : "var(--bad)", '">').concat(r.k, "/").concat(r.n, "</div><p>").concat(err ? "Còn ".concat(weList().length, " chữ hay sai. Mỗi chữ cần viết đúng 3 lần liên tiếp mới rời danh sách.") : "từ tự viết đúng ngay lần đầu", '</p><div class="row" style="justify-content:center"><button class="btn pri" id="wdAgain">Lượt mới</button></div></div>');
+      $("wdAgain").onclick = wdShow2;
+      wdBtn2();
+    } });
   };
-  var rdParse = rdParse2, addPract = addPract2, start = start2, renderProg = renderProg2, region = region2, loadVoices = loadVoices2, syncV = syncV2, micTip = micTip2, webDict = webDict2, sayDevice = sayDevice2, say = say2, track = track2, streak = streak2, tmTop = tmTop2, tmRender = tmRender2, renderHome = renderHome2, setTab = setTab2, renderCard = renderCard2, flip = flip2, move = move2, pickOthers = pickOthers2, newQ = newQ2, newT = newT2, sPool = sPool2, sFill = sFill2, sBase = sBase2, sList = sList2, lcsMarks = lcsMarks2, scoreView = scoreView2, stopCd = stopCd2, startCd = startCd2, sRender = sRender2, reveal = reveal2, shadowScore = shadowScore2, micStart = micStart2, speakReady = speakReady2, scnList = scnList2, convIdle = convIdle2, bubble = bubble2, renderLog = renderLog2, cStat = cStat2, stopTimer = stopTimer2, startTimer = startTimer2, showHint = showHint2, buildPrompt = buildPrompt2, scriptBuild = scriptBuild2, scriptJudge = scriptJudge2, scriptTurn = scriptTurn2, finish = finish2, sendUser = sendUser2, cPartial = cPartial2, cState = cState2, stagePct = stagePct2, stageState = stageState2, curStageIdx = curStageIdx2, markStep = markStep2, nextTarget = nextTarget2, stageLabel = stageLabel2, pbMini = pbMini2, pbApply = pbApply2, drawRoad = drawRoad2, pbClose = pbClose2, renderStage = renderStage2, renderPath = renderPath2, cleanup = cleanup2, openLesson = openLesson2, renderLesson = renderLesson2, goNext = goNext2, finishBar = finishBar2, rLearn = rLearn2, rPick = rPick2, pickAnswer = pickAnswer2, rWords = rWords2, rLines = rLines2, lineMic = lineMic2, rDialog = rDialog2, dRender = dRender2, dTimer = dTimer2, dHint = dHint2, dEnd = dEnd2, dMic = dMic2, rClaude = rClaude2, pRes = pRes2, rPw = rPw2, pySyl = pySyl2, sylTone = sylTone2, yinF0 = yinF02, toneAnalyze = toneAnalyze2, decodeBlob = decodeBlob2, decodeAudio = decodeAudio2, toneDraw = toneDraw2, pwScore = pwScore2, pwMic = pwMic2, lsBuild = lsBuild2, rLs = rLs2, rdDict = rdDict2, rdWords = rdWords2, rRd = rRd2, fillLv = fillLv2, setLevel = setLevel2, hwLoad = hwLoad2, strokesFor = strokesFor2, wFill = wFill2, wBuild = wBuild2, padSize = padSize2, wStop = wStop2, wWord = wWord2, wShow = wShow2, wChips = wChips2, wChar = wChar2, shChars = shChars2, shStop = shStop2, shLayout = shLayout2, shShow = shShow2, shActivate = shActivate2, lesFill = lesFill2, sentsOf = sentsOf2, wordsOf = wordsOf2, segment = segment2, scoreRow = scoreRow2, mcq = mcq2, lnOpen = lnOpen2, lnNext = lnNext2, rdOpen = rdOpen2, rdNext = rdNext2, unlocked = unlocked2, qReply = qReply2, srSeed = srSeed2, srAns = srAns2, renderRvCard = renderRvCard2, rvStart = rvStart2, rvNext = rvNext2, ckBuild = ckBuild2, rCheck = rCheck2, cwRun = cwRun2, rCompose = rCompose2, spRun = spRun2, ckSkills = ckSkills2, grQ = grQ2, grCard = grCard2, grRun = grRun2, rGram = rGram2, grOpen = grOpen2, grShow = grShow2, ckRender = ckRender2, rLocked = rLocked2, renderList = renderList2, markSyl = markSyl2, pyIn = pyIn2, pyVariants = pyVariants2, hzOthers = hzOthers2, mmChars = mmChars2, mmSet = mmSet2, mmOpen = mmOpen2, mmHome = mmHome2, mmStart = mmStart2, mmCard = mmCard2, mmLearn = mmLearn2, mmOpts = mmOpts2, mmQ = mmQ2, mmAns = mmAns2, mmEnd = mmEnd2, syncSum = syncSum2, syncApply = syncApply2, syncLock = syncLock2, syncRender = syncRender2;
+  var rdParse = rdParse2, addPract = addPract2, start = start2, renderProg = renderProg2, region = region2, loadVoices = loadVoices2, syncV = syncV2, micTip = micTip2, webDict = webDict2, sayDevice = sayDevice2, say = say2, track = track2, streak = streak2, tmTop = tmTop2, tmRender = tmRender2, renderHome = renderHome2, setTab = setTab2, renderCard = renderCard2, flip = flip2, move = move2, pickOthers = pickOthers2, newQ = newQ2, newT = newT2, sPool = sPool2, sFill = sFill2, sBase = sBase2, sList = sList2, lcsMarks = lcsMarks2, scoreView = scoreView2, stopCd = stopCd2, startCd = startCd2, sRender = sRender2, reveal = reveal2, shadowScore = shadowScore2, micStart = micStart2, speakReady = speakReady2, scnList = scnList2, convIdle = convIdle2, bubble = bubble2, renderLog = renderLog2, cStat = cStat2, stopTimer = stopTimer2, startTimer = startTimer2, showHint = showHint2, buildPrompt = buildPrompt2, scriptBuild = scriptBuild2, scriptJudge = scriptJudge2, scriptTurn = scriptTurn2, finish = finish2, sendUser = sendUser2, cPartial = cPartial2, cState = cState2, stagePct = stagePct2, stageState = stageState2, curStageIdx = curStageIdx2, markStep = markStep2, nextTarget = nextTarget2, stageLabel = stageLabel2, pbMini = pbMini2, pbApply = pbApply2, drawRoad = drawRoad2, pbClose = pbClose2, renderStage = renderStage2, renderPath = renderPath2, cleanup = cleanup2, openLesson = openLesson2, renderLesson = renderLesson2, goNext = goNext2, finishBar = finishBar2, rLearn = rLearn2, rPick = rPick2, pickAnswer = pickAnswer2, rWords = rWords2, rLines = rLines2, lineMic = lineMic2, rDialog = rDialog2, dRender = dRender2, dTimer = dTimer2, dHint = dHint2, dEnd = dEnd2, dMic = dMic2, rClaude = rClaude2, pRes = pRes2, rPw = rPw2, pySyl = pySyl2, sylTone = sylTone2, yinF0 = yinF02, toneAnalyze = toneAnalyze2, decodeBlob = decodeBlob2, decodeAudio = decodeAudio2, toneDraw = toneDraw2, pwScore = pwScore2, pwMic = pwMic2, lsBuild = lsBuild2, rLs = rLs2, rdDict = rdDict2, rdWords = rdWords2, rRd = rRd2, fillLv = fillLv2, setLevel = setLevel2, hwLoad = hwLoad2, strokesFor = strokesFor2, wFill = wFill2, wBuild = wBuild2, padSize = padSize2, wStop = wStop2, wWord = wWord2, wShow = wShow2, wChips = wChips2, wChar = wChar2, shChars = shChars2, shStop = shStop2, shLayout = shLayout2, shShow = shShow2, shActivate = shActivate2, lesFill = lesFill2, sentsOf = sentsOf2, wordsOf = wordsOf2, segment = segment2, scoreRow = scoreRow2, mcq = mcq2, lnOpen = lnOpen2, lnNext = lnNext2, rdOpen = rdOpen2, rdNext = rdNext2, unlocked = unlocked2, qReply = qReply2, srSeed = srSeed2, srAns = srAns2, renderRvCard = renderRvCard2, rvStart = rvStart2, rvNext = rvNext2, ckBuild = ckBuild2, rCheck = rCheck2, cwRun = cwRun2, rCompose = rCompose2, spRun = spRun2, ckSkills = ckSkills2, grQ = grQ2, grCard = grCard2, grRun = grRun2, rGram = rGram2, grOpen = grOpen2, grShow = grShow2, ckRender = ckRender2, rLocked = rLocked2, renderList = renderList2, markSyl = markSyl2, pyIn = pyIn2, pyVariants = pyVariants2, hzOthers = hzOthers2, mmChars = mmChars2, mmSet = mmSet2, mmOpen = mmOpen2, mmHome = mmHome2, mmStart = mmStart2, mmCard = mmCard2, mmLearn = mmLearn2, mmOpts = mmOpts2, mmQ = mmQ2, mmAns = mmAns2, mmEnd = mmEnd2, syncSum = syncSum2, syncApply = syncApply2, syncLock = syncLock2, syncRender = syncRender2, weRec = weRec2, dwRun = dwRun2, rDw = rDw2, dwStop = dwStop2, wdBtn = wdBtn2, wdShow = wdShow2;
   const shuffle = (a) => {
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -8403,7 +8622,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     { k: "9", n: "HSK 9", band: 2, sub: "Cao cấp: thành thạo, chuyên ngành" }
   ];
   const BANDS = ["Sơ cấp", "Trung cấp", "Cao cấp"];
-  const PRACT = /* @__PURE__ */ new Set(["Phát âm từ", "Viết chữ", "Luyện nghe", "Bài đọc"]);
+  const PRACT = /* @__PURE__ */ new Set(["Phát âm từ", "Viết chữ", "Chính tả", "Luyện nghe", "Bài đọc"]);
   const SOON = {}, LESSONS = [], W = [];
   for (const s of STAGES) {
     const d = HSK.L[s.k];
@@ -8670,7 +8889,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     renderCard2();
     say2(W[i].h);
   };
-  const TT = { lesson: ["Bài học", ""], gram: ["Ngữ pháp", "Công thức câu, ví dụ có đọc mẫu, bài tập điền từ"], home: ["Lộ trình", "Phát âm → HSK 1 → HSK 2 → … → HSK 9, học để giao tiếp"], cards: ["Thẻ từ", "Lật thẻ, nghe phát âm, đánh dấu từ đã thuộc"], quiz: ["Trắc nghiệm", "Ưu tiên những từ bạn hay nhầm"], memo: ["Nhớ chữ", "Nhớ mặt chữ Hán và phiên âm: Hán Việt, nghe, chọn, tự gõ pinyin"], review: ["Ôn tập", "Ôn lại các từ đến hạn để nhớ lâu"], listen: ["Luyện nghe", "Nghe câu, nghe điền từ, nghe chọn từ"], read: ["Luyện đọc", "Đọc hiểu câu, sắp xếp câu, đọc hội thoại"], write: ["Luyện viết", "Xem thứ tự nét, tô theo, rồi tự viết bằng ngón tay hoặc bút"], tone: ["Thanh điệu", "Nhận đúng 4 thanh của tiếng phổ thông"], speak: ["Luyện nói", "Luyện theo các bài trong lộ trình: nói theo, phản xạ, hội thoại"], list: ["Từ vựng", "Tra cứu toàn bộ từ của cấp này"] };
+  const TT = { lesson: ["Bài học", ""], gram: ["Ngữ pháp", "Công thức câu, ví dụ có đọc mẫu, bài tập điền từ"], home: ["Lộ trình", "Phát âm → HSK 1 → HSK 2 → … → HSK 9, học để giao tiếp"], cards: ["Thẻ từ", "Lật thẻ, nghe phát âm, đánh dấu từ đã thuộc"], quiz: ["Trắc nghiệm", "Ưu tiên những từ bạn hay nhầm"], memo: ["Nhớ chữ", "Nhớ mặt chữ Hán và phiên âm: Hán Việt, nghe, chọn, tự gõ pinyin"], review: ["Ôn tập", "Ôn lại các từ đến hạn để nhớ lâu"], listen: ["Luyện nghe", "Nghe câu, nghe điền từ, nghe chọn từ"], read: ["Luyện đọc", "Đọc hiểu câu, sắp xếp câu, đọc hội thoại"], write: ["Luyện viết", "Xem nét, tô theo, tự viết, chính tả nghe-viết, luyện lại chữ hay sai"], tone: ["Thanh điệu", "Nhận đúng 4 thanh của tiếng phổ thông"], speak: ["Luyện nói", "Luyện theo các bài trong lộ trình: nói theo, phản xạ, hội thoại"], list: ["Từ vựng", "Tra cứu toàn bộ từ của cấp này"] };
   for (const b of document.querySelectorAll(".ptools button")) b.onclick = () => setTab2(b.dataset.t);
   $("psub").onclick = (e) => {
     const b = e.target.closest("button");
@@ -9507,6 +9726,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       $("pAgain").onclick = () => {
         X.i = 0;
         X.ok = {};
+        X.rep = {};
         X.ph = "demo";
         rHw(s, l);
       };
@@ -9581,7 +9801,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     }
     let m = 0;
     st.className = "wstat";
-    st.textContent = ph === "trace" ? "".concat(n, " nét · tô theo nét mờ, đúng thứ tự") : "".concat(n, " nét · tự viết, không có nét mờ");
+    st.textContent = ph === "trace" ? "".concat(n, " nét · tô theo nét mờ, đúng thứ tự") : "".concat(n, " nét · tự viết, không có nét mờ").concat(X.rep && X.rep[it.c] ? " · lần 2/2" : " · lần 1/2");
     wr.quiz({
       showHintAfterMisses: ph === "trace" ? 1 : 3,
       leniency: ph === "trace" ? 1.3 : 1.1,
@@ -9612,8 +9832,18 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         }
         const ok = m <= 2;
         track2(ok);
+        weRec2(it.c, ok);
         st.className = "wstat " + (ok ? "good" : "bad");
         if (ok) {
+          X.rep = X.rep || {};
+          X.rep[it.c] = (X.rep[it.c] || 0) + 1;
+          if (X.rep[it.c] < 2) {
+            st.textContent = "Đạt lần 1. Viết thêm lần 2 cho nhớ…";
+            setTimeout(() => {
+              if (alive()) rHw(s, l);
+            }, 1100);
+            return;
+          }
           X.ok[it.c] = 1;
           WR[it.c] = Math.max(WR[it.c] || 0, 2);
           saveW();
@@ -10120,6 +10350,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         const ok = m <= 2;
         st.className = "wstat " + (ok ? "good" : "bad");
         st.textContent = ok ? m ? "Đạt (sai ".concat(m, " nét)") : "Hoàn hảo!" : "Sai ".concat(m, " nét, chưa đạt. Xem lại cách viết.");
+        weRec2(c, ok);
         if (ok) WR[c] = Math.max(WR[c] || 0, 2), saveW();
         fin(ok);
       }
@@ -10188,7 +10419,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     const s = e.target.closest("[data-ms]");
     if (s) say2(s.dataset.ms);
   });
-  const SYNC_KEYS = () => [KEY, LNK, LPK, SK, STK, TMK, VK, "hsk-level", "hsk1-conv-opt", "hsk1-speak-opt", "lr-opt", "pb-mini", "srs-v1", "write-opt", "write-v1", "memo-v1", "game-v1"];
+  const SYNC_KEYS = () => [KEY, LNK, LPK, SK, STK, TMK, VK, "hsk-level", "hsk1-conv-opt", "hsk1-speak-opt", "lr-opt", "pb-mini", "srs-v1", "write-opt", "write-v1", "write-err-v1", "memo-v1", "game-v1"];
   const B64 = {
     enc: (u) => {
       let s = "";
@@ -10235,6 +10466,20 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     return o;
   }
   syncRender2();
+  let WE = {};
+  try {
+    WE = JSON.parse(localStorage.getItem("write-err-v1") || "{}");
+  } catch (e) {
+  }
+  const saveWE = () => {
+    try {
+      localStorage.setItem("write-err-v1", JSON.stringify(WE));
+    } catch (e) {
+    }
+  };
+  const weList = () => Object.keys(WE).filter((c) => WE[c].b > 0 && (WE[c].s || 0) < 3).sort((a, b) => WE[b].b - WE[b].g * 0.5 - (WE[a].b - WE[a].g * 0.5));
+  let WD = null;
+  setTimeout(wdBtn2, 0);
   ((_e = (_d = window.claude) == null ? void 0 : _d.hot) == null ? void 0 : _e.ready) ? window.claude.hot.ready(start2) : start2((_h = (_g = (_f = window.claude) == null ? void 0 : _f.hot) == null ? void 0 : _g.data) != null ? _h : {});
 }
 </script>
