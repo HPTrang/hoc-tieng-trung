@@ -10430,7 +10430,9 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   document.head.appendChild(st);
   var IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18" cy="14" r="1" fill="currentColor"/></svg>';
   var root = null, timer = null;
+  var GEN = 0;
   function stop() {
+    GEN++;
     if (timer) {
       clearInterval(timer);
       timer = null;
@@ -10492,7 +10494,16 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       return '<option value="' + k + '"' + (k === lv ? " selected" : "") + ">HSK " + k + "</option>";
     }).join("") + '</select><select id="gmSrc" aria-label="Phạm vi từ"><option value="all">Tất cả từ HSK ' + lv + " (" + levelWords(lv).length + ")</option>" + lessonsOf(lv).map(function(l) {
       return '<option value="' + l.id + '"' + (l.id === G.src ? " selected" : "") + ">" + esc(l.title) + "</option>";
-    }).join("") + '</select></div><div class="gm-cards"><button class="gm-card" data-play="match"><span class="gi">🧩</span><b>Ghép cặp</b><span>Ghép chữ Hán với nghĩa tiếng Việt, 3 màn liên tiếp. Càng nhanh càng tốt.</span><i>' + (best("match") != null ? "Kỷ lục: " + best("match") + " giây" : "Chưa chơi") + '</i></button><button class="gm-card" data-play="speed"><span class="gi">⚡</span><b>Đua 60 giây</b><span>Nhìn chữ, chọn nghĩa đúng. Đúng liên tiếp được nhân điểm, sai bị trừ 3 giây.</span><i>' + (best("speed") != null ? "Kỷ lục: " + best("speed") + " điểm" : "Chưa chơi") + '</i></button><button class="gm-card" data-play="listen"><span class="gi">🎧</span><b>Nghe chọn chữ</b><span>Nghe đọc rồi chạm đúng chữ Hán. Có 3 mạng, chơi đến khi hết mạng.</span><i>' + (best("listen") != null ? "Kỷ lục: " + best("listen") + " từ" : "Chưa chơi") + '</i></button></div><p class="gm-note">Đang dùng ' + nW + " từ. Từ bạn hay sai (" + nWrong + ") sẽ xuất hiện nhiều hơn cho đến khi nhớ.</p>");
+    }).join("") + '</select></div><div class="gm-cards"><button class="gm-card" data-play="match"><span class="gi">🧩</span><b>Ghép cặp</b><span>Ghép chữ Hán với nghĩa tiếng Việt, 3 màn liên tiếp. Càng nhanh càng tốt.</span><i>' + (best("match") != null ? "Kỷ lục: " + best("match") + " giây" : "Chưa chơi") + '</i></button><button class="gm-card" data-play="speed"><span class="gi">⚡</span><b>Đua 60 giây</b><span>Nhìn chữ, chọn nghĩa đúng. Đúng liên tiếp được nhân điểm, sai bị trừ 3 giây.</span><i>' + (best("speed") != null ? "Kỷ lục: " + best("speed") + " điểm" : "Chưa chơi") + '</i></button><button class="gm-card" data-play="listen"><span class="gi">🎧</span><b>Nghe chọn chữ</b><span>Nghe đọc rồi chạm đúng chữ Hán. Có 3 mạng, chơi đến khi hết mạng.</span><i>' + (best("listen") != null ? "Kỷ lục: " + best("listen") + " từ" : "Chưa chơi") + '</i></button><button class="gm-card" data-play="tower"><span class="gi">🏔️</span><b>Vượt ải</b><span>8 ải khó dần: từ chọn nghĩa có gợi ý đến nghe, phân biệt thanh điệu, chữ giống nhau và giới hạn giờ.</span><i>' + function() {
+      var s = tStars(), n = 0, k = 0;
+      for (var i = 0; i < TL.length; i++) {
+        if (s[i]) {
+          n++;
+          k += s[i];
+        }
+      }
+      return n ? "Đã qua " + n + "/8 ải · " + k + " sao" : "Chưa chơi";
+    }() + '</i></button></div><p class="gm-note">Đang dùng ' + nW + " từ. Từ bạn hay sai (" + nWrong + ") sẽ xuất hiện nhiều hơn cho đến khi nhớ.</p>");
     root.querySelector("#gmLv").onchange = function(e) {
       G.lv = e.target.value;
       G.src = "all";
@@ -10504,7 +10515,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     };
     [].forEach.call(root.querySelectorAll("[data-play]"), function(b) {
       b.onclick = function() {
-        ({ match, speed, listen })[b.dataset.play]();
+        ({ match, speed, listen, tower })[b.dataset.play]();
       };
     });
   }
@@ -10718,6 +10729,181 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     }
     next();
   }
+  var TL = [
+    { n: "Nhìn chữ chọn nghĩa", d: "3 đáp án, có pinyin gợi ý", q: "hm", k: 3, py: 1, t: 0 },
+    { n: "Nhìn chữ chọn nghĩa", d: "4 đáp án, không còn pinyin", q: "hm", k: 4, t: 0 },
+    { n: "Nghe chọn chữ", d: "Chỉ nghe, không thấy pinyin", q: "ah", k: 4, t: 0 },
+    { n: "Chữ → pinyin", d: "Đáp án nhiễu sai thanh điệu", q: "hp", k: 4, t: 0 },
+    { n: "Nghĩa → chữ", d: "Chữ nhiễu giống mặt chữ · 10 giây/câu", q: "mh", k: 4, t: 10 },
+    { n: "Nghe chọn nghĩa", d: "Không thấy chữ · 8 giây/câu", q: "am", k: 4, t: 8 },
+    { n: "Chữ → pinyin khó", d: "6 đáp án gần giống · 8 giây/câu", q: "hp", k: 6, t: 8 },
+    { n: "Tổng hợp tốc độ", d: "Trộn mọi kiểu · 6 đáp án · 6 giây/câu", q: "mix", k: 6, t: 6 }
+  ];
+  var TV = "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ";
+  function tKey() {
+    return curLv() + "|" + G.src;
+  }
+  function tStars() {
+    ST.tower = ST.tower || {};
+    return ST.tower[tKey()] || (ST.tower[tKey()] = []);
+  }
+  function toneVar(p) {
+    var out = {}, idx = [], i, a, t;
+    for (i = 0; i < p.length; i++) if (TV.indexOf(p[i]) >= 0) idx.push(i);
+    for (a = 0; a < idx.length; a++) {
+      i = idx[a];
+      var j = TV.indexOf(p[i]), b0 = j - j % 4;
+      for (t = 0; t < 4; t++) {
+        if (b0 + t === j) continue;
+        var v = p.slice(0, i) + TV[b0 + t] + p.slice(i + 1);
+        out[v] = 1;
+        if (idx.length > 1) {
+          var k = idx[(a + 1) % idx.length], jk = TV.indexOf(v[k]), bk = jk - jk % 4;
+          out[v.slice(0, k) + TV[bk + (jk % 4 + 1 + Math.floor(Math.random() * 3)) % 4] + v.slice(k + 1)] = 1;
+        }
+      }
+    }
+    delete out[p];
+    return shuf(Object.keys(out));
+  }
+  function optsFor(w, f, k) {
+    var o = [w], seen = {};
+    seen[w[f]] = 1;
+    function add(x) {
+      if (o.length < k && x && x[f] && !seen[x[f]] && (f !== "h" || x.m !== w.m)) {
+        seen[x[f]] = 1;
+        o.push(x);
+      }
+    }
+    var P = shuf(pool().filter(function(x) {
+      return x.h !== w.h;
+    }));
+    if (f === "p") toneVar(w.p).forEach(function(v) {
+      add({ h: "", p: v, m: "" });
+    });
+    if (f === "h") {
+      var cs = w.h.split("");
+      P.filter(function(x) {
+        return x.h.split("").some(function(c) {
+          return cs.indexOf(c) >= 0;
+        });
+      }).forEach(add);
+      P.filter(function(x) {
+        return x.h.length === w.h.length;
+      }).forEach(add);
+    }
+    if (f === "m") distract(w, k - 1, "m").forEach(add);
+    P.forEach(add);
+    levelWords(curLv()).forEach(add);
+    return shuf(o);
+  }
+  function tower() {
+    stop();
+    var S = tStars();
+    var h = '<div class="gm-tw">' + TL.map(function(L, i) {
+      var st2 = S[i] || 0, open2 = i === 0 || (S[i - 1] || 0) > 0;
+      return '<button class="gm-lv' + (open2 ? "" : " lock") + '" data-lv="' + i + '"' + (open2 ? "" : " disabled") + '><span class="n">' + (i + 1) + '</span><span class="tx"><b>' + esc(L.n) + "</b><small>" + esc(L.d) + '</small></span><span class="st">' + (open2 ? "★★★".slice(0, st2) + "<i>" + "★★★".slice(st2) + "</i>" : "🔒") + "</span></button>";
+    }).join("") + '</div><p class="gm-note">Mỗi ải 10 câu. Đúng từ 8 câu trở lên để mở ải tiếp theo (8 = 1 sao, 9 = 2 sao, 10 = 3 sao). Tiến độ ải lưu riêng cho từng bài.</p>';
+    frame("Vượt ải", h, true);
+    [].forEach.call(root.querySelectorAll("[data-lv]"), function(b) {
+      b.onclick = function() {
+        tPlay(+b.dataset.lv);
+      };
+    });
+  }
+  function tPlay(li) {
+    stop();
+    var my = GEN, L = TL[li], Q = deck(10), qi = 0, ok = 0, wrong = [];
+    function next() {
+      if (!root || my !== GEN) return;
+      if (qi >= Q.length) return fin();
+      var w = Q[qi], lock = false;
+      var q = L.q === "mix" ? ["hm", "ah", "hp", "mh", "am"][Math.floor(Math.random() * 5)] : L.q;
+      if (q === "hp" && !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(w.p)) q = "hm";
+      var f = q === "hp" ? "p" : q === "hm" || q === "am" ? "m" : "h", opts = optsFor(w, f, L.k), audio = q === "ah" || q === "am";
+      var ask = { hm: "Chữ này nghĩa là gì?", ah: "Nghe và chọn chữ đúng", hp: "Chữ này đọc là gì?", mh: "Chọn chữ Hán có nghĩa này", am: "Nghe và chọn nghĩa đúng" }[q];
+      var top = q === "hm" || q === "hp" ? '<div class="big">' + esc(w.h) + '</div><div class="py" id="gmPy">' + (L.py ? esc(w.p) : "") + "</div>" : audio ? '<button class="gm-play" id="gmPlay" aria-label="Nghe lại">🔊</button><div class="py" id="gmPy">Chạm loa để nghe lại</div>' : '<div class="gm-mean">' + esc(w.m) + '</div><div class="py" id="gmPy"></div>';
+      frame("Ải " + (li + 1) + " · " + L.n, '<div class="gm-bar"><span>Câu ' + (qi + 1) + "/10</span><span>Đúng <b>" + ok + '</b></span><span class="gt" id="gmT">' + (L.t ? L.t + " giây" : "") + '</span></div><div class="gm-prog"><i id="gmP" style="width:' + (L.t ? 100 : qi * 10) + '%"></i></div><p class="gm-note" style="margin:0">' + ask + '</p><div class="gm-q">' + top + '</div><div class="gm-opts' + (f === "h" ? " hz" : "") + '">' + opts.map(function(o, i) {
+        return '<button data-i="' + i + '">' + esc(o[f]) + "</button>";
+      }).join("") + "</div>", true);
+      var pl = root.querySelector("#gmPlay");
+      if (pl) {
+        pl.onclick = function() {
+          say(w.h);
+        };
+        setTimeout(function() {
+          say(w.h);
+        }, 250);
+      }
+      function ans(b) {
+        if (lock || !root || my !== GEN) return;
+        lock = true;
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        var good = !!b && opts[+b.dataset.i] === w;
+        [].forEach.call(root.querySelectorAll(".gm-opts button"), function(y, i) {
+          if (opts[i] === w) y.classList.add("ok");
+        });
+        if (b && !good) b.classList.add("bad");
+        var py = root.querySelector("#gmPy");
+        if (py) py.textContent = (b ? "" : "Hết giờ! ") + w.h + " · " + w.p + " · " + w.m;
+        if (good) {
+          ok++;
+          buzz(true);
+          markRight(w);
+        } else {
+          buzz(false);
+          markWrong(w);
+          uniqPush(wrong, w);
+        }
+        if (!audio || !good) say(w.h, 1);
+        qi++;
+        setTimeout(next, good ? 700 : 1600);
+      }
+      if (L.t) {
+        var dl = Date.now() + L.t * 1e3;
+        timer = setInterval(function() {
+          var left = dl - Date.now(), t = root && root.querySelector("#gmT"), p = root && root.querySelector("#gmP");
+          if (t) t.textContent = Math.max(0, Math.ceil(left / 1e3)) + " giây";
+          if (p) p.style.width = Math.max(0, left / (L.t * 10)) + "%";
+          if (left <= 0) ans(null);
+        }, 100);
+      }
+      root.querySelector(".gm-opts").onclick = function(e) {
+        var b = e.target.closest("button");
+        if (b) ans(b);
+      };
+    }
+    function fin() {
+      stop();
+      var stars = ok >= 10 ? 3 : ok >= 9 ? 2 : ok >= 8 ? 1 : 0, S = tStars(), nb = stars > (S[li] || 0);
+      if (nb) {
+        S[li] = stars;
+        save();
+      }
+      var wl = wrong.length ? '<div class="gm-wl"><b>Từ cần nhớ lại (' + wrong.length + ")</b>" + wrong.map(function(w, i) {
+        return '<button data-wi="' + i + '"><span class="hz">' + esc(w.h) + "</span><b>" + esc(w.p) + "</b><small>" + esc(w.m) + "</small></button>";
+      }).join("") + "</div>" : "";
+      frame("Ải " + (li + 1) + " · " + L.n, '<div class="gm-end"><div class="sc">' + ok + '/10</div><div class="gm-stars">' + "★★★".slice(0, stars) + "<i>" + "★★★".slice(stars) + '</i></div><div class="best">' + (stars ? li < TL.length - 1 ? nb && !(S[li + 1] || 0) ? "🎉 Đã mở ải " + (li + 2) + "!" : "Qua ải!" : "🏆 Bạn đã vượt hết 8 ải!" : "Cần đúng ít nhất 8 câu để qua ải.") + '</div><div class="gm-row">' + (stars && li < TL.length - 1 ? '<button class="gm-btn pri" data-a="nx">Ải tiếp theo →</button>' : "") + '<button class="gm-btn' + (stars && li < TL.length - 1 ? "" : " pri") + '" data-a="again">Chơi lại ải này</button><button class="gm-btn" data-a="list">Danh sách ải</button></div>' + wl + "</div>", true);
+      var nx = root.querySelector("[data-a=nx]");
+      if (nx) nx.onclick = function() {
+        tPlay(li + 1);
+      };
+      root.querySelector("[data-a=again]").onclick = function() {
+        tPlay(li);
+      };
+      root.querySelector("[data-a=list]").onclick = tower;
+      [].forEach.call(root.querySelectorAll("[data-wi]"), function(b) {
+        b.onclick = function() {
+          say(wrong[+b.dataset.wi].h);
+        };
+      });
+    }
+    next();
+  }
+  st.textContent += "\n.gm-tw{display:grid;gap:10px}\n.gm-lv{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 16px;font:inherit;cursor:pointer;box-shadow:var(--sh)}\n.gm-lv .n{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}\n.gm-lv .tx small{display:block;color:var(--mute);margin-top:2px}\n.gm-lv .st{color:var(--warn);font-size:20px;letter-spacing:2px;white-space:nowrap}.gm-lv .st i,.gm-stars i{font-style:normal;opacity:.22}\n.gm-lv.lock{opacity:.5;cursor:default;box-shadow:none}.gm-lv.lock .n{background:var(--mute)}\n.gm-stars{font-size:40px;color:var(--warn);letter-spacing:4px}\n.gm-mean{font-size:26px;font-weight:700;padding:18px 0 4px}\n";
   function mount() {
     if (document.querySelector(".gm-open")) return;
     var b = document.createElement("button");
