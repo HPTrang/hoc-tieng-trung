@@ -8765,6 +8765,33 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       const cut = (s) => s.replace(/^[^:]{1,24}:\s*/, "");
       return { sp, h: sp ? m[2] : x.h, p: sp ? cut(x.p) : x.p, v: sp ? cut(x.v) : x.v, full: x };
     });
+  }, xtTake2 = function(a, n) {
+    if (!a.length) return [];
+    let out = [];
+    while (out.length < n) {
+      let b = shuffle(a.slice());
+      if (out.length && b.length > 1 && b[0] === out[out.length - 1]) b.push(b.shift());
+      out = out.concat(b);
+    }
+    return out.slice(0, n);
+  }, xtPool2 = function(l, L) {
+    const m = /* @__PURE__ */ new Map();
+    const add = (x, src) => {
+      if (!x || !x.h || !xtHan(x.h)) return;
+      const k = cwNorm(x.h);
+      if (!m.has(k)) m.set(k, Object.assign({ full: { h: x.h, p: x.p, v: x.v } }, x, { src }));
+    };
+    L.forEach((x) => add(x, "rd"));
+    xtSents2(L).forEach((x) => add(x, "rd"));
+    l.steps.forEach((s) => {
+      if (s.t === "lines" || s.t === "compose") s.items.forEach((x) => add(x, "ln"));
+      if (s.t === "gram") s.items.forEach((g) => (g.ex || []).forEach((x) => add(x, "gr")));
+      if (s.t === "dialog") s.turns.forEach((t) => {
+        add(t, "dl");
+        add(t.a, "dl");
+      });
+    });
+    return [...m.values()];
   }, xtSave2 = function(l, k, pct) {
     const o = XT[l.id] || (XT[l.id] = {});
     o[k] = Math.max(o[k] || 0, pct);
@@ -8781,18 +8808,18 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       return;
     }
     const o = XT[l.id] || {};
-    B.innerHTML = '<div class="q pk"><p class="sub">★ Bài tập thêm từ bài đọc</p><p class="note" style="margin:4px 0 12px">Luyện thêm xoay quanh bài đọc đầu bài để nhớ chắc. <b>Không bắt buộc</b>, không tính vào phần mở khoá bài sau. Làm bao nhiêu lần cũng được, app lưu điểm cao nhất.</p>\n  '.concat([...new Set(XTT.map((t) => t[4]))].map((g) => '<h3 class="xth">'.concat(g, '</h3><div class="xtgrid">').concat(XTT.filter((t) => t[4] === g).map((t) => '<button class="xtcard" data-xg="'.concat(t[0], '"><b>').concat(t[1], " ").concat(t[2], "</b><span>").concat(t[3], '</span><i style="color:').concat((o[t[0]] || 0) >= 80 ? "var(--ok)" : "var(--mute)", '">').concat(o[t[0]] != null ? "Cao nhất " + o[t[0]] + "%" : "Chưa làm", "</i></button>")).join(""), "</div>")).join(""), "</div>");
+    B.innerHTML = '<div class="q pk"><p class="sub">★ Bài tập thêm từ bài đọc</p><p class="note" style="margin:4px 0 12px">Luyện thêm xoay quanh bài đọc đầu bài để nhớ chắc. <b>Không bắt buộc</b>, không tính vào phần mở khoá bài sau. Mỗi phần <b>30 câu</b>, lấy từ bài đọc, câu mẫu, ví dụ ngữ pháp và hội thoại của bài. Làm bao nhiêu lần cũng được, app lưu điểm cao nhất.</p>\n  '.concat([...new Set(XTT.map((t) => t[4]))].map((g) => '<h3 class="xth">'.concat(g, '</h3><div class="xtgrid">').concat(XTT.filter((t) => t[4] === g).map((t) => '<button class="xtcard" data-xg="'.concat(t[0], '"><b>').concat(t[1], " ").concat(t[2], "</b><span>").concat(t[3], '</span><i style="color:').concat((o[t[0]] || 0) >= 80 ? "var(--ok)" : "var(--mute)", '">').concat(o[t[0]] != null ? "Cao nhất " + o[t[0]] + "%" : "Chưa làm", "</i></button>")).join(""), "</div>")).join(""), "</div>");
   }, xtGo2 = function(l, k) {
     cleanup2();
-    const R = xtRd(l), L = xtLines2(R), tok = LTOK, alive = () => tok === LTOK && LS.x;
+    const R = xtRd(l), L = xtLines2(R), P = xtPool2(l, L), tok = LTOK, alive = () => tok === LTOK && LS.x;
     window.scrollTo(0, 0);
     if (k === "menu") return rXtra2(l);
     const hd = (i, n, ok) => '<div class="ckhead"><span>'.concat(XTT.find((x) => x[0] === k)[2], " · <b>").concat(i + 1, "/").concat(n, "</b></span><span>Đúng ").concat(ok, "</span></div>");
     if (k === "vc" || k === "nc") {
-      const items = shuffle(L.filter((x) => {
+      const items = xtTake2(P.filter((x) => {
         const n = xtHan(x.h);
-        return n >= 4 && n <= (k === "nc" ? 18 : 22);
-      })).slice(0, 10).map((x) => ({ h: x.h, p: x.p, v: x.v }));
+        return n >= 3 && n <= (k === "nc" ? 18 : 24);
+      }), XN).map((x) => ({ h: x.h, p: x.p, v: x.v || x.full.v }));
       let i = 0, ok = 0;
       const step = () => {
         if (!alive()) return;
@@ -8825,12 +8852,13 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     if (k === "dt") {
       const ws = allW(l).filter((w) => xtHan(w.h) >= 1 && !/[\s，]/.test(w.h));
       const items = [];
-      shuffle(L.filter((x) => xtHan(x.h) >= 5)).forEach((x) => {
-        if (items.length >= 12) return;
+      xtTake2(P.filter((x) => xtHan(x.h) >= 4), XN * 8).forEach((x) => {
+        if (items.length >= XN) return;
         const c = shuffle(ws.filter((w) => x.h.includes(w.h))).sort((a, b) => b.h.length - a.h.length)[0];
         if (!c) return;
         const pool = shuffle(ws.filter((w) => w.h !== c.h && w.h.length === c.h.length && !x.h.includes(w.h)));
         if (pool.length < 3) return;
+        if (items.length < XN * 0.9 && items.some((y) => y.x === x && y.w.h === c.h)) return;
         items.push({ x, w: c, opts: shuffle([c].concat(pool.slice(0, 3))) });
       });
       let i = 0, ok = 0;
@@ -8839,7 +8867,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         if (i >= items.length) return xtEnd2(l, k, ok, items.length);
         const q = items[i];
         let ans = false;
-        B.innerHTML = '<div class="q mcq">'.concat(hd(i, items.length, ok), '<p class="sub">Chọn từ đúng điền vào chỗ trống:</p><div class="sent hz" style="font-size:26px;line-height:1.7">').concat(esc(q.x.h.replace(q.w.h, "＿".repeat(q.w.h.length))), '</div><p class="sub">').concat(esc(q.x.v), '</p>\n      <div class="opts">').concat(q.opts.map((o, j) => '<button class="btn" data-xo="'.concat(j, '" style="font-size:22px"><span class="hz">').concat(esc(o.h), "</span></button>")).join(""), '</div><div class="fb" id="xtFb"></div><div class="row" style="justify-content:center"><button class="btn pri" id="xtNx" hidden>').concat(i < items.length - 1 ? "Câu tiếp →" : "Xem kết quả", "</button></div></div>");
+        B.innerHTML = '<div class="q mcq">'.concat(hd(i, items.length, ok), '<p class="sub">Chọn từ đúng điền vào chỗ trống:</p><div class="sent hz" style="font-size:26px;line-height:1.7">').concat(esc(q.x.h.replace(q.w.h, "＿".repeat(q.w.h.length))), '</div><p class="sub">').concat(esc(q.x.v || q.x.full.v), '</p>\n      <div class="opts">').concat(q.opts.map((o, j) => '<button class="btn" data-xo="'.concat(j, '" style="font-size:22px"><span class="hz">').concat(esc(o.h), "</span></button>")).join(""), '</div><div class="fb" id="xtFb"></div><div class="row" style="justify-content:center"><button class="btn pri" id="xtNx" hidden>').concat(i < items.length - 1 ? "Câu tiếp →" : "Xem kết quả", "</button></div></div>");
         B.querySelectorAll("[data-xo]").forEach((b) => b.onclick = () => {
           if (ans) return;
           ans = true;
@@ -8863,8 +8891,17 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       return step();
     }
     if (k === "sx") {
-      const n = L.length, sz = Math.min(5, Math.max(3, n > 12 ? 5 : 4)), starts = shuffle([...Array(Math.max(1, n - sz + 1)).keys()]).slice(0, 4).sort((a, b) => a - b);
-      const rounds = starts.map((s) => L.slice(s, s + sz));
+      const W2 = [];
+      for (let s = 0; s + 4 <= L.length; s++) W2.push(L.slice(s, s + 4));
+      l.steps.filter((x) => x.t === "dialog").forEach((d) => {
+        const seq = [];
+        d.turns.forEach((t) => {
+          seq.push({ h: t.h, p: t.p, v: t.v, full: t });
+          if (t.a) seq.push({ h: t.a.h, p: t.a.p, v: t.a.v, full: t.a });
+        });
+        for (let s = 0; s + 3 <= seq.length; s += 2) W2.push(seq.slice(s, s + (seq.length - s >= 4 ? 4 : 3)));
+      });
+      const rounds = xtTake2(W2, XN);
       let i = 0, ok = 0;
       const step = () => {
         if (!alive()) return;
@@ -8908,7 +8945,10 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         const y = L[j + 1];
         if (x.sp && y && y.sp && y.sp !== x.sp && /[？?]$/.test(x.h) && xtHan(y.h) <= 26) items.push({ q: { h: x.h, p: x.p, v: x.v }, a: y.h, ap: y.p, av: y.v, who: x.sp + " hỏi " + y.sp });
       });
-      const list = items.slice(0, 4).concat(shuffle(items.slice(4)).slice(0, 6));
+      l.steps.filter((x) => x.t === "dialog").forEach((d) => d.turns.forEach((t) => {
+        if (t.a && /[？?]/.test(t.h)) items.push({ q: { h: t.h, p: t.p, v: t.v }, a: t.a.h, ap: t.a.p, av: t.a.v, keys: t.keys });
+      }));
+      const list = items.slice(0, R.q.length).concat(xtTake2(items.slice(R.q.length), XN - R.q.length));
       let i = 0, ok = 0;
       const step = () => {
         if (!alive()) return;
@@ -8917,7 +8957,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         let done = false, res = null;
         const draw = (fb) => {
           const v = $("xtIn") ? $("xtIn").value : "";
-          B.innerHTML = '<div class="q mcq">'.concat(hd(i, list.length, ok), '<p class="sub">').concat(q.who ? esc(q.who) + ". Bạn hãy viết câu trả lời thay " + esc(q.who.split(" hỏi ")[1]) + ":" : "Trả lời câu hỏi về bài đọc bằng chữ Hán:", '</p>\n        <div class="row" style="justify-content:center;align-items:center"><div class="hz" style="font-size:26px">').concat(esc(q.q.h), '</div><button class="btn" data-say="').concat(esc(q.q.h), '">▶</button></div><p class="sub" style="margin:2px 0">').concat(esc(q.q.p), '</p><p class="sub">').concat(esc(q.q.v), '</p>\n        <input id="xtIn" class="cwin" type="text" lang="zh-CN" autocomplete="off" placeholder="Gõ câu trả lời bằng chữ Hán…" style="width:100%;font-size:22px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit" ').concat(done ? "disabled" : "", ">\n        ").concat(fb || "", '<div class="row" style="justify-content:center;margin-top:10px">').concat(done ? (res ? "" : '<button class="btn" id="xtSelf">Tôi viết đúng ý</button>') + '<button class="btn pri" id="xtNx">'.concat(i < list.length - 1 ? "Câu tiếp →" : "Xem kết quả", "</button>") : '<button class="btn" id="xtShow">Không biết · xem đáp án</button><button class="btn pri" id="xtOk">Kiểm tra</button>', '</div>\n        <details style="margin-top:12px;text-align:left"><summary style="cursor:pointer">Xem lại bài đọc</summary><div class="panel" style="margin-top:8px">').concat(R.t.map((x) => '<div class="hz" style="font-size:19px;padding:4px 0">'.concat(esc(x.h), "</div>")).join(""), "</div></details></div>");
+          B.innerHTML = '<div class="q mcq">'.concat(hd(i, list.length, ok), '<p class="sub">').concat(q.who ? esc(q.who) + ". Bạn hãy viết câu trả lời thay " + esc(q.who.split(" hỏi ")[1]) + ":" : q.keys ? "Trả lời câu hỏi này bằng chữ Hán (trả lời đúng ý là được):" : "Trả lời câu hỏi về bài đọc bằng chữ Hán:", '</p>\n        <div class="row" style="justify-content:center;align-items:center"><div class="hz" style="font-size:26px">').concat(esc(q.q.h), '</div><button class="btn" data-say="').concat(esc(q.q.h), '">▶</button></div><p class="sub" style="margin:2px 0">').concat(esc(q.q.p), '</p><p class="sub">').concat(esc(q.q.v), '</p>\n        <input id="xtIn" class="cwin" type="text" lang="zh-CN" autocomplete="off" placeholder="Gõ câu trả lời bằng chữ Hán…" style="width:100%;font-size:22px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit" ').concat(done ? "disabled" : "", ">\n        ").concat(fb || "", '<div class="row" style="justify-content:center;margin-top:10px">').concat(done ? (res ? "" : '<button class="btn" id="xtSelf">Tôi viết đúng ý</button>') + '<button class="btn pri" id="xtNx">'.concat(i < list.length - 1 ? "Câu tiếp →" : "Xem kết quả", "</button>") : '<button class="btn" id="xtShow">Không biết · xem đáp án</button><button class="btn pri" id="xtOk">Kiểm tra</button>', '</div>\n        <details style="margin-top:12px;text-align:left"><summary style="cursor:pointer">Xem lại bài đọc</summary><div class="panel" style="margin-top:8px">').concat(R.t.map((x) => '<div class="hz" style="font-size:19px;padding:4px 0">'.concat(esc(x.h), "</div>")).join(""), "</div></details></div>");
           const inp = $("xtIn");
           inp.value = v;
           if (!done) {
@@ -8954,7 +8994,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
           const v = ($("xtIn").value || "").trim();
           if (!v) return;
           const n = cwNorm(v), a = cwNorm(q.a);
-          const g = n.includes(a) || a.length > 2 && a.includes(n) && n.length >= a.length * 0.7 || lcsMarks2(q.a, v).pct >= (q.short ? 70 : 60);
+          const g = n.includes(a) || a.length > 2 && a.includes(n) && n.length >= a.length * 0.7 || lcsMarks2(q.a, v).pct >= (q.short ? 70 : 60) || !!q.keys && n.length >= 3 && q.keys.some((k2) => k2 && n.includes(cwNorm(k2))) && lcsMarks2(q.a, v).pct >= 40;
           fin(g, v);
         };
         draw();
@@ -8971,19 +9011,29 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         if (x.sp) cnt[x.sp] = (cnt[x.sp] || 0) + 1;
       });
       const roles = Object.keys(cnt).filter((s) => cnt[s] >= 2).sort((a, b) => cnt[b] - cnt[a]).slice(0, 4);
-      if (!roles.length) {
-        B.innerHTML = '<p class="note">Bài đọc này không có hội thoại để đóng vai.</p>';
-        return;
-      }
+      const start3 = (me) => {
+        const D = L.filter((x) => x.sp), T2 = [];
+        l.steps.filter((x) => x.t === "dialog").forEach((d) => d.turns.forEach((t) => {
+          if (t.a) T2.push(t);
+        }));
+        let mine = D.filter((x) => x.sp === me).length;
+        const ext = [];
+        if (T2.length) for (const t of xtTake2(T2, Math.max(0, XN - mine))) {
+          ext.push({ sp: "朋友", h: t.h, p: t.p, v: t.v }, { sp: me, h: t.a.h, p: t.a.p, v: t.a.v });
+          mine++;
+        }
+        xtRole2(l, me, D.concat(ext), tok);
+      };
+      if (!roles.length) return start3("我");
       B.innerHTML = '<div class="q pk" style="text-align:center"><p class="sub">🎭 Đóng vai</p><p>Bạn muốn đóng vai ai? App sẽ đọc lời các nhân vật khác, đến lượt bạn thì app chỉ hiện nghĩa tiếng Việt, bạn tự nói'.concat(dict ? " (bấm micro)" : "", ' hoặc gõ câu tiếng Trung.</p>\n      <div class="row" style="justify-content:center;flex-wrap:wrap">').concat(roles.map((r) => '<button class="btn pri" data-xr="'.concat(esc(r), '" style="font-size:20px"><span class="hz">').concat(esc(r), "</span> (").concat(cnt[r], " câu)</button>")).join(""), "</div></div>");
-      B.querySelectorAll("[data-xr]").forEach((b) => b.onclick = () => xtRole2(l, b.dataset.xr, L.filter((x) => x.sp), tok));
+      B.querySelectorAll("[data-xr]").forEach((b) => b.onclick = () => start3(b.dataset.xr));
     }
   }, xtRole2 = function(l, me, D, tok) {
     const alive = () => tok === LTOK && LS.x;
     let i = 0, ok = 0, n = 0;
     const log = [];
     const view = (dock) => {
-      B.innerHTML = '<div class="q mcq" style="text-align:left"><div class="ckhead"><span>🎭 Bạn là <b class="hz">'.concat(esc(me), "</b> · ").concat(Math.min(i + 1, D.length), "/").concat(D.length, "</span><span>Đúng ").concat(ok, "/").concat(n, '</span></div><div class="chat" style="max-height:none;min-height:0;height:auto">').concat(log.map((x) => x.me ? '<div class="msg me"><div class="bub"><div class="hz">'.concat(esc(x.said || "…"), "</div></div>").concat(x.fb, "</div>") : '<div class="msg ai"><div class="av hz">'.concat(esc(x.sp.slice(-1)), '</div><div class="bub"><small>').concat(esc(x.sp), '</small><div class="hz">').concat(esc(x.h), '</div><div class="py">').concat(esc(x.p), '</div><div class="vi">').concat(esc(x.v), '</div><div class="bact"><button data-say="').concat(esc(x.h), '">Nghe lại</button></div></div></div>')).join(""), "</div>").concat(dock || "", "</div>");
+      B.innerHTML = '<div class="q mcq" style="text-align:left"><div class="ckhead"><span>🎭 Bạn là <b class="hz">'.concat(esc(me), "</b> · lượt nói ").concat(n + 1, "/").concat(D.filter((x) => x.sp === me).length, "</span><span>Đúng ").concat(ok, "/").concat(n, '</span></div><div class="chat" style="max-height:none;min-height:0;height:auto">').concat(log.map((x) => x.me ? '<div class="msg me"><div class="bub"><div class="hz">'.concat(esc(x.said || "…"), "</div></div>").concat(x.fb, "</div>") : '<div class="msg ai"><div class="av hz">'.concat(esc(x.sp.slice(-1)), '</div><div class="bub"><small>').concat(esc(x.sp), '</small><div class="hz">').concat(esc(x.h), '</div><div class="py">').concat(esc(x.p), '</div><div class="vi">').concat(esc(x.v), '</div><div class="bact"><button data-say="').concat(esc(x.h), '">Nghe lại</button></div></div></div>')).join(""), "</div>").concat(dock || "", "</div>");
       const c = B.querySelector(".chat");
       if (c && c.lastElementChild) c.lastElementChild.scrollIntoView({ block: "nearest" });
     };
@@ -9131,9 +9181,10 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     const SS = xtSents2(L);
     const ws = allW(l).filter((w) => xtHan(w.h) >= 1 && !/[\s，]/.test(w.h));
     if (k === "ds") {
+      const P = xtPool2(l, L);
       const items = [];
-      shuffle(L.filter((x) => xtHan(x.h) >= 4)).forEach((x, n) => {
-        if (items.length >= 12) return;
+      xtTake2(P.filter((x) => xtHan(x.h) >= 4), XN).forEach((x, n) => {
+        if (items.length >= XN) return;
         let st = null, truth = n % 2 === 0;
         if (!truth) {
           if (x.sp && rnd(2)) {
@@ -9149,9 +9200,9 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         }
         if (truth) st = (x.sp ? "".concat(x.sp, "说：“") : "") + x.h + (x.sp ? "”" : "");
         items.push({
-          ask: '<p class="sub">Theo bài đọc, câu sau <b>đúng</b> hay <b>sai</b>?</p><div class="sent hz" style="font-size:24px;line-height:1.7">'.concat(esc(st), '</div><div class="row" style="justify-content:center"><button class="btn" data-say="').concat(esc(st), '">▶ Nghe</button></div>'),
+          ask: '<p class="sub">Câu sau có <b>đúng</b> như trong '.concat(XSRC[x.src] || "bài", ' không? (có thể bị đổi một từ hoặc đổi người nói)</p><div class="sent hz" style="font-size:24px;line-height:1.7">').concat(esc(st), '</div><div class="row" style="justify-content:center"><button class="btn" data-say="').concat(esc(st), '">▶ Nghe</button></div>'),
           opts: [{ t: "✓ Đúng", ok: truth }, { t: "✗ Sai", ok: !truth }],
-          fb: "Trong bài đọc:".concat(xtLineH(x)),
+          fb: "Trong ".concat(XSRC[x.src] || "bài", ":").concat(xtLineH(x)),
           say: x.h
         });
       });
@@ -9160,22 +9211,24 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     if (k === "tn") {
       const sps = [...new Set(L.filter((x) => x.sp).map((x) => x.sp))], pad = ["阿明", "王丽", "小张", "小月", "李小姐", "大卫", "王老师", "小李"];
       const items = R.q.map((q) => ({ ask: '<p class="sub">Chọn đáp án đúng theo bài đọc:</p><div class="hz" style="font-size:26px">'.concat(esc(q.h), '</div><p class="sub" style="margin:2px 0">').concat(esc(q.p), '</p><p class="sub">').concat(esc(q.v), "</p>"), opts: shuffle(q.opts.map((o) => ({ t: o.t, ok: o.ok, hz: 1, big: 1 }))), say: q.opts.find((o) => o.ok).t }));
+      const P = xtPool2(l, L);
       const dl = shuffle(L.filter((x) => x.sp && xtHan(x.h) >= 4));
-      dl.slice(0, 4).forEach((x) => {
+      dl.slice(0, 10).forEach((x) => {
         const others = shuffle([...new Set(sps.concat(pad))].filter((s) => s !== x.sp)).slice(0, 3);
         items.push({ ask: '<p class="sub">Ai nói câu này trong bài đọc?</p><div class="sent hz" style="font-size:24px">'.concat(esc(x.h), '</div><p class="sub">').concat(esc(x.v), "</p>"), opts: shuffle([{ t: x.sp, ok: 1, hz: 1, big: 1 }].concat(others.map((t) => ({ t, hz: 1, big: 1 })))), fb: xtLineH(x), say: x.h });
       });
-      shuffle(L.filter((x) => xtHan(x.h) >= 4)).slice(0, 4).forEach((x) => {
-        const others = shuffle(L.filter((y) => y !== x && y.v !== x.v)).slice(0, 3);
+      const need = XN - items.length;
+      xtTake2(P.filter((x) => xtHan(x.h) >= 3 && (x.v || "").length), Math.max(0, need)).forEach((x) => {
+        const others = shuffle(P.filter((y) => y !== x && y.v && y.v !== x.v)).slice(0, 3);
         items.push({ ask: '<p class="sub">Câu này nghĩa là gì?</p><div class="sent hz" style="font-size:24px">'.concat(esc(x.h), '</div><div class="row" style="justify-content:center"><button class="btn" data-say="').concat(esc(x.h), '">▶ Nghe</button></div>'), opts: shuffle([{ t: x.v, ok: 1 }].concat(others.map((y) => ({ t: y.v })))), fb: xtLineH(x), say: x.h });
       });
-      return xtMcq2(l, k, items.slice(0, R.q.length).concat(shuffle(items.slice(R.q.length))), alive, hd);
+      return xtMcq2(l, k, items.slice(0, R.q.length).concat(shuffle(items.slice(R.q.length))).slice(0, XN), alive, hd);
     }
     if (k === "sw") {
-      const items = shuffle(SS.filter((x) => {
+      const items = xtTake2(xtPool2(l, L).filter((x) => {
         const s = segment2(x.h);
-        return s.length >= 3 && s.length <= 11;
-      })).slice(0, 10);
+        return s.length >= 3 && s.length <= 12;
+      }), XN);
       let i = 0, ok = 0;
       const step = () => {
         if (!alive()) return;
@@ -9222,10 +9275,12 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       return step();
     }
     if (k === "py" || k === "hz") {
-      const items = shuffle(SS.filter((x) => {
+      let pool = xtPool2(l, L).filter((x) => {
         const n = xtHan(x.h);
-        return n >= 3 && n <= (k === "py" ? 14 : 16) && !/[A-Za-z]/.test(x.h);
-      })).slice(0, 10);
+        return n >= 3 && n <= (k === "py" ? 14 : 16) && !/[A-Za-z]/.test(x.h) && x.p;
+      });
+      if (pool.length < XN) pool = pool.concat(allW(l).filter((w) => xtHan(w.h) >= 2 && w.p).map((w) => ({ h: w.h, p: w.p, v: w.v, full: { h: w.h, p: w.p, v: w.v } })));
+      const items = xtTake2(pool, XN);
       let i = 0, ok = 0;
       const step = () => {
         if (!alive()) return;
@@ -9283,7 +9338,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       return step();
     }
   };
-  var rdParse = rdParse2, addPract = addPract2, start = start2, renderProg = renderProg2, region = region2, loadVoices = loadVoices2, syncV = syncV2, micTip = micTip2, webDict = webDict2, sayDevice = sayDevice2, say = say2, track = track2, streak = streak2, tmTop = tmTop2, tmRender = tmRender2, renderHome = renderHome2, setTab = setTab2, renderCard = renderCard2, flip = flip2, move = move2, pickOthers = pickOthers2, newQ = newQ2, newT = newT2, sPool = sPool2, sFill = sFill2, sBase = sBase2, sList = sList2, lcsMarks = lcsMarks2, scoreView = scoreView2, stopCd = stopCd2, startCd = startCd2, sRender = sRender2, reveal = reveal2, shadowScore = shadowScore2, micStart = micStart2, speakReady = speakReady2, scnList = scnList2, convIdle = convIdle2, bubble = bubble2, renderLog = renderLog2, cStat = cStat2, stopTimer = stopTimer2, startTimer = startTimer2, showHint = showHint2, buildPrompt = buildPrompt2, scriptBuild = scriptBuild2, scriptJudge = scriptJudge2, scriptTurn = scriptTurn2, finish = finish2, sendUser = sendUser2, cPartial = cPartial2, cState = cState2, stagePct = stagePct2, stageState = stageState2, curStageIdx = curStageIdx2, markStep = markStep2, nextTarget = nextTarget2, stageLabel = stageLabel2, pbMini = pbMini2, pbApply = pbApply2, drawRoad = drawRoad2, pbClose = pbClose2, renderStage = renderStage2, renderPath = renderPath2, cleanup = cleanup2, openLesson = openLesson2, renderLesson = renderLesson2, goNext = goNext2, finishBar = finishBar2, rLearn = rLearn2, rPick = rPick2, pickAnswer = pickAnswer2, rWords = rWords2, rLines = rLines2, lineMic = lineMic2, rDialog = rDialog2, dRender = dRender2, dTimer = dTimer2, dHint = dHint2, dEnd = dEnd2, dMic = dMic2, rClaude = rClaude2, pRes = pRes2, rPw = rPw2, pySyl = pySyl2, sylTone = sylTone2, yinF0 = yinF02, toneAnalyze = toneAnalyze2, decodeBlob = decodeBlob2, decodeAudio = decodeAudio2, toneDraw = toneDraw2, pwScore = pwScore2, pwMic = pwMic2, lsBuild = lsBuild2, rLs = rLs2, rdDict = rdDict2, rdWords = rdWords2, rRd = rRd2, fillLv = fillLv2, setLevel = setLevel2, hwLoad = hwLoad2, strokesFor = strokesFor2, wFill = wFill2, wBuild = wBuild2, padSize = padSize2, wStop = wStop2, wWord = wWord2, wShow = wShow2, wChips = wChips2, wChar = wChar2, shChars = shChars2, shStop = shStop2, shLayout = shLayout2, shShow = shShow2, shActivate = shActivate2, lesFill = lesFill2, sentsOf = sentsOf2, wordsOf = wordsOf2, segment = segment2, scoreRow = scoreRow2, mcq = mcq2, lnOpen = lnOpen2, lnNext = lnNext2, rdOpen = rdOpen2, rdNext = rdNext2, unlocked = unlocked2, qReply = qReply2, srSeed = srSeed2, srAns = srAns2, renderRvCard = renderRvCard2, rvStart = rvStart2, rvNext = rvNext2, ckBuild = ckBuild2, rCheck = rCheck2, cwRun = cwRun2, rCompose = rCompose2, spRun = spRun2, ckSkills = ckSkills2, grQ = grQ2, grCard = grCard2, grRun = grRun2, rGram = rGram2, grOpen = grOpen2, grShow = grShow2, ckRender = ckRender2, rLocked = rLocked2, renderList = renderList2, markSyl = markSyl2, pyIn = pyIn2, pyVariants = pyVariants2, hzOthers = hzOthers2, mmChars = mmChars2, mmSet = mmSet2, mmOpen = mmOpen2, mmHome = mmHome2, mmStart = mmStart2, mmCard = mmCard2, mmLearn = mmLearn2, mmOpts = mmOpts2, mmQ = mmQ2, mmAns = mmAns2, mmEnd = mmEnd2, syncSum = syncSum2, syncApply = syncApply2, syncLock = syncLock2, syncRender = syncRender2, weRec = weRec2, dwRun = dwRun2, rDw = rDw2, dwStop = dwStop2, wdBtn = wdBtn2, wdShow = wdShow2, xtLines = xtLines2, xtSave = xtSave2, xtEnd = xtEnd2, rXtra = rXtra2, xtGo = xtGo2, xtRole = xtRole2, xtMcq = xtMcq2, xtSents = xtSents2, xtExtra = xtExtra2;
+  var rdParse = rdParse2, addPract = addPract2, start = start2, renderProg = renderProg2, region = region2, loadVoices = loadVoices2, syncV = syncV2, micTip = micTip2, webDict = webDict2, sayDevice = sayDevice2, say = say2, track = track2, streak = streak2, tmTop = tmTop2, tmRender = tmRender2, renderHome = renderHome2, setTab = setTab2, renderCard = renderCard2, flip = flip2, move = move2, pickOthers = pickOthers2, newQ = newQ2, newT = newT2, sPool = sPool2, sFill = sFill2, sBase = sBase2, sList = sList2, lcsMarks = lcsMarks2, scoreView = scoreView2, stopCd = stopCd2, startCd = startCd2, sRender = sRender2, reveal = reveal2, shadowScore = shadowScore2, micStart = micStart2, speakReady = speakReady2, scnList = scnList2, convIdle = convIdle2, bubble = bubble2, renderLog = renderLog2, cStat = cStat2, stopTimer = stopTimer2, startTimer = startTimer2, showHint = showHint2, buildPrompt = buildPrompt2, scriptBuild = scriptBuild2, scriptJudge = scriptJudge2, scriptTurn = scriptTurn2, finish = finish2, sendUser = sendUser2, cPartial = cPartial2, cState = cState2, stagePct = stagePct2, stageState = stageState2, curStageIdx = curStageIdx2, markStep = markStep2, nextTarget = nextTarget2, stageLabel = stageLabel2, pbMini = pbMini2, pbApply = pbApply2, drawRoad = drawRoad2, pbClose = pbClose2, renderStage = renderStage2, renderPath = renderPath2, cleanup = cleanup2, openLesson = openLesson2, renderLesson = renderLesson2, goNext = goNext2, finishBar = finishBar2, rLearn = rLearn2, rPick = rPick2, pickAnswer = pickAnswer2, rWords = rWords2, rLines = rLines2, lineMic = lineMic2, rDialog = rDialog2, dRender = dRender2, dTimer = dTimer2, dHint = dHint2, dEnd = dEnd2, dMic = dMic2, rClaude = rClaude2, pRes = pRes2, rPw = rPw2, pySyl = pySyl2, sylTone = sylTone2, yinF0 = yinF02, toneAnalyze = toneAnalyze2, decodeBlob = decodeBlob2, decodeAudio = decodeAudio2, toneDraw = toneDraw2, pwScore = pwScore2, pwMic = pwMic2, lsBuild = lsBuild2, rLs = rLs2, rdDict = rdDict2, rdWords = rdWords2, rRd = rRd2, fillLv = fillLv2, setLevel = setLevel2, hwLoad = hwLoad2, strokesFor = strokesFor2, wFill = wFill2, wBuild = wBuild2, padSize = padSize2, wStop = wStop2, wWord = wWord2, wShow = wShow2, wChips = wChips2, wChar = wChar2, shChars = shChars2, shStop = shStop2, shLayout = shLayout2, shShow = shShow2, shActivate = shActivate2, lesFill = lesFill2, sentsOf = sentsOf2, wordsOf = wordsOf2, segment = segment2, scoreRow = scoreRow2, mcq = mcq2, lnOpen = lnOpen2, lnNext = lnNext2, rdOpen = rdOpen2, rdNext = rdNext2, unlocked = unlocked2, qReply = qReply2, srSeed = srSeed2, srAns = srAns2, renderRvCard = renderRvCard2, rvStart = rvStart2, rvNext = rvNext2, ckBuild = ckBuild2, rCheck = rCheck2, cwRun = cwRun2, rCompose = rCompose2, spRun = spRun2, ckSkills = ckSkills2, grQ = grQ2, grCard = grCard2, grRun = grRun2, rGram = rGram2, grOpen = grOpen2, grShow = grShow2, ckRender = ckRender2, rLocked = rLocked2, renderList = renderList2, markSyl = markSyl2, pyIn = pyIn2, pyVariants = pyVariants2, hzOthers = hzOthers2, mmChars = mmChars2, mmSet = mmSet2, mmOpen = mmOpen2, mmHome = mmHome2, mmStart = mmStart2, mmCard = mmCard2, mmLearn = mmLearn2, mmOpts = mmOpts2, mmQ = mmQ2, mmAns = mmAns2, mmEnd = mmEnd2, syncSum = syncSum2, syncApply = syncApply2, syncLock = syncLock2, syncRender = syncRender2, weRec = weRec2, dwRun = dwRun2, rDw = rDw2, dwStop = dwStop2, wdBtn = wdBtn2, wdShow = wdShow2, xtLines = xtLines2, xtTake = xtTake2, xtPool = xtPool2, xtSave = xtSave2, xtEnd = xtEnd2, rXtra = rXtra2, xtGo = xtGo2, xtRole = xtRole2, xtMcq = xtMcq2, xtSents = xtSents2, xtExtra = xtExtra2;
   const shuffle = (a) => {
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -11201,6 +11256,8 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     ["dv", "🎭", "Đóng vai", "Nhập vai một nhân vật, nghe người kia nói rồi tự nói / gõ lời của mình", "Nói"]
   ];
   const xtHan = (s) => (s.match(/[\u3400-\u9fff]/g) || []).length;
+  const XN = 30;
+  const XSRC = { rd: "bài đọc", ln: "câu mẫu", gr: "ví dụ ngữ pháp", dl: "hội thoại của bài" };
   const xtLineH = (x) => '<div class="hz" style="font-size:21px;margin-top:6px">'.concat(esc(x.full.h), '</div><div class="py">').concat(esc(x.full.p), '</div><div class="vi">').concat(esc(x.full.v), "</div>");
   const xtPyN = (s) => String(s || "").toLowerCase().normalize("NFC").replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü0-9]/g, "").replace(/yí|yì/g, "yī").replace(/bú/g, "bù");
   const xtPyIn = (s) => xtPyN(pyIn2(String(s || "").replace(/[，。！？,.!?:：；;“”"]/g, " ")));
