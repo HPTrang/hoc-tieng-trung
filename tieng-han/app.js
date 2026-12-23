@@ -27,6 +27,13 @@
     if (v && !st.giong && NAM.test(v.name)) u.pitch = 1.5; // máy chỉ có giọng nam thì nâng cao độ
     synth.speak(u);
   }
+  // Đọc nhiều câu liền nhau, mỗi phần tử là [câu, cao độ]
+  function noi(ds) {
+    if (!synth) return;
+    synth.cancel();
+    const v = koVoice();
+    ds.forEach(([t, p]) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 0.9; u.pitch = p; if (v) u.voice = v; synth.speak(u); });
+  }
   function voiceNote() {
     const el = document.getElementById('voice');
     if (el) el.hidden = !!synth && (!synth.getVoices().length || !!koVoice());
@@ -631,6 +638,8 @@
     const c = CAPS.includes(+id) ? +id : 0, on = c && NUT.find(n => n.id === `r${c}-${tab}`);
     document.body.classList.remove('mocay');
     document.querySelectorAll('.nav a').forEach(x => x.toggleAttribute('aria-current', x.getAttribute('href') === `#/${['luyen', 'tro-choi', 'on-tu', 'topik', 'tien-do'].includes(a) ? a : ''}`));
+    const dang = document.querySelector('.nav [aria-current]');
+    if (dang) dang.parentNode.scrollLeft = dang.offsetLeft - 60;
     cay();
     if (h) { if (moNut(h.id)) hangul(h); else khoaTrang(h.id); } else if (b) lesson(b, tab); else if (a === 'ghep') builder(); else if (a === 'viet') write(id);
     else if (a === 'on-tu') onTu(); else if (a === 'tu-dien') tuDien(); else if (a === 'tien-do') tienDo();
@@ -651,7 +660,7 @@
   });
   $('mo-cay').onclick = () => document.body.classList.toggle('mocay');
   $('man').onclick = () => document.body.classList.remove('mocay');
-  Object.assign(KR, { app: { el: app, $, st, save, say, stop: () => synth && synth.cancel(), mix, ko, attr, dem, item, route } });
+  Object.assign(KR, { app: { el: app, $, st, save, say, noi, stop: () => synth && synth.cancel(), mix, ko, attr, dem, item, route } });
   const opt = (id, k) => {
     const b = document.getElementById(id);
     const draw = () => { b.setAttribute('aria-pressed', st[k]); document.body.classList.toggle('norom', !st.rom); };
@@ -660,6 +669,6 @@
   };
   opt('rom', 'rom'); opt('slow', 'slow');
   window.addEventListener('hashchange', route);
-  route();
+  document.addEventListener('DOMContentLoaded', route); // chờ các file nạp sau (thi TOPIK)
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();

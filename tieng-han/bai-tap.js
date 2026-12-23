@@ -119,7 +119,10 @@
   const mauBai = bs => KR.bt.tron(bs, [['ngheNghia', 4], ['ngheCau', 3], ['tuNghia', 3], ['nghiaTu', 3], ['dien', 5], ['dich', 2], ['xep', 3], ['goTu', 2]]);
 
   KR.bt = {
-    LOAI, seeded, shuffle: a => { const r = rnd; rnd = Math.random; const o = shuffle(a); rnd = r; return o; },
+    LOAI, seeded, shuffle: a => shuffle(a),
+    sinh: (loai, bs, n) => sinh(loai, bs, n),
+    // Chạy fn với bộ ngẫu nhiên cố định theo mã
+    coDinh(ma, fn) { rnd = seeded(ma); try { return fn(); } finally { rnd = Math.random; } },
     luyen: (loai, bs, n) => sinh(loai, bs, n || 30, true),
     tron: (bs, mau) => mau.flatMap(([l, n]) => sinh(l, bs, n, true)),
     chinh: b => mauBai([b]),

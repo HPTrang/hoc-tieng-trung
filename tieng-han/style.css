@@ -132,3 +132,17 @@ p{margin:0 0 12px}
 .troi b{position:absolute;left:0;right:0;text-align:center;font-size:30px}
 select.o{margin-top:6px}
 @media (max-width:480px){.brand b{display:none}}
+.tp-ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 24px}
+.tp-ds a{display:flex;flex-direction:column;gap:3px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.tp-ds small{color:var(--mute)}
+.tp-ul{margin:0;padding-left:20px;line-height:1.7}
+.tp-dau{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;margin:0 -16px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.tp-dau span:first-child{flex:1;min-width:0}.tp-dau small{display:block;color:var(--mute)}
+#gio{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}#gio.gap{color:var(--bad)}
+.tp-dan{margin:24px 0 10px;font-size:16px}
+.tp-bai{white-space:pre-wrap;font-size:18px;line-height:1.8;margin:0 0 10px}
+.card fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}.card legend{font-weight:600;padding:0;margin-bottom:4px}
+.card fieldset label{display:flex;gap:10px;align-items:baseline;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;font-size:17px}
+.card textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:18px;line-height:1.7;background:var(--bg);color:var(--ink)}
+.card input[type=number]{width:80px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+.tp-xem.loc .tp-ok{display:none}.tp-d{color:var(--ok)}.tp-s{color:var(--bad)}
