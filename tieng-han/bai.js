@@ -62,7 +62,7 @@
     src.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
       if (l.startsWith('# ')) {
         const c = cot(l.slice(2)), n = +c[0];
-        Object.assign(b, { id: 'b' + n, cap: n > 12 ? 2 : 1, so: n > 12 ? n - 12 : n, ten: c[1], han: c[2], mota: c[3] });
+        Object.assign(b, { id: 'b' + n, cap: Math.ceil(n / 12), so: (n - 1) % 12 + 1, ten: c[1], han: c[2], mota: c[3] });
       } else if (l.startsWith('= ')) {
         const m = l.slice(2).match(/^(\S+)\s*(.*)$/);
         muc = m[1];

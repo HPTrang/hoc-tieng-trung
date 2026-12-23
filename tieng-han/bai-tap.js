@@ -116,7 +116,7 @@
   const tron = (bs, mau) => mau.flatMap(([l, n]) => sinh(l, bs, n));
 
   // Kiểm tra cuối bài: đủ nghe, đọc, ngữ pháp, viết
-  const mauBai = bs => tron(bs, [['ngheNghia', 4], ['ngheCau', 3], ['tuNghia', 3], ['nghiaTu', 3], ['dien', 5], ['dich', 2], ['xep', 3], ['goTu', 2]]);
+  const mauBai = bs => KR.bt.tron(bs, [['ngheNghia', 4], ['ngheCau', 3], ['tuNghia', 3], ['nghiaTu', 3], ['dien', 5], ['dich', 2], ['xep', 3], ['goTu', 2]]);
 
   KR.bt = {
     LOAI, seeded, shuffle: a => { const r = rnd; rnd = Math.random; const o = shuffle(a); rnd = r; return o; },
