@@ -280,15 +280,21 @@ function openLesson(id, st = 0) {
   else role(b, l, () => { mark(); }, fwdName, forward, id);
 }
 
+// Bỏ trống từ dài nhất của cụm từ trong câu ví dụ
+function gap(p) {
+  const has = p.en.toLowerCase().match(/[a-z']+/g), ws = [...p.ex.matchAll(/[A-Za-z']+/g)];
+  const inP = ws.filter((m) => m[0].length > 2 && has.includes(m[0].toLowerCase()));
+  const m = (inP.length ? inP : ws).sort((a, c) => c[0].length - a[0].length)[0], w = m[0];
+  return { w, fill: p.ex.slice(0, m.index) + w[0] + '____' + p.ex.slice(m.index + w.length) };
+}
 function build(l) {
   const P = shuf(l.ph), other = (p, k) => shuf(l.ph.filter((x) => x !== p)).slice(0, 3).map((x) => x[k]);
   const Q = [];
   P.slice(0, 3).forEach((p) => Q.push({ h: 'Nghe rồi chọn nghĩa đúng', say: p.en, a: p.vi, o: shuf([p.vi, ...other(p, 'vi')]), why: p.en }));
   P.slice(3, 5).forEach((p) => Q.push({ h: `Nói thế nào: “${p.vi}”`, a: p.en, o: shuf([p.en, ...other(p, 'en')]), why: p.ex }));
   P.slice(5, 7).forEach((p) => {
-    const has = p.en.split(' ').map((w) => w.replace(/[^A-Za-z']/g, ''));
-    const w = p.ex.split(' ').map((x) => x.replace(/[^A-Za-z']/g, '')).filter((x) => x.length > 2 && has.some((h) => h.toLowerCase() === x.toLowerCase())).sort((a, c) => c.length - a.length)[0] || p.ex.split(' ').map((x) => x.replace(/[^A-Za-z']/g, '')).sort((a, c) => c.length - a.length)[0];
-    Q.push({ h: 'Điền từ còn thiếu', sub: p.exVi, fill: p.ex.replace(w, w[0] + '____'), a: w, why: p.ex });
+    const g = gap(p);
+    Q.push({ h: 'Điền từ còn thiếu', sub: p.exVi, fill: g.fill, a: g.w, why: p.ex });
   });
   shuf(l.dl.x.filter((x) => { const n = x.en.split(' ').length; return n >= 4 && n <= 9; })).slice(0, 2).forEach((x) => Q.push({ h: 'Sắp xếp thành câu', sub: x.vi, arr: x.en.split(' '), a: x.en }));
   l.rp.forEach(([p, a, b, c, why]) => Q.push({ h: 'Đáp lại sao cho tự nhiên?', say: p, text: p, a, o: shuf([a, b, c]), why }));
