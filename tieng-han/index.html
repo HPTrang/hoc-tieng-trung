@@ -15,12 +15,14 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="#/"><span class="logo" lang="ko">한</span><b>Học tiếng Hàn</b></a>
+  <button id="mo-cay" type="button" aria-label="Mở lộ trình">☰</button><a class="brand" href="#/"><span class="logo" lang="ko">한</span><b>Học tiếng Hàn</b></a>
   <div class="opts">
     <button id="rom" type="button" aria-pressed="true">Phiên âm</button>
     <button id="slow" type="button" aria-pressed="false">Đọc chậm</button>
   </div>
 </header>
+<nav class="nav" aria-label="Mục chính"><a href="#/">Lộ trình</a><a href="#/luyen">Luyện tập</a><a href="#/tro-choi">Trò chơi</a><a href="#/on-tu">Ôn từ</a><a href="#/tien-do">Tiến độ</a></nav>
+<div id="man"></div><aside id="cay" aria-label="Cây lộ trình"></aside>
 <main id="app" tabindex="-1"></main>
 <script src="data/hangul.js"></script>
 <script src="bai.js"></script>
@@ -50,6 +52,7 @@
 <script src="data/bai-24.js"></script>
 <script src="ban-phim.js"></script>
 <script src="bai-tap.js"></script>
+<script src="tro-choi.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
