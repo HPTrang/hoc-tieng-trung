@@ -1,4 +1,4 @@
-const C='hoc-tieng-trung-v27',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','data/hsk3-strokes.json','data/hsk4-strokes.json','data/hsk5-strokes.json','data/hsk6-strokes.json','data/hsk7-strokes.json'];
+const C='hoc-tieng-trung-v28',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','data/hsk3-strokes.json','data/hsk4-strokes.json','data/hsk5-strokes.json','data/hsk6-strokes.json','data/hsk7-strokes.json','data/hsk8-strokes.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hoc-tieng-trung-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
