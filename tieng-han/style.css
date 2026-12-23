@@ -21,7 +21,7 @@ p{margin:0 0 12px}
 .mute{color:var(--mute)}
 .note,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
 .list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-.item{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit}
+.item{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit}
 .item:hover{border-color:var(--blue)}
 .item b{display:block;line-height:1.35}
 .item small{color:var(--mute);display:block;line-height:1.4}
@@ -77,3 +77,27 @@ p{margin:0 0 12px}
 .dlg .who{font-size:13px;font-weight:700;color:var(--mute);margin-top:10px}
 .hidevi .vi{display:none}
 @media (prefers-reduced-motion:reduce){.pad .run{animation-duration:.01s}}
+.lui{border:0;background:none;color:var(--blue);text-decoration:underline;padding:8px 0;min-height:40px}
+.o{width:100%;padding:12px;border:1px solid var(--mute);border-radius:12px;background:var(--card);color:var(--ink);font:600 18px/1.4 "Noto Sans KR","Be Vietnam Pro",sans-serif;margin-bottom:12px}
+.kb{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
+.kb button{flex:1 1 0;max-width:56px;min-width:0;height:48px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:19px}
+.kb .cach{max-width:260px;font-size:15px}
+.kb [aria-pressed=true]{background:var(--blue);color:var(--on)}
+.the{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:24px 16px;text-align:center}
+.the .huge{font-size:40px;margin:8px 0}
+.q.huge{font-size:clamp(34px,11vw,52px)}
+.cap{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.tile.dang{border:2px solid var(--blue);background:var(--soft)}
+.tile:disabled{opacity:.35}
+.che .say [lang=ko],.che .say .r{visibility:hidden}
+.che{background:var(--soft);border-radius:10px;padding:0 10px}
+.pads{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pads .pad{width:min(46%,200px);margin:0}
+.pad text.mau{font:700 78px "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;fill:var(--line)}
+.pad text.l1{opacity:.45}
+.pad text.l2{display:none}
+.ngay{display:grid;grid-template-columns:52px 1fr 40px;gap:10px;align-items:center}
+.ngay .bar{margin:0}
+.ngay b{text-align:right}
+.list.de{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+[hidden]{display:none!important}
