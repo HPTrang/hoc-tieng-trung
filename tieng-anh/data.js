@@ -490,15 +490,45 @@ He asked me for money on the first date.|Yikes, that's a red flag.|I'm obsessed.
 I'm gonna call it a night.|Okay, get some rest!|Call what?|It is a night.|Người kia muốn nghỉ.`}
 ]}];
 const rows = (s) => s.trim().split('\n').map((l) => l.split('|'));
+// Các cấp A1–B2: nội dung nằm trong data/a1.js, a2.js, b1.js, b2.js
+function parseLevel(k) {
+  const L = []; let l;
+  for (const r of RAW[k].trim().split('\n')) {
+    const t = /^[AB]:/.test(r) ? 'dl' : r[0], v = r.slice(t === '@' ? 1 : 2);
+    if (t === '@') { const [id, n, d] = v.split(' | '); L.push(l = { id, lv: k, t: n, d, S: [], G: [], Q: [], R: [] }); }
+    else if (t === 'W') l.words = v.split('; ').map((x, i) => { const [en, vi] = x.split('='); return { id: l.id + '-w' + i, en, vi, ipa: IPA[en] ? '/' + IPA[en] + '/' : '', l }; });
+    else if (t === 'S') l.S.push(v.split('|'));
+    else if (t === 'G') { const [n, f, e] = v.split(' | '); l.G.push({ n, f, e, ex: [] }); }
+    else if (t === '=') l.G[l.G.length - 1].ex.push(v.split('|'));
+    else if (t === 'x') l.G[l.G.length - 1].x = v.split('|');
+    else if (t === 'D') { const [ctx, A, B] = v.split(' | '); l.dl = { ctx, A, B, x: [] }; }
+    else if (t === 'dl') { const [en, vi] = v.split('|'); l.dl.x.push({ w: r[0], en, vi }); }
+    else if (t === 'Q') l.Q.push(v.split('|'));
+    else if (t === 'R') l.R.push(v.split('|'));
+  }
+  // Ôn tập sau mỗi 3 bài và thi cuối cấp
+  const out = [];
+  L.forEach((x, i) => { out.push(x); if (i % 3 === 2) out.push({ id: `${k}-r${i}`, lv: k, review: L.slice(i - 2, i + 1), n: 20, t: `Ôn tập bài ${i - 1}–${i + 1}`, d: '20 câu tổng hợp, đạt 70% để qua' }); });
+  out.push({ id: k + '-f', lv: k, review: L, n: 40, t: 'Kiểm tra cuối cấp ' + k.toUpperCase(), d: '40 câu tổng hợp cả 12 bài, đạt 70% để qua' });
+  return out;
+}
+STAGES.splice(1, 0,
+  { id: 'a1', n: 'A1', t: 'Căn bản', d: 'Nói về bản thân, gia đình, việc hằng ngày bằng câu ngắn', L: parseLevel('a1') },
+  { id: 'a2', n: 'A2', t: 'Sơ cấp', d: 'Kể chuyện đã qua, nói kế hoạch, xử lý tình huống quen thuộc', L: parseLevel('a2') },
+  { id: 'b1', n: 'B1', t: 'Trung cấp', d: 'Nêu ý kiến, kể trải nghiệm, xoay xở khi đi làm và du lịch', L: parseLevel('b1') },
+  { id: 'b2', n: 'B2', t: 'Trung cao cấp', d: 'Tranh luận, đàm phán, thuyết trình, nói sắc thái', L: parseLevel('b2') });
+const LEVELS = [['p', 'Phát âm', ['p']], ['a1', 'A1', ['a1']], ['a2', 'A2', ['a2']], ['b1', 'B1', ['b1']], ['b2', 'B2', ['b2']], ['n', 'Bản xứ', ['s1', 's2', 's3', 's4']]]
+  .map(([id, n, st]) => ({ id, n, st: st.map((x) => STAGES.find((s) => s.id === x)) }));
 const ALL = [];
 STAGES.forEach((s) => s.L.forEach((l) => {
-  l.stage = s;
   if (l.pron) { l.q = rows(l.q); l.pts = l.pts.map(([h, p, ex]) => ({ h, p, ex: rows(ex) })); }
-  else {
+  else if (!l.lv) {
     l.ph = rows(l.ph).map(([en, ipa, vi, ex, exVi], i) => ({ id: l.id + '-' + i, en, ipa, vi, ex, exVi, l }));
     l.dl = { ctx: l.dl[0], A: l.dl[1], B: l.dl[2], x: l.dl[3].trim().split('\n').map((r) => { const [en, vi] = r.slice(2).split('|'); return { w: r[0], en, vi }; }) };
     l.nat = rows(l.nat); l.rp = rows(l.rp);
   }
   ALL.push(l);
 }));
-const PHRASES = ALL.flatMap((l) => l.ph || []);
+LEVELS.forEach((v) => v.st.forEach((s) => s.L.forEach((l) => { l.level = v; })));
+// Mọi mục đưa vào lịch ôn và tra cứu: từ của các cấp + cụm từ của phần Bản xứ
+const PHRASES = ALL.flatMap((l) => l.words || l.ph || []);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Học tiếng Anh giao tiếp</title>
-<meta name="description" content="Học tiếng Anh giao tiếp như người bản xứ, dành cho người Việt.">
+<meta name="description" content="Học tiếng Anh từ A1 đến B2 và cách nói như người bản xứ, dành cho người Việt.">
 <meta name="theme-color" content="#1f5be0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -86,7 +86,29 @@ textarea.in{font-size:16px;min-height:90px}
 .old{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--bad)}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;text-align:center;font-size:14px}
 .week i{display:block;background:var(--fill);border-radius:4px;margin:4px auto;width:60%;min-height:2px}
+.col{display:grid;gap:14px}
+.word{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line)}
+.word:first-child{border-top:0}
+.word .g{flex:1;cursor:pointer}
+.word .g b{font-size:18px;margin-right:6px}
+.word.on{background:var(--soft)}
+.veil{filter:blur(6px);user-select:none}
+.form{background:var(--soft);padding:10px 14px;border-radius:10px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tiles.sm{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.tile{display:grid;gap:4px;align-content:start;text-align:left;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.tile:hover{border-color:var(--blue)}
+.lv{flex-direction:column;gap:0;min-width:64px}
+.lv small{font-weight:400;font-size:13px;color:var(--mute)}
+.rv{background:var(--soft)}
+.read{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.en.wrong{color:var(--bad)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs .col{gap:10px;grid-auto-rows:1fr}
+.pairs .good{border-color:var(--ok);color:var(--ok)}
+.pairs .wrong{border-color:var(--bad);color:var(--bad)}
 #turn{scroll-margin-bottom:24px}
+.btn.pri{scroll-margin-bottom:100px}
 @media (max-width:760px){
 #turn{scroll-margin-bottom:100px}
 .app{display:block}
@@ -103,14 +125,20 @@ main{padding-top:20px;padding-bottom:110px}
 <div class="brand"><span class="logo" aria-hidden="true">En</span>Tiếng Anh giao tiếp</div>
 <button data-go="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h9"/></svg>Lộ trình</button>
 <button data-go="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg>Ôn tập</button>
-<button data-go="speak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Luyện nói</button>
-<button data-go="book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Tra cụm từ</button>
+<button data-go="speak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Luyện tập</button>
+<button data-go="book"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Tra từ</button>
 <button data-go="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Tiến độ</button>
 </nav>
 <main id="m"></main>
 </div>
 <div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data/ipa.js?v=2"></script>
+<script src="data/a1.js?v=2"></script>
+<script src="data/a2.js?v=2"></script>
+<script src="data/b1.js?v=2"></script>
+<script src="data/b2.js?v=2"></script>
+<script src="data.js?v=2"></script>
+<script src="ex.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

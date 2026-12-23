@@ -1,5 +1,5 @@
 // Chỉ dọn bộ nhớ của chính app này, không đụng bộ nhớ của app tiếng Trung cùng địa chỉ
-const P='hoc-tieng-anh-',C=P+'v1',F=['./','index.html','data.js','app.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const P='hoc-tieng-anh-',C=P+'v2',F=['./','index.html','data.js','ex.js','app.js','data/ipa.js','data/a1.js','data/a2.js','data/b1.js','data/b2.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
