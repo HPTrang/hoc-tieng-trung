@@ -19,14 +19,14 @@ function mat(l) {
 }
 // Gộp bài đang học với tối đa 8 bài ngay trước nó; bài đang học đứng trước
 function pool(l) {
-  const ls = l.review ? l.review : (() => { const a = ALL.filter((x) => !x.review && !x.pron); return [l, ...a.slice(0, a.indexOf(l)).reverse().slice(0, 8)]; })();
+  const ls = l.review ? l.review : (() => { const a = ALL.filter((x) => !x.review && !x.pron && !x.ie); return [l, ...a.slice(0, a.indexOf(l)).reverse().slice(0, 8)]; })();
   const ms = ls.map(mat), P = { all: ls, near: l.review ? ls.length : 1 };
   for (const k of ['W', 'S', 'G', 'Q', 'R']) { const first = shuf(ms.slice(0, P.near).flatMap((m) => m[k])), rest = shuf(ms.slice(P.near).flatMap((m) => m[k])); P[k] = [...first, ...rest]; }
   P.S = uniq(P.S, (x) => x[0]);
   return P;
 }
 const wc = (s) => s.split(' ').length;
-const near = (l) => l.level.st.flatMap((s) => s.L).filter((x) => !x.review && !x.pron);
+const near = (l) => l.level.st.flatMap((s) => s.L).filter((x) => x.words || x.ph);
 const wrongW = (w, k) => shuf(uniq(near(w.l).flatMap((x) => x.words || x.ph).filter((x) => x.vi !== w.vi && x.en !== w.en), (x) => x[k])).slice(0, 3).map((x) => x[k]);
 const wrongS = (P, s) => shuf(uniq(P.S.filter((x) => x[1] !== s[1]), (x) => x[1])).slice(0, 3).map((x) => x[1]);
 // Bỏ trống một từ dài trong câu, ưu tiên từ đang học

@@ -9,14 +9,18 @@ const KEY = 'en-app-v1';
 const DAYS = [1, 2, 4, 7, 15, 30];
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 function clean(o) {
-  const d = { done: {}, srs: {}, days: {}, sp: { n: 0, sum: 0 }, bad: {}, ex: {}, best: {}, min: {}, opt: { acc: 'en-US', rate: 1, vi: true, lv: 'p' } };
+  const d = { done: {}, srs: {}, days: {}, sp: { n: 0, sum: 0 }, bad: {}, ex: {}, best: {}, min: {}, wr: {}, opt: { acc: 'en-US', rate: 1, vi: true, lv: 'i', ie: 1, sk: {}, exam: '' } };
   if (!isObj(o)) return d;
-  for (const k of ['done', 'srs', 'days', 'sp', 'bad', 'ex', 'best', 'min', 'opt']) if (isObj(o[k])) Object.assign(d[k], o[k]);
+  for (const k of ['done', 'srs', 'days', 'sp', 'bad', 'ex', 'best', 'min', 'wr', 'opt']) if (isObj(o[k])) Object.assign(d[k], o[k]);
   for (const k in d.srs) if (!isObj(d.srs[k]) || !Number.isFinite(d.srs[k].lv) || !Number.isFinite(d.srs[k].due)) delete d.srs[k];
   for (const k in d.done) if (!isObj(d.done[k])) delete d.done[k];
   for (const k in d.ex) if (!isObj(d.ex[k])) delete d.ex[k];
   for (const g of ['days', 'bad', 'best', 'min']) for (const k in d[g]) if (!Number.isFinite(d[g][k])) delete d[g][k];
-  if (!LEVELS.some((v) => v.id === d.opt.lv)) d.opt.lv = 'p';
+  for (const k in d.wr) if (typeof d.wr[k] !== 'string') delete d.wr[k];
+  if (!isObj(d.opt.sk)) d.opt.sk = {};
+  if (!/^(\d{4}-\d{2}-\d{2})?$/.test(d.opt.exam)) d.opt.exam = '';
+  // Người đã học bản cũ: lần đầu mở bản này thì chuyển sang tab IELTS một lần
+  if (!LEVELS.some((v) => v.id === d.opt.lv) || !isObj(o.opt) || !o.opt.ie) { d.opt.lv = 'i'; d.opt.ie = 1; }
   if (!Number.isFinite(d.sp.n) || !Number.isFinite(d.sp.sum)) d.sp = { n: 0, sum: 0 };
   if (!['en-US', 'en-GB'].includes(d.opt.acc)) d.opt.acc = 'en-US';
   if (![0.75, 0.9, 1, 1.15].includes(d.opt.rate)) d.opt.rate = 1;
@@ -28,7 +32,8 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const dayKey = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dueAt = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime(); };
 const act = () => { S.days[dayKey()] = (S.days[dayKey()] || 0) + 1; save(); };
-const steps = (l) => l.pron ? ['Lý thuyết', 'Luyện tai'] : l.review ? ['Kiểm tra'] : l.lv ? ['Từ vựng', 'Hội thoại', 'Câu mẫu', 'Ngữ pháp', 'Phản xạ', 'Viết câu', 'Kiểm tra'] : ['Cụm từ', 'Hội thoại', 'Nói tự nhiên', 'Bài tập', 'Đóng vai'];
+const IE_ST = { g: ['Bài học', 'Hiểu bài chưa'], t: ['Đề và cách nói', 'Tự viết', 'Bài mẫu'], u: ['Từ vựng', 'Luyện từ', 'Reading', 'Listening', 'Speaking', 'Writing'], m: ['Đề tính giờ'], q: ['Xem và học', 'Luyện'], w: ['Chọn đề và viết'], s: ['Luyện nói theo thẻ'], f: ['Listening', 'Reading', 'Writing Task 1', 'Writing Task 2', 'Speaking'] };
+const steps = (l) => l.ie ? IE_ST[l.ie] : l.pron ? ['Lý thuyết', 'Luyện tai'] : l.review ? ['Kiểm tra'] : l.lv ? ['Từ vựng', 'Hội thoại', 'Câu mẫu', 'Ngữ pháp', 'Phản xạ', 'Viết câu', 'Kiểm tra'] : ['Cụm từ', 'Hội thoại', 'Nói tự nhiên', 'Bài tập', 'Đóng vai'];
 const doneN = (l) => steps(l).filter((_, i) => (S.done[l.id] || {})[i]).length;
 const isDone = (l) => doneN(l) === steps(l).length;
 const streak = () => { let n = 0, i = S.days[dayKey()] ? 0 : -1; while (S.days[dayKey(i)]) { n++; i--; } return n; };
@@ -151,11 +156,11 @@ const nextStep = (l) => Math.max(0, steps(l).findIndex((_, i) => !(S.done[l.id] 
 const V = {
   home() {
     const n = nextLesson(), d = due().length, k = streak();
-    show('home', `<div><h1>Lộ trình</h1><p class="mute">Từ căn bản đến nói như người bản xứ${k ? ` · Chuỗi ${k} ngày` : ''}</p></div>
-    <div class="card next">${n ? `<h2>${n.t}</h2><p>${n.d}</p><button class="btn" data-les="${n.id}" data-step="${nextStep(n)}">${doneN(n) ? 'Học tiếp' : 'Bắt đầu'}: ${steps(n)[nextStep(n)]}</button>` : `<h2>Bạn đã học hết lộ trình</h2><p>Giữ phản xạ bằng cách ôn tập và luyện nói mỗi ngày.</p><button class="btn" data-go="speak">Luyện nói</button>`}</div>
+    show('home', `<div><h1>Lộ trình</h1><p class="mute">${S.opt.lv === 'i' ? 'Mục tiêu IELTS 8.0' : 'Từ căn bản đến nói như người bản xứ'}${k ? ` · Chuỗi ${k} ngày` : ''}</p></div>
+    ${S.opt.lv === 'i' ? weekCard() : `<div class="card next">${n ? `<h2>${n.t}</h2><p>${n.d}</p><button class="btn" data-les="${n.id}" data-step="${nextStep(n)}">${doneN(n) ? 'Học tiếp' : 'Bắt đầu'}: ${steps(n)[nextStep(n)]}</button>` : `<h2>Bạn đã học hết lộ trình</h2><p>Giữ phản xạ bằng cách ôn tập và luyện nói mỗi ngày.</p><button class="btn" data-go="speak">Luyện nói</button>`}</div>`}
     ${d ? `<div class="card"><h2>${d} từ cần ôn hôm nay</h2><div class="row"><button class="btn pri" data-go="review">Ôn ngay</button></div></div>` : ''}
     <div class="tabs" role="group" aria-label="Cấp học">${LEVELS.map((v) => { const L = v.st.flatMap((s) => s.L), k = L.filter(isDone).length; return `<button class="btn lv" data-lv="${v.id}" aria-pressed="${v.id === S.opt.lv}">${v.n}<small>${k}/${L.length}</small></button>`; }).join('')}</div>
-    ${LEVELS.find((v) => v.id === S.opt.lv).st.map((s) => `<div class="stage"><b>${s.n}</b><h2>${s.t}</h2><p class="mute">${s.d}</p></div><div class="list">${s.L.map((l, i) => `<button class="les ${l.review ? 'rv' : ''}" data-les="${l.id}" data-step="${isDone(l) ? 0 : nextStep(l)}"><span class="g"><b>${l.lv && !l.review ? `Bài ${l.id.split('-')[1]} · ` : ''}${l.t}</b><span class="mute">${l.d}</span></span><span class="st ${isDone(l) ? 'ok' : ''}">${isDone(l) ? '✓ Xong' : l.review ? 'Chưa đạt' : doneN(l) + '/' + steps(l).length}</span></button>`).join('')}</div>`).join('')}`);
+    ${LEVELS.find((v) => v.id === S.opt.lv).st.map((s) => `<div class="stage"><b>${s.n}</b><h2>${s.t}</h2><p class="mute">${s.d}</p></div><div class="list">${s.L.map((l, i) => `<button class="les ${l.review || l.ie === 'm' ? 'rv' : ''}" data-les="${l.id}" data-step="${isDone(l) ? 0 : nextStep(l)}"><span class="g"><b>${l.lv && !l.review ? `Bài ${l.id.split('-')[1]} · ` : ''}${l.t}</b><span class="mute">${l.d}</span></span><span class="st ${isDone(l) ? 'ok' : ''}">${isDone(l) ? '✓ Xong' : l.review || l.ie === 'm' ? 'Chưa đạt' : doneN(l) + '/' + steps(l).length}</span></button>`).join('')}</div>`).join('')}`);
     const c = $('.lv[aria-pressed=true]'); $('.tabs').scrollLeft = c.offsetLeft - 40;
   },
   review() {
@@ -209,9 +214,9 @@ const V = {
     $('#acc').value = S.opt.acc; $('#rate').value = String(S.opt.rate);
     $('#acc').onchange = (e) => { S.opt.acc = e.target.value; save(); };
     $('#rate').onchange = (e) => { S.opt.rate = +e.target.value; save(); };
-    $('#mk').onclick = () => { const c = $('#code'); c.value = btoa(JSON.stringify(S)); c.select(); $('#msg').textContent = 'Đã tạo mã. Sao chép toàn bộ ô trên.'; if (navigator.clipboard) navigator.clipboard.writeText(c.value).then(() => { if ($('#msg')) $('#msg').textContent = 'Đã sao chép mã.'; }, () => {}); };
+    $('#mk').onclick = () => { const c = $('#code'); c.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); c.select(); $('#msg').textContent = 'Đã tạo mã. Sao chép toàn bộ ô trên.'; if (navigator.clipboard) navigator.clipboard.writeText(c.value).then(() => { if ($('#msg')) $('#msg').textContent = 'Đã sao chép mã.'; }, () => {}); };
     $('#rd').onclick = () => {
-      let o; try { o = JSON.parse(atob($('#code').value.trim())); } catch (e) {}
+      let o; try { o = JSON.parse(decodeURIComponent(escape(atob($('#code').value.trim())))); } catch (e) {}
       if (!isObj(o) || !isObj(o.done) || !isObj(o.srs)) { $('#msg').textContent = 'Mã không đúng. Hãy sao chép lại toàn bộ mã.'; return; }
       if (!confirm('Tiến độ trên máy này sẽ bị thay bằng tiến độ trong mã. Tiếp tục?')) return;
       S = clean(o); save(); V.me(); $('#msg').textContent = 'Đã nhập tiến độ.';
@@ -228,7 +233,7 @@ function openLesson(id, st = 0) {
   const l = ALL.find((x) => x.id === id), N = steps(l), more = st === 'x';
   if (!more) st = +st;
   S.opt.lv = l.level.id; save();
-  const extra = !l.pron && !l.review;
+  const extra = !l.pron && !l.review && !l.ie;
   show('lesson', `${backTo(l)}
   <div class="tabs" role="group" aria-label="Các bước">${N.map((n, i) => `<button class="btn" data-les="${id}" data-step="${i}" aria-pressed="${i === st}">${(S.done[id] || {})[i] ? '✓ ' : ''}${n}</button>`).join('')}${extra ? `<button class="btn" data-les="${id}" data-step="x" aria-pressed="${more}">Bài tập thêm</button>` : ''}</div><div id="b" class="col"></div>`);
   const cur = $('.tabs [aria-pressed=true]'); $('.tabs').scrollLeft = cur.offsetLeft - 40;
@@ -249,6 +254,7 @@ function openLesson(id, st = 0) {
   };
   const learnt = (list) => { const f = $('#fin').onclick; $('#fin').onclick = () => { list.forEach((p) => { if (!S.srs[p.id]) S.srs[p.id] = { lv: 0, due: dueAt(1) }; }); f(); }; };
   const kind = N[st];
+  if (l.ie && kind !== 'Từ vựng') return ieStep(b, l, kind, { mark, foot, result, forward, next: fwdName, st });
   if (l.review) return quiz(b, check(l), result);
   if (kind === 'Lý thuyết') {
     b.innerHTML = l.pts.map((p) => `<div class="card"><h2>${p.h}</h2><p>${p.p}</p>${p.ex.map(([en, ipa, n]) => `<div class="ex row"><div style="flex:1 1 180px"><p class="en">${en}</p><p class="ipa">${ipa}</p><p class="mute">${n}</p></div><button class="btn" data-say="${esc(en)}" aria-label="Nghe ${esc(en)}">Nghe</button></div>`).join('')}</div>`).join('');
@@ -435,7 +441,7 @@ function quiz(b, Q, end, opt = {}) {
 }
 
 /* ---------- Trò chơi ---------- */
-const known = () => { const m = PHRASES.filter((p) => S.srs[p.id]); if (m.length >= 12) return m; const v = LEVELS.find((x) => x.id === S.opt.lv); return PHRASES.filter((p) => p.l.level === (v.id === 'p' ? LEVELS[1] : v)); };
+const known = () => { const m = PHRASES.filter((p) => S.srs[p.id]); if (m.length >= 12) return m; const v = LEVELS.find((x) => x.id === S.opt.lv); return PHRASES.filter((p) => p.l.level === (v.id === 'p' ? LEVELS.find((x) => x.id === 'a1') : v)); };
 function gameFrame(t, d) { show('speak', `<div class="row"><button class="btn" data-go="speak">← Luyện tập</button></div><div><h1>${t}</h1><p class="mute">${d}</p></div><div id="b" class="col"></div>`); return $('#b'); }
 const best = (k, v, low) => { const o = S.best[k]; if (o == null || (low ? v < o : v > o)) { S.best[k] = v; save(); return true; } save(); return false; };
 const G = {
@@ -474,7 +480,7 @@ const G = {
     W.length ? go() : b.innerHTML = '<div class="card"><p>Chưa có từ nào sai. Làm bài tập rồi các từ bạn sai sẽ vào đây.</p></div>';
   },
   talk() {
-    const learnt = ALL.filter((l) => !l.pron && !l.review && doneN(l)), src = learnt.length ? learnt : LEVELS.find((v) => v.id === (S.opt.lv === 'p' ? 'a1' : S.opt.lv)).st.flatMap((s) => s.L).filter((l) => !l.review);
+    const learnt = ALL.filter((l) => !l.pron && !l.review && !l.ie && doneN(l)), src = learnt.length ? learnt : LEVELS.find((v) => v.id === ({ p: 'a1', i: 'b2' }[S.opt.lv] || S.opt.lv)).st.flatMap((s) => s.L).filter((l) => !l.review);
     const P = uniq(src.flatMap((l) => mat(l).S), (x) => x[0]).filter((s) => wc(s[0]) >= 3);
     const b = gameFrame('Luyện nói', 'Nghe, bắt chước cả nhịp và ngữ điệu, rồi nói lại'); let q = [];
     const go = () => { stopRec(); if (!q.length) q = shuf(P); const [en, vi] = q.pop(); b.innerHTML = `<div class="card"><p class="en">${en}</p><p class="mute">${vi}</p><div class="row">${playBtns(en)}</div><div id="mb"></div><div class="row"><button class="btn" id="nx">Câu khác</button></div></div>`; micBox($('#mb'), en); $('#nx').onclick = go; say(en); };
@@ -514,5 +520,3 @@ function role(b, l, mark, fwdName, forward, again) {
 let touched = 0;
 ['pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => { touched = Date.now(); }, { passive: true }));
 setInterval(() => { if (view !== 'home' && !document.hidden && Date.now() - touched < 120000) { S.min[dayKey()] = (S.min[dayKey()] || 0) + 1; save(); } }, 60000);
-V.home();
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

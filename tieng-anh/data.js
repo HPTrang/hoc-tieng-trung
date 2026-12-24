@@ -516,13 +516,69 @@ STAGES.splice(1, 0,
   { id: 'a1', n: 'A1', t: 'Căn bản', d: 'Nói về bản thân, gia đình, việc hằng ngày bằng câu ngắn', L: parseLevel('a1') },
   { id: 'a2', n: 'A2', t: 'Sơ cấp', d: 'Kể chuyện đã qua, nói kế hoạch, xử lý tình huống quen thuộc', L: parseLevel('a2') },
   { id: 'b1', n: 'B1', t: 'Trung cấp', d: 'Nêu ý kiến, kể trải nghiệm, xoay xở khi đi làm và du lịch', L: parseLevel('b1') },
-  { id: 'b2', n: 'B2', t: 'Trung cao cấp', d: 'Tranh luận, đàm phán, thuyết trình, nói sắc thái', L: parseLevel('b2') });
-const LEVELS = [['p', 'Phát âm', ['p']], ['a1', 'A1', ['a1']], ['a2', 'A2', ['a2']], ['b1', 'B1', ['b1']], ['b2', 'B2', ['b2']], ['n', 'Bản xứ', ['s1', 's2', 's3', 's4']]]
+  { id: 'b2', n: 'B2', t: 'Trung cao cấp', d: 'Tranh luận, đàm phán, thuyết trình, nói sắc thái', L: parseLevel('b2') },
+  { id: 'c1', n: 'C1', t: 'Cao cấp', d: 'Lập luận, sắc thái và ngữ pháp cần cho band 7 đến 8', L: parseLevel('c1') });
+// IELTS: 5 bài chiến lược, 4 bài Task 1, 12 chủ đề đủ 4 kỹ năng, 4 đề tính giờ
+const IE_U = (() => {
+  const L = []; let l, Q;
+  for (const r of RAW.i.trim().split('\n')) {
+    const t = r[0], v = r.slice(t === '@' ? 1 : 2);
+    if (t === '@') { const [id, n, d] = v.split(' | '); L.push(l = { id, ie: 'u', name: n, t: `Chủ đề ${L.length + 1}: ${n}`, d, p: [], RQ: [], LQ: [], s1: [], s3: [], O: [], E: [] }); Q = l.RQ; }
+    else if (/^[AB]:/.test(r)) l.L.x.push({ w: t, en: v });
+    else if (t === 'W') l.words = v.split('; ').map((x, i) => { const [en, vi] = x.split('='); return { id: l.id + '-w' + i, en, vi, ipa: IPA[en] ? '/' + IPA[en] + '/' : '', l }; });
+    else if (t === 'L') { const [ctx, A, B] = v.split(' | '); l.L = { ctx, A, B, x: [] }; Q = l.LQ; }
+    else if (t === 'T') { const [q, a, why] = v.split('|'); Q.push({ t, q, a, why }); }
+    else if (t === 'M') { const c = v.split('|'); Q.push({ t, q: c[0], a: c[1], o: c.slice(1, 5), why: c[5] }); }
+    else if (t === 'C') { const [q, a, why] = v.split('|'); Q.push({ t, q, a, why }); }
+    else if (t === '1' || t === '3') l['s' + t].push(v.split('|'));
+    else if (t === '2') l.s2 = v.split('|');
+    else if (t === 'P' || t === 'K') l[t] = v;
+    else l[t].push(v); // p, O, E
+  }
+  return L;
+})();
+const IE_L = [];
+IE_U.forEach((u, i) => { IE_L.push(u); if (i % 3 === 2) IE_L.push({ id: 'im-' + (i + 1) / 3, ie: 'm', us: IE_U.slice(i - 2, i + 1), t: `Đề tính giờ ${(i + 1) / 3}`, d: `Nghe và Đọc của chủ đề ${i - 1} đến ${i + 1}, 30 phút` }); });
+STAGES.push(
+  { id: 'i0', n: 'Bước 1', t: 'Hiểu đề và chiến lược', d: 'Cách tính 8.0 và cách làm từng kỹ năng', L: IELTS_GUIDE.map((g) => Object.assign(g, { ie: 'g', q: rows(g.q) })) },
+  { id: 'i1', n: 'Bước 2', t: 'Writing Task 1', d: 'Biểu đồ đường, biểu đồ cột, quy trình, bản đồ', L: IELTS_T1.map((g) => Object.assign(g, { ie: 't' })) },
+  { id: 'i2', n: 'Bước 3', t: '12 chủ đề, đủ 4 kỹ năng', d: 'Mỗi chủ đề có từ vựng, bài đọc, bài nghe, phần nói và một đề Task 2', L: IE_L });
+// Kho luyện và đề đủ độ dài
+const IE_B = [
+  { id: 'ib-1', ie: 'q', bank: 'col', t: 'Kết hợp từ', d: '40 cụm từ hay dùng trong Viết và Nói' },
+  { id: 'ib-2', ie: 'q', bank: 'para', t: 'Diễn đạt lại', d: 'Nhận ra hai câu cùng nghĩa, chìa khoá của Nghe và Đọc' },
+  { id: 'ib-3', ie: 'q', bank: 'err', t: 'Lỗi người Việt hay mắc', d: '30 lỗi ngữ pháp kéo điểm Viết xuống' },
+  { id: 'ib-4', ie: 'w', t: 'Kho 30 đề Writing Task 2', d: 'Đủ 5 dạng, có gợi ý ý tưởng' },
+  { id: 'ib-5', ie: 's', t: 'Kho đề Speaking', d: '30 thẻ Part 2 kèm Part 3, 20 chủ đề Part 1' }];
+const IE_F = (() => {
+  const L = []; let l, Q, X;
+  for (const r of RAW.f.trim().split('\n')) {
+    const t = r[0], v = r.slice(t === '@' ? 1 : 2), c = v.split('|');
+    if (t === '@') { const [id, n, d] = v.split(' | '); L.push(l = { id, ie: 'f', t: n, d, Ls: [], Ps: [], s1: [], s3: [], O: [], E: [], t1: FULL_T1[L.length] }); }
+    else if (/^[AB]:/.test(r)) l.Ls[l.Ls.length - 1].L.x.push({ w: t, en: v });
+    else if (t === 'L') { const [ctx, A, B] = v.split(' | '); Q = []; l.Ls.push({ L: { ctx, A, B, x: [] }, LQ: Q }); }
+    else if (t === 'P') { Q = []; l.Ps.push({ P: v.replace(/^Reading \d: /, ''), p: [], RQ: Q, abc: 1 }); }
+    else if (t === 'p') l.Ps[l.Ps.length - 1].p.push(v);
+    else if (t === 'X') X = { h: c[0], o: c.slice(1) };
+    else if (t === 'm') Q.push({ t, q: c[0], a: c[1], why: c[2], X });
+    else if (t === 'M') Q.push({ t, q: c[0], a: c[1], o: c.slice(1, 5), why: c[5] });
+    else if (t === 'T' || t === 'Y' || t === 'C') Q.push({ t, q: c[0], a: c[1], why: c[2] });
+    else if (t === '1' || t === '3') l['s' + t].push(c);
+    else if (t === '2') l.s2 = c;
+    else if (t === 'K') l.K = v;
+    else l[t].push(v); // O, E
+  }
+  return L;
+})();
+STAGES.push(
+  { id: 'i3', n: 'Bước 4', t: 'Kho luyện', d: 'Kết hợp từ, diễn đạt lại, sửa lỗi, kho đề Viết và Nói', L: IE_B },
+  { id: 'i4', n: 'Bước 5', t: 'Đề đủ độ dài', d: 'Số câu và thời gian như thi thật. Nên làm một phần trong một lần ngồi', L: IE_F });
+const LEVELS = [['i', 'IELTS 8.0', ['i0', 'i1', 'i2', 'i3', 'i4']], ['p', 'Phát âm', ['p']], ['a1', 'A1', ['a1']], ['a2', 'A2', ['a2']], ['b1', 'B1', ['b1']], ['b2', 'B2', ['b2']], ['c1', 'C1', ['c1']], ['n', 'Bản xứ', ['s1', 's2', 's3', 's4']]]
   .map(([id, n, st]) => ({ id, n, st: st.map((x) => STAGES.find((s) => s.id === x)) }));
 const ALL = [];
 STAGES.forEach((s) => s.L.forEach((l) => {
   if (l.pron) { l.q = rows(l.q); l.pts = l.pts.map(([h, p, ex]) => ({ h, p, ex: rows(ex) })); }
-  else if (!l.lv) {
+  else if (!l.lv && !l.ie) {
     l.ph = rows(l.ph).map(([en, ipa, vi, ex, exVi], i) => ({ id: l.id + '-' + i, en, ipa, vi, ex, exVi, l }));
     l.dl = { ctx: l.dl[0], A: l.dl[1], B: l.dl[2], x: l.dl[3].trim().split('\n').map((r) => { const [en, vi] = r.slice(2).split('|'); return { w: r[0], en, vi }; }) };
     l.nat = rows(l.nat); l.rp = rows(l.rp);

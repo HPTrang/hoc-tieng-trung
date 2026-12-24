@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Học tiếng Anh giao tiếp</title>
-<meta name="description" content="Học tiếng Anh từ A1 đến B2 và cách nói như người bản xứ, dành cho người Việt.">
+<meta name="description" content="Lộ trình IELTS 8.0, tiếng Anh từ A1 đến C1 và cách nói như người bản xứ, dành cho người Việt.">
 <meta name="theme-color" content="#1f5be0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -109,7 +109,57 @@ textarea.in{font-size:16px;min-height:90px}
 .pairs .wrong{border-color:var(--bad);color:var(--bad)}
 #turn{scroll-margin-bottom:24px}
 .btn.pri{scroll-margin-bottom:100px}
+ul,ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.now{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.four .in{padding:10px 8px}
+.passage{font-size:17px;line-height:1.7;gap:14px}
+.blank{color:var(--blue);font-weight:700}
+.opt input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--fill)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.opt.good:has(input){border-color:var(--ok)}
+.opt.wrong:has(input){border-color:var(--bad)}
+.clock{position:sticky;top:8px;z-index:1;display:flex;justify-content:space-between;padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--blue);font-variant-numeric:tabular-nums}
+textarea.essay{min-height:320px;line-height:1.6}
+.ck{display:flex;gap:10px;align-items:center;min-height:36px}
+.ck input{width:20px;height:20px;flex:none;accent-color:var(--fill)}
+summary{cursor:pointer;font-weight:600;min-height:32px;color:var(--blue)}
+details p,details ul,details table{margin-top:10px}
+audio{width:100%}
+.tag{color:var(--blue);font-weight:600;font-size:14px}
+.fig{margin:0;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
+.fig svg{width:100%;max-width:560px;height:auto}
+.fig text{fill:var(--mute);font-size:12px}
+.fig .vl{fill:var(--ink);font-weight:600}
+.gl{stroke:var(--line)}
+.fig polyline{fill:none;stroke-width:2;stroke-linejoin:round}
+.s1{stroke:var(--s1)}.s2{stroke:var(--s2)}.s3{stroke:var(--s3)}
+.d1{fill:var(--s1)}.d2{fill:var(--s2)}.d3{fill:var(--s3)}
+circle.d1,circle.d2,circle.d3{stroke:var(--card);stroke-width:2;paint-order:stroke}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.d4{fill:var(--s4)}.k4{background:var(--s4)}
+.sl{stroke:var(--card);stroke-width:2}
+.pies{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}
+.pies .vl{font-size:13px}
+.tw{overflow-x:auto}
+.abc{color:var(--blue);margin-right:10px}
+select.in{text-overflow:ellipsis}
+details .list{margin-top:12px}
+.wk{display:block;color:var(--mute);font-weight:400}
+details.card:not([open]) summary{margin:0;padding-bottom:0}
+.k1{background:var(--s1)}.k2{background:var(--s2)}.k3{background:var(--s3)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child{text-align:left}
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.map div{background:var(--soft);border-radius:10px;padding:12px 6px;text-align:center;display:grid;gap:2px;font-size:15px}
+.map small{color:var(--mute)}
+.flow{padding-left:36px;gap:10px}
+@media (prefers-color-scheme:dark){.fig{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}}
 @media (max-width:760px){
+.four{grid-template-columns:1fr 1fr}
 #turn{scroll-margin-bottom:100px}
 .app{display:block}
 nav{position:fixed;inset:auto 0 0;top:auto;height:auto;flex-direction:row;border:0;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
@@ -132,13 +182,23 @@ main{padding-top:20px;padding-bottom:110px}
 <main id="m"></main>
 </div>
 <div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
-<script src="data/ipa.js?v=2"></script>
-<script src="data/a1.js?v=2"></script>
-<script src="data/a2.js?v=2"></script>
-<script src="data/b1.js?v=2"></script>
-<script src="data/b2.js?v=2"></script>
-<script src="data.js?v=2"></script>
-<script src="ex.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data/ipa.js?v=4"></script>
+<script src="data/a1.js?v=4"></script>
+<script src="data/a2.js?v=4"></script>
+<script src="data/b1.js?v=4"></script>
+<script src="data/b2.js?v=4"></script>
+<script src="data/c1.js?v=4"></script>
+<script src="data/ielts1.js?v=4"></script>
+<script src="data/ielts2.js?v=4"></script>
+<script src="data/ielts3.js?v=4"></script>
+<script src="data/full1.js?v=4"></script>
+<script src="data/full2.js?v=4"></script>
+<script src="data/ieltsx.js?v=4"></script>
+<script src="data/bank.js?v=4"></script>
+<script src="data.js?v=4"></script>
+<script src="ex.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script src="ielts.js?v=4"></script>
+<script src="start.js?v=4"></script>
 </body>
 </html>
