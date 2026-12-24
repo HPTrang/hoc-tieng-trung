@@ -55,7 +55,7 @@
 
   // Cú pháp file bài: xem data/bai-01.js. Dòng "= mục" mở mục mới, các cột cách nhau bằng " | ".
   KR.bai = src => {
-    const b = { tu: [], np: [], ht: { canh: '', cau: [] }, doc: { ten: '', doan: [], hoi: [] }, cau: [], dien: [] };
+    const b = { tu: [], np: [], ht: { canh: '', cau: [] }, doc: { ten: '', doan: [], hoi: [] }, cau: [], dien: [], them: [] };
     let muc = '';
     const cot = l => l.split('|').map(x => x.trim());
     const cauHan = c => [c[0], KR.phienAm(c[0]), c[1]];
@@ -68,18 +68,22 @@
         muc = m[1];
         if (muc === 'ht') b.ht.canh = m[2];
         if (muc === 'doc') b.doc.ten = m[2];
-      } else if (muc === 'tu') {
+        // Phần mở rộng của cấp 1 và 2: nhóm từ thêm, hội thoại 2, bài đọc 2
+        if (muc === 'tu2') b.them.push({ ten: m[2], tu: [] });
+        if (muc === 'ht2') b.ht2 = { canh: m[2], cau: [] };
+        if (muc === 'doc2') b.doc2 = { ten: m[2], doan: [], hoi: [] };
+      } else if (muc === 'tu' || muc === 'tu2') {
         const c = cot(l);
-        b.tu.push([c[0], KR.phienAm(c[0]), c[1], c[2] || '']);
+        (muc === 'tu' ? b.tu : b.them[b.them.length - 1].tu).push([c[0], KR.phienAm(c[0]), c[1], c[2] || '']);
       } else if (muc === 'np') {
         if (l.startsWith('* ')) b.np.push({ ten: l.slice(2), giai: '', vd: [] });
         else if (l.startsWith('> ')) b.np[b.np.length - 1].vd.push(cauHan(cot(l.slice(2))));
         else b.np[b.np.length - 1].giai += l + ' ';
-      } else if (muc === 'ht') {
+      } else if (muc === 'ht' || muc === 'ht2') {
         const i = l.indexOf(':'), c = cot(l.slice(i + 1));
-        b.ht.cau.push([l.slice(0, i).trim()].concat(cauHan(c)));
-      } else if (muc === 'doc') {
-        if (l.startsWith('? ')) { const c = cot(l.slice(2)); b.doc.hoi.push([c[0], c[1], c.slice(2)]); } else b.doc.doan.push(cauHan(cot(l)));
+        b[muc].cau.push([l.slice(0, i).trim()].concat(cauHan(c)));
+      } else if (muc === 'doc' || muc === 'doc2') {
+        if (l.startsWith('? ')) { const c = cot(l.slice(2)); b[muc].hoi.push([c[0], c[1], c.slice(2)]); } else b[muc].doan.push(cauHan(cot(l)));
       } else if (muc === 'cau') {
         b.cau.push(cauHan(cot(l)));
       } else if (muc === 'dien') {
@@ -89,4 +93,7 @@
     });
     KR.lessons.push(b);
   };
+  KR.tuCua = b => b.tu.concat(b.them.flatMap(g => g.tu));
+  // Phần mở rộng nhìn như một bài riêng, để dùng chung bộ tạo câu hỏi
+  KR.moRong = (b, tu) => ({ id: b.id, tu: tu || b.them.flatMap(g => g.tu), np: [], cau: [], dien: [], ht: b.ht2, doc: b.doc2 });
 })();

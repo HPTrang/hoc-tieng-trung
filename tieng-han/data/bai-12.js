@@ -66,4 +66,69 @@ Nói về khả năng hoặc hoàn cảnh cho phép.
 같이 영화를 ___? (보다) | 볼까요 | 보을까요 | 봐까요 | Chúng ta cùng xem phim nhé?
 저는 수영할 ___ 있어요. | 수 | 것 | 때 | Tôi biết bơi.
 오늘은 바빠요. 갈 수 ___. | 없어요 | 있어요 | 아니에요 | Hôm nay tôi bận. Tôi không đi được.
+= tu2 Hẹn gặp
+언제 | khi nào
+이따가 | lát nữa
+곧 | sắp, ngay
+약속하다 | hẹn | ước thúc
+약속 장소 | địa điểm hẹn
+장소 | địa điểm | trường sở
+초대하다 | mời | chiêu đãi
+초대장 | thiệp mời | chiêu đãi trạng
+모임 | buổi họp mặt
+만남 | cuộc gặp gỡ
+연락하다 | liên lạc | liên lạc
+취소하다 | huỷ | thủ tiêu
+시간이 있다 | có thời gian, rảnh
+시간이 없다 | không có thời gian
+함께 | cùng nhau
+= tu2 Tiệc và quà
+케이크 | bánh kem
+촛불 | ngọn nến
+풍선 | bóng bay | phong thuyền
+꽃다발 | bó hoa
+인형 | búp bê, thú bông | nhân hình
+반지 | nhẫn | ban chỉ
+목걸이 | dây chuyền
+귀걸이 | hoa tai
+화장품 | mỹ phẩm | hoá trang phẩm
+향수 | nước hoa | hương thuỷ
+선물하다 | tặng quà
+축하하다 | chúc mừng | chúc hạ
+결혼식 | lễ cưới | kết hôn thức
+돌잔치 | tiệc thôi nôi
+웃음 | nụ cười
+= tu2 Có thể làm gì
+치다 | đánh, chơi (đàn, bóng)
+그리다 | vẽ
+고치다 | sửa
+시험을 보다 | làm bài thi
+이기다 | thắng
+지다 | thua
+던지다 | ném
+잡다 | bắt, nắm
+밀다 | đẩy
+당기다 | kéo
+피아노 | đàn piano
+바이올린 | đàn vi-ô-lông
+수영장 | bể bơi | thuỷ vịnh trường
+운동장 | sân vận động | vận động trường
+태권도 | võ taekwondo | thái quyền đạo
+= ht2 Rủ đi xem nhạc kịch
+민수: 란 씨, 토요일에 시간이 있어요? | Lan, thứ bảy chị có rảnh không?
+란: 네, 있어요. 왜요? | Vâng, có. Sao vậy?
+민수: 표가 두 장 있어요. 같이 공연을 볼까요? | Tôi có hai vé. Cùng đi xem biểu diễn nhé?
+란: 좋아요! 몇 시에 만날까요? | Được! Mấy giờ gặp nhau nhỉ?
+민수: 다섯 시에 극장 앞에서 만나요. 올 수 있어요? | Năm giờ gặp trước nhà hát. Chị đến được không?
+란: 네, 갈 수 있어요. 저녁은 제가 살 거예요. | Vâng, đi được. Bữa tối tôi sẽ mời.
+= doc2 지영 씨의 생일 (Sinh nhật Ji-yeong)
+다음 주 금요일은 지영 씨의 생일이에요. | Thứ sáu tuần sau là sinh nhật Ji-yeong.
+우리는 지영 씨 집에서 파티를 할 거예요. | Chúng tôi sẽ tổ chức tiệc ở nhà Ji-yeong.
+저는 케이크를 만들 거예요. 저는 케이크를 잘 만들 수 있어요. | Tôi sẽ làm bánh kem. Tôi làm bánh giỏi.
+민수 씨는 꽃다발하고 풍선을 살 거예요. | Min-su sẽ mua bó hoa và bóng bay.
+마이클 씨는 피아노를 칠 수 있어요. | Michael biết chơi piano.
+우리는 함께 노래할 거예요. | Chúng tôi sẽ cùng nhau hát.
+? Tiệc tổ chức ở đâu? | 지영 씨 집 | 식당 | 노래방
+? Ai làm bánh? | 저 | 민수 | 마이클
+? Michael biết làm gì? | 피아노를 쳐요 | 케이크를 만들어요 | 꽃을 팔아요
 `);

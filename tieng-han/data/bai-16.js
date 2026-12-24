@@ -63,4 +63,68 @@ Nhờ ai làm việc gì cho mình.
 밥을 ___ 전화가 왔어요. (먹다) | 먹는데 | 먹은지 | 먹고요 | Tôi đang ăn cơm thì có điện thoại.
 저는 학생___ 일도 해요. | 인데 | 는데 | 은데 | Tôi là sinh viên nhưng cũng đi làm.
 ___, 민수 씨 계세요? | 여보세요 | 안녕히 가세요 | 괜찮아요 | A lô, có anh Min-su ở đó không ạ?
+= tu2 Điện thoại và mạng
+스마트폰 | điện thoại thông minh
+인터넷 | mạng Internet
+와이파이 | mạng không dây
+앱 | ứng dụng điện thoại
+홈페이지 | trang chủ
+아이디 | tên đăng nhập
+충전기 | cục sạc | sung điện khí
+충전하다 | sạc (pin) | sung điện
+배터리 | pin
+벨소리 | nhạc chuông
+영상 통화 | gọi video | ánh tượng thông thoại
+국제 전화 | điện thoại quốc tế | quốc tế điện thoại
+사진을 보내다 | gửi ảnh
+켜지다 | bật lên (tự động)
+꺼지다 | bị tắt
+= tu2 Khi gọi điện
+전화를 걸다 | gọi điện
+전화를 받다 | nghe máy
+말씀하세요 | xin cứ nói
+누구세요 | ai đấy ạ
+잘못 거셨어요 | anh chị gọi nhầm rồi
+자리에 안 계세요 | hiện không có ở chỗ
+들리다 | nghe thấy
+전하다 | chuyển lời | truyền
+남기다 | để lại
+답장 | thư trả lời | đáp trạng
+답장하다 | trả lời tin nhắn
+끊기다 | bị ngắt
+목소리 | giọng nói
+소리 | âm thanh, tiếng
+= tu2 Nhờ vả và phản hồi
+도움 | sự giúp đỡ
+돕다 | giúp đỡ
+빌리다 | mượn, vay
+빌려주다 | cho mượn
+돌려주다 | trả lại
+부탁 | việc nhờ vả | phó thác
+거절하다 | từ chối | cự tuyệt
+이유 | lý do | lý do
+문제 | vấn đề, câu hỏi | vấn đề
+급하다 | gấp, vội | cấp
+가능하다 | có thể, khả thi | khả năng
+불가능하다 | không thể | bất khả năng
+잊어버리다 | quên mất
+확인하다 | kiểm tra, xác nhận | xác nhận
+생각하다 | suy nghĩ
+= ht2 Gọi đến công ty
+란: 여보세요. 김민수 씨 좀 바꿔 주세요. | A lô. Cho tôi gặp anh Kim Min-su.
+직원: 지금 회의 중인데 누구세요? | Anh ấy đang họp, ai gọi đấy ạ?
+란: 저는 친구 란이에요. 언제쯤 끝날까요? | Tôi là Lan, bạn anh ấy. Khoảng khi nào xong ạ?
+직원: 세 시쯤 끝날 거예요. 메시지를 남기시겠어요? | Chắc khoảng ba giờ. Chị có để lại lời nhắn không?
+란: 네, 급한 일이 있는데 전화해 달라고 전해 주세요. | Vâng, có việc gấp, nhờ anh nhắn anh ấy gọi lại cho tôi.
+직원: 알겠습니다. 꼭 전할게요. | Tôi biết rồi. Nhất định tôi sẽ chuyển lời.
+= doc2 꺼진 휴대폰 (Chiếc điện thoại hết pin)
+어제 친구하고 일곱 시에 만나기로 약속했어요. | Hôm qua tôi hẹn gặp bạn lúc bảy giờ.
+그런데 길이 막혀서 늦었어요. | Nhưng tắc đường nên tôi bị muộn.
+친구에게 전화를 걸었는데 배터리가 없어서 휴대폰이 꺼졌어요. | Tôi gọi cho bạn nhưng hết pin nên điện thoại tắt.
+옆 사람에게 휴대폰을 빌려서 문자를 보냈어요. | Tôi mượn điện thoại của người bên cạnh để nhắn tin.
+친구는 카페에서 한 시간이나 기다려 줬어요. | Bạn đã chờ tôi ở quán cà phê tận một tiếng.
+미안해서 제가 저녁을 샀어요. 이제 충전기를 꼭 가지고 다닐게요. | Thấy có lỗi nên tôi mời bữa tối. Từ giờ tôi sẽ luôn mang cục sạc.
+? Vì sao người viết đến muộn? | 길이 막혀서 | 버스를 놓쳐서 | 늦게 일어나서
+? Người viết đã liên lạc bằng cách nào? | 휴대폰을 빌려서 | 편지를 써서 | 친구 집에 가서
+? Người viết hứa điều gì? | 충전기를 가지고 다니기 | 일찍 일어나기 | 새 휴대폰을 사기
 `);

@@ -57,4 +57,65 @@ Có patchim dùng 이, không có patchim dùng 가, rồi thêm 아니에요. �
 란 씨는 의사___? | 예요 | 이에요 | 이 | Chị Lan là bác sĩ à? (의사 không có patchim)
 저는 의사___ 아니에요. | 가 | 이 | 은 | Tôi không phải là bác sĩ.
 이름이 ___예요? | 뭐 | 어느 | 씨 | Bạn tên là gì?
+= tu2 Nước và quốc tịch
+중국 | Trung Quốc | Trung Quốc
+일본 | Nhật Bản | Nhật Bản
+미국 | nước Mỹ | Mỹ Quốc
+영국 | nước Anh | Anh Quốc
+프랑스 | nước Pháp
+독일 | nước Đức | Độc Dật
+태국 | Thái Lan | Thái Quốc
+호주 | nước Úc | Hào Châu
+러시아 | nước Nga
+인도 | Ấn Độ | Ấn Độ
+한국 사람 | người Hàn Quốc
+베트남 사람 | người Việt Nam
+외국인 | người nước ngoài | ngoại quốc nhân
+= tu2 Nghề nghiệp
+간호사 | y tá | khán hộ sư
+요리사 | đầu bếp | liệu lý sư
+가수 | ca sĩ | ca thủ
+배우 | diễn viên | bài ưu
+기자 | nhà báo | ký giả
+군인 | bộ đội, quân nhân | quân nhân
+경찰관 | cảnh sát viên | cảnh sát quan
+운전기사 | tài xế | vận chuyển kỹ sĩ
+주부 | nội trợ | chủ phụ
+대학생 | sinh viên | đại học sinh
+교사 | giáo viên | giáo sư
+직업 | nghề nghiệp | chức nghiệp
+미용사 | thợ làm tóc | mỹ dung sư
+농부 | nông dân | nông phu
+화가 | hoạ sĩ | hoạ gia
+= tu2 Ngôn ngữ và thông tin cá nhân
+한국어 | tiếng Hàn | Hàn Quốc ngữ
+베트남어 | tiếng Việt
+영어 | tiếng Anh | Anh ngữ
+중국어 | tiếng Trung | Trung Quốc ngữ
+일본어 | tiếng Nhật | Nhật Bản ngữ
+외국어 | ngoại ngữ | ngoại quốc ngữ
+나이 | tuổi tác
+국적 | quốc tịch | quốc tịch
+성함 | quý danh (kính trọng) | tính hàm
+전공 | chuyên ngành | chuyên công
+저희 | chúng tôi (khiêm nhường)
+이분 | vị này
+그분 | vị đó
+무슨 | gì, loại nào
+= ht2 Lan làm quen bạn cùng lớp
+마이클: 안녕하세요. 저는 마이클이에요. 미국 사람이에요. | Xin chào. Tôi là Michael. Tôi là người Mỹ.
+란: 반갑습니다. 저는 란이에요. 베트남 사람이에요. | Rất vui được gặp. Tôi là Lan. Tôi là người Việt Nam.
+마이클: 란 씨는 대학생이에요? | Lan là sinh viên à?
+란: 아니요, 저는 대학생이 아니에요. 간호사예요. | Không, tôi không phải sinh viên. Tôi là y tá.
+마이클: 저는 기자예요. 이분은 누구예요? | Tôi là nhà báo. Vị này là ai vậy?
+란: 제 친구예요. 요리사예요. | Bạn tôi đấy. Bạn ấy là đầu bếp.
+= doc2 우리 반 친구들 (Các bạn lớp tôi)
+제 이름은 란이에요. 베트남 사람이에요. | Tên tôi là Lan. Tôi là người Việt Nam.
+마이클 씨는 미국 사람이에요. 기자예요. | Michael là người Mỹ. Anh ấy là nhà báo.
+유미 씨는 일본 사람이에요. 가수예요. | Yumi là người Nhật. Cô ấy là ca sĩ.
+왕밍 씨는 중국 사람이에요. 대학생이에요. | Vương Minh là người Trung Quốc. Bạn ấy là sinh viên.
+우리 선생님은 한국 사람이에요. | Thầy giáo chúng tôi là người Hàn Quốc.
+? Yumi làm nghề gì? | 가수 | 기자 | 대학생
+? Ai là người Mỹ? | 마이클 | 왕밍 | 유미
+? Vương Minh là ai? | 중국 대학생 | 일본 가수 | 한국 선생님
 `);

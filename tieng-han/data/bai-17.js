@@ -65,4 +65,71 @@ Thường đi với dạng quá khứ 았/었으면 좋겠어요.
 어제 ___ 옷이에요. (사다, quá khứ) | 산 | 사는 | 살 | Đây là áo tôi mua hôm qua.
 방이 넓었으면 ___. | 좋겠어요 | 좋아서요 | 좋네요 | Ước gì phòng rộng.
 역에서 ___. (가깝다) | 가까워요 | 가깝어요 | 가까아요 | Gần ga.
+= tu2 Nhà cửa
+주택 | nhà ở | trú trạch
+기숙사 | ký túc xá | ký túc xá
+하숙집 | nhà trọ có cơm | hạ túc
+전세 | thuê nhà đặt cọc lớn | truyền thế
+보증금 | tiền đặt cọc | bảo chứng kim
+집주인 | chủ nhà
+부동산 | văn phòng nhà đất | bất động sản
+관리비 | phí quản lý | quản lý phí
+이삿짐 | đồ chuyển nhà
+침실 | phòng ngủ | tẩm thất
+베란다 | ban công
+현관 | cửa ra vào chính | huyền quan
+마당 | sân
+벽 | tường | bích
+바닥 | sàn nhà
+지붕 | mái nhà
+= tu2 Đồ đạc trong nhà
+가구 | đồ nội thất | gia cụ
+소파 | ghế sô-pha
+옷장 | tủ quần áo
+책장 | tủ sách
+서랍 | ngăn kéo
+커튼 | rèm cửa
+이불 | chăn
+베개 | gối
+전등 | đèn điện | điện đăng
+전자레인지 | lò vi sóng
+청소기 | máy hút bụi | thanh tảo cơ
+다리미 | bàn là
+가스레인지 | bếp ga
+그림 | bức tranh
+화분 | chậu cây | hoa bồn
+난로 | lò sưởi | noãn lô
+= tu2 Tả nơi ở
+높다 | cao
+낮다 | thấp
+더럽다 | bẩn
+불편하다 | bất tiện | bất tiện
+편리하다 | tiện lợi | tiện lợi
+안전하다 | an toàn | an toàn
+위험하다 | nguy hiểm | nguy hiểm
+튼튼하다 | chắc chắn, khoẻ
+비어 있다 | đang trống
+고장이 나다 | bị hỏng
+옮기다 | chuyển, dời
+계약하다 | ký hợp đồng | khế ước
+구하다 | tìm kiếm (nhà, việc) | cầu
+동네 | khu phố, xóm
+환경 | môi trường | hoàn cảnh
+= ht2 Lan đi tìm phòng
+란: 지하철역에서 가까운 방을 구하고 있어요. | Tôi đang tìm phòng gần ga tàu điện.
+직원: 이 원룸은 어때요? 역에서 오 분 걸려요. | Phòng khép kín này thế nào? Cách ga năm phút.
+란: 월세가 얼마예요? 관리비도 있어요? | Tiền thuê tháng bao nhiêu? Có phí quản lý không?
+직원: 월세는 오십만 원이고 관리비는 오만 원이에요. | Tiền thuê 500.000, phí quản lý 50.000 won.
+란: 조금 비싸니까 다른 방도 보여 주세요. 조용했으면 좋겠어요. | Hơi đắt nên cho tôi xem phòng khác. Mong là yên tĩnh.
+직원: 그럼 골목 안에 있는 방을 보러 갑시다. | Vậy đi xem phòng trong ngõ nhé.
+= doc2 새집 (Nhà mới)
+지난달에 이사한 집은 낡았지만 아주 편해요. | Ngôi nhà tôi chuyển đến tháng trước cũ nhưng rất thoải mái.
+큰 창문이 있는 거실에는 햇빛이 많이 들어와요. | Phòng khách có cửa sổ lớn nên nhiều nắng.
+친구가 준 화분을 창문 옆에 놓았어요. | Tôi đặt chậu cây bạn tặng cạnh cửa sổ.
+냉장고가 고장이 나서 불편했는데 집주인이 고쳐 주셨어요. | Tủ lạnh hỏng nên bất tiện nhưng chủ nhà đã sửa cho.
+이웃도 친절하니까 마음이 편해요. | Hàng xóm cũng tử tế nên tôi yên tâm.
+다음에는 책장을 살 거예요. 책이 많으면 좋겠어요. | Sắp tới tôi sẽ mua tủ sách. Mong có thật nhiều sách.
+? Phòng khách thế nào? | 햇빛이 많이 들어와요 | 어두워요 | 아주 좁아요
+? Ai sửa tủ lạnh? | 집주인 | 친구 | 이웃
+? Sắp tới người viết mua gì? | 책장 | 냉장고 | 화분
 `);

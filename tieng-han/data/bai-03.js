@@ -78,4 +78,66 @@ ___ 개 주세요. (1 cái) | 한 | 하나 | 일 | Cho tôi một cái.
 ___ 원이에요. (3.000 won) | 삼천 | 셋천 | 삼백 | 3.000 won.
 ___ 원이에요. (10.000 won) | 만 | 천 | 백 | 10.000 won.
 물 ___. | 주세요 | 얼마예요 | 있어요 | Cho tôi nước.
+= tu2 Số tròn chục và số thứ tự
+스물 | hai mươi (thuần Hàn)
+서른 | ba mươi (thuần Hàn)
+마흔 | bốn mươi (thuần Hàn)
+쉰 | năm mươi (thuần Hàn)
+예순 | sáu mươi (thuần Hàn)
+일흔 | bảy mươi (thuần Hàn)
+여든 | tám mươi (thuần Hàn)
+아흔 | chín mươi (thuần Hàn)
+영 | số không | linh
+첫 번째 | thứ nhất, lần đầu
+두 번째 | thứ hai, lần hai
+번호 | số thứ tự | phiên hiệu
+숫자 | con số | số tự
+= tu2 Đơn vị đếm
+병 | chai, bình | bình
+잔 | ly, cốc | trản
+마리 | con (vật)
+권 | quyển (sách) | quyển
+장 | tờ, tấm | trương
+대 | chiếc (xe, máy) | đài
+벌 | bộ (quần áo)
+켤레 | đôi (giày, tất)
+송이 | bông, chùm
+그릇 | bát, tô
+봉지 | túi, gói | phong chỉ
+상자 | hộp, thùng | tương tử
+킬로그램 | ki-lô-gam
+= tu2 Đồ mua ở cửa hàng
+빵 | bánh mì
+우유 | sữa | ngưu nhũ
+과일 | hoa quả
+사과 | quả táo
+바나나 | chuối
+포도 | nho | bồ đào
+수박 | dưa hấu
+딸기 | dâu tây
+귤 | quýt | quất
+과자 | bánh kẹo | quả tử
+아이스크림 | kem
+라면 | mì gói
+주스 | nước hoa quả
+휴지 | giấy vệ sinh, khăn giấy | hưu chỉ
+가게 | cửa hàng
+편의점 | cửa hàng tiện lợi | tiện nghi điếm
+= ht2 Lan mua hoa quả
+아저씨: 어서 오세요. | Mời vào.
+란: 안녕하세요. 이 사과 얼마예요? | Chào chú. Táo này bao nhiêu ạ?
+아저씨: 세 개 오천 원이에요. | Ba quả năm nghìn won.
+란: 수박은 얼마예요? | Dưa hấu bao nhiêu ạ?
+아저씨: 한 개 만 오천 원이에요. | Một quả mười lăm nghìn won.
+란: 사과 여섯 개 주세요. 그리고 우유 두 병 주세요. | Cho cháu sáu quả táo. Và cho cháu hai chai sữa.
+아저씨: 네, 모두 만 사천 원이에요. | Vâng, tất cả mười bốn nghìn won.
+= doc2 편의점 (Cửa hàng tiện lợi)
+우리 집 앞은 편의점이에요. | Trước nhà tôi là cửa hàng tiện lợi.
+빵은 천오백 원이에요. | Bánh mì giá 1.500 won.
+우유는 이천 원이에요. | Sữa giá 2.000 won.
+라면은 다섯 봉지에 사천 원이에요. | Mì gói 5 gói giá 4.000 won.
+아이스크림은 한 개에 천 원이에요. | Kem một cái giá 1.000 won.
+? Sữa giá bao nhiêu? | 이천 원 | 천 원 | 사천 원
+? 4.000 won mua được gì? | 라면 다섯 봉지 | 라면 네 봉지 | 우유 네 병
+? Cái gì rẻ nhất? | 아이스크림 | 빵 | 우유
 `);

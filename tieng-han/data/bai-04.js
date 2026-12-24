@@ -65,4 +65,68 @@ Danh từ có patchim dùng 이, không có patchim dùng 가. 있어요 vừa c
 책이 책상 위___ 있어요. | 에 | 가 | 는 | Quyển sách ở trên bàn.
 화장실이 ___에 있어요? | 어디 | 뭐 | 얼마 | Nhà vệ sinh ở đâu?
 ___ 책은 제 책이에요. (vật gần người nói) | 이 | 이것 | 저것 | Quyển sách này là của tôi.
+= tu2 Đồ dùng học tập
+연필 | bút chì | duyên bút
+볼펜 | bút bi
+공책 | quyển vở | không sách
+지우개 | cục tẩy
+필통 | hộp bút | bút đồng
+종이 | giấy
+사전 | từ điển | từ điển
+가위 | cái kéo
+자 | cây thước
+칠판 | bảng đen | tất bản
+교실 | phòng học | giáo thất
+교과서 | sách giáo khoa | giáo khoa thư
+달력 | tờ lịch
+= tu2 Đồ dùng hằng ngày
+안경 | kính mắt | nhãn kính
+열쇠 | chìa khoá
+지갑 | cái ví | chỉ giáp
+거울 | gương
+수건 | khăn mặt | thủ cân
+비누 | xà phòng
+칫솔 | bàn chải đánh răng
+치약 | kem đánh răng | xỉ dược
+빗 | cái lược
+텔레비전 | ti vi
+라디오 | radio
+전화기 | máy điện thoại | điện thoại cơ
+카메라 | máy ảnh
+물건 | đồ vật | vật kiện
+쓰레기통 | thùng rác
+= tu2 Nơi chốn và vị trí
+밖 | bên ngoài
+가운데 | ở giữa
+사이 | khoảng giữa hai thứ
+근처 | gần đây, lân cận | cận xứ
+건너편 | phía đối diện, bên kia đường
+여기 | ở đây
+거기 | ở đó
+저기 | ở đằng kia
+교회 | nhà thờ | giáo hội
+서점 | hiệu sách | thư điếm
+극장 | rạp chiếu phim, nhà hát | kịch trường
+건물 | toà nhà | kiến vật
+층 | tầng | tầng
+엘리베이터 | thang máy
+계단 | cầu thang | giai đoạn
+교통 카드 | thẻ giao thông
+= ht2 Lan tìm chìa khoá
+란: 어머니, 제 열쇠 어디에 있어요? | Mẹ ơi, chìa khoá của con ở đâu ạ?
+어머니: 책상 위에 없어요? | Không có trên bàn à?
+란: 네, 책상 위에 없어요. 지갑도 없어요. | Vâng, không có trên bàn. Ví cũng không có.
+어머니: 가방 안에 있어요? | Có trong cặp không?
+란: 아, 있어요! 열쇠가 지갑 안에 있어요. | A, có rồi! Chìa khoá ở trong ví.
+어머니: 안경은 텔레비전 옆에 있어요. | Còn kính ở cạnh ti vi.
+= doc2 우리 교실 (Phòng học của chúng tôi)
+우리 교실은 삼 층에 있어요. | Phòng học của chúng tôi ở tầng ba.
+교실 안에 책상이 열 개 있어요. | Trong phòng có mười cái bàn.
+책상 위에 공책하고 필통이 있어요. | Trên bàn có vở và hộp bút.
+칠판 옆에 달력이 있어요. | Cạnh bảng có tờ lịch.
+교실에 텔레비전은 없어요. | Trong phòng học không có ti vi.
+서점은 학교 건너편에 있어요. | Hiệu sách ở phía đối diện trường.
+? Phòng học ở tầng mấy? | 삼 층 | 이 층 | 십 층
+? Cạnh bảng có gì? | 달력 | 텔레비전 | 필통
+? Trong phòng không có gì? | 텔레비전 | 책상 | 칠판
 `);

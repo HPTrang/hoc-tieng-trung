@@ -63,4 +63,71 @@ So sánh ví von. Dạng khác cùng nghĩa: 같이.
 성격이 ___ 것 같아요. (좋다) | 좋은 | 좋는 | 좋아 | Hình như người đó tính tốt.
 가수___ 노래를 잘해요. | 처럼 | 에서 | 까지 | Hát hay như ca sĩ.
 민수 씨는 안경을 ___. | 썼어요 | 입었어요 | 신었어요 | Min-su đeo kính.
+= tu2 Ngoại hình
+예쁘게 생기다 | có ngoại hình xinh
+못생기다 | xấu (ngoại hình)
+뚱뚱하다 | béo
+마르다 | gầy
+키 | chiều cao
+몸무게 | cân nặng
+짧은 머리 | tóc ngắn
+긴 머리 | tóc dài
+파마하다 | uốn tóc
+수염 | râu | tu nhiêm
+쌍꺼풀 | mắt hai mí
+웃는 얼굴 | gương mặt cười
+멋있다 | bảnh, ngầu
+늙다 | già đi
+어리다 | nhỏ tuổi
+화장하다 | trang điểm | hoá trang
+= tu2 Tính cách
+조용한 사람 | người trầm tính
+성실하다 | chăm chỉ, thật thà | thành thực
+정직하다 | trung thực | chính trực
+예의가 바르다 | lễ phép
+무뚝뚝하다 | cục mịch, ít nói cười
+급한 성격 | tính nóng vội
+느긋하다 | thong thả, ung dung
+유머가 있다 | hài hước
+고집이 세다 | bướng bỉnh
+부끄러움이 많다 | hay ngại ngùng
+이기적이다 | ích kỷ | lợi kỷ đích
+자신감 | sự tự tin | tự tín cảm
+마음이 넓다 | rộng lượng
+마음이 따뜻하다 | ấm áp, tốt bụng
+말이 많다 | nói nhiều
+말이 없다 | ít nói
+= tu2 Cảm xúc và quan hệ
+기분 | tâm trạng | khí phân
+마음 | tấm lòng
+느낌 | cảm giác
+걱정하다 | lo lắng
+놀라다 | ngạc nhiên
+부럽다 | ghen tị, ngưỡng mộ
+부끄럽다 | xấu hổ
+답답하다 | bức bối
+친하다 | thân thiết
+사귀다 | kết bạn, hẹn hò
+싸우다 | cãi nhau, đánh nhau
+화해하다 | làm lành | hoà giải
+믿다 | tin tưởng
+서로 | lẫn nhau
+첫인상 | ấn tượng đầu | ấn tượng
+= ht2 Lan kể về bạn mới
+지영: 새로 온 직원은 어때요? | Nhân viên mới thế nào?
+란: 키가 크고 멋있어요. 그런데 조금 무뚝뚝한 것 같아요. | Cao và bảnh. Nhưng hình như hơi ít nói cười.
+지영: 그래요? 저한테는 친절해 보였어요. | Thế à? Tôi lại thấy anh ấy có vẻ tử tế.
+란: 부끄러움이 많은 것 같아요. 인사할 때 얼굴이 빨개졌어요. | Chắc hay ngại. Lúc chào mặt anh ấy đỏ lên.
+지영: 하하, 아이처럼 귀엽네요. | Haha, đáng yêu như trẻ con nhỉ.
+란: 같이 점심을 먹으면 친해질 거예요. | Cùng ăn trưa thì sẽ thân thôi.
+= doc2 내 친구 수지 (Suji bạn tôi)
+수지는 고등학교 때부터 친한 친구예요. | Suji là bạn thân từ hồi cấp ba.
+짧은 머리에 안경을 썼고 언제나 운동화를 신어요. | Bạn ấy tóc ngắn, đeo kính và lúc nào cũng đi giày thể thao.
+처음 만났을 때는 말이 없어서 차가워 보였어요. | Lần đầu gặp, bạn ấy ít nói nên trông lạnh lùng.
+하지만 수지는 마음이 아주 따뜻한 사람이에요. | Nhưng Suji là người rất ấm áp.
+제가 아팠을 때 어머니처럼 죽을 끓여 줬어요. | Khi tôi ốm, bạn ấy nấu cháo cho tôi như mẹ.
+첫인상만 보면 그 사람을 잘 모르는 것 같아요. | Có lẽ chỉ nhìn ấn tượng đầu thì không hiểu được người ta.
+? Lần đầu gặp Suji trông thế nào? | 차가워 보였어요 | 친절해 보였어요 | 재미있어 보였어요
+? Suji làm gì khi người viết ốm? | 죽을 끓여 줬어요 | 병원에 데려갔어요 | 약을 사 줬어요
+? Người viết rút ra điều gì? | 첫인상만 보면 잘 몰라요 | 첫인상이 중요해요 | 말이 많아야 해요
 `);

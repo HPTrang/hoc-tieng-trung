@@ -146,3 +146,5 @@ select.o{margin-top:6px}
 .card textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:18px;line-height:1.7;background:var(--bg);color:var(--ink)}
 .card input[type=number]{width:80px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
 .tp-xem.loc .tp-ok{display:none}.tp-d{color:var(--ok)}.tp-s{color:var(--bad)}
+details.card summary{cursor:pointer;padding:4px 0}
+details.card summary small{color:var(--mute)}

@@ -65,4 +65,70 @@ Cùng nghĩa với 안 nhưng nghe trang trọng hơn, hay dùng trong văn vi�
 비가 ___. | 와요 | 가요 | 있어요 | Trời mưa.
 와, 꽃이 예쁘___! | 네요 | 고요 | 지만 | Oa, hoa đẹp quá!
 오늘은 춥___ 않아요. | 지 | 고 | 안 | Hôm nay không lạnh.
+= tu2 Thời tiết chi tiết
+일기 예보 | dự báo thời tiết | nhật ký dự báo
+기온 | nhiệt độ không khí | khí ôn
+온도 | nhiệt độ | ôn độ
+구름 | mây
+안개 | sương mù
+태풍 | bão | đài phong
+번개 | tia chớp
+천둥 | sấm
+소나기 | mưa rào
+장마 | mùa mưa dầm
+얼음 | băng, đá lạnh
+햇빛 | ánh nắng
+공기 | không khí | không khí
+쌀쌀하다 | se lạnh
+건조하다 | khô hanh | can táo
+= tu2 Thiên nhiên
+해 | mặt trời
+달 | mặt trăng
+별 | ngôi sao
+땅 | đất
+나무 | cây
+잎 | lá
+풀 | cỏ
+숲 | rừng
+강 | sông | giang
+호수 | hồ nước | hồ thuỷ
+바닷가 | bãi biển
+돌 | hòn đá
+단풍 | lá mùa thu đỏ | đan phong
+장미 | hoa hồng | tường vi
+해바라기 | hoa hướng dương
+= tu2 Theo mùa
+계절 | mùa trong năm | quý tiết
+사계절 | bốn mùa | tứ quý tiết
+스키 | trượt tuyết
+스케이트 | trượt băng
+눈사람 | người tuyết
+선풍기 | quạt điện | phiến phong cơ
+장갑 | găng tay | chưởng giáp
+목도리 | khăn quàng cổ
+코트 | áo khoác dài
+비옷 | áo mưa
+부채 | quạt tay
+소풍 | dã ngoại | tiêu phong
+바람이 불다 | gió thổi
+비가 오다 | trời mưa
+눈이 내리다 | tuyết rơi
+그치다 | tạnh, ngừng
+= ht2 Nói chuyện trước khi ra ngoài
+란: 하늘에 구름이 많네요. | Trên trời nhiều mây nhỉ.
+지영: 일기 예보를 봤어요? 오후에 비가 와요. | Chị xem dự báo thời tiết chưa? Chiều trời mưa đấy.
+란: 그래요? 저는 우산이 없어요. | Thế à? Tôi không có ô.
+지영: 저는 두 개 있어요. 여기요. | Tôi có hai cái. Đây này.
+란: 고마워요. 오늘은 별로 춥지 않네요. | Cảm ơn chị. Hôm nay không lạnh lắm nhỉ.
+지영: 네, 하지만 밤에는 쌀쌀해요. 코트를 입으세요. | Vâng, nhưng ban đêm se lạnh. Chị mặc áo khoác vào nhé.
+= doc2 한국의 겨울 (Mùa đông Hàn Quốc)
+저는 베트남 남쪽에서 왔어요. | Tôi đến từ miền Nam Việt Nam.
+제 고향에는 눈이 오지 않아요. | Quê tôi không có tuyết.
+작년 겨울에 한국에서 처음 눈을 봤어요. | Mùa đông năm ngoái tôi lần đầu thấy tuyết ở Hàn Quốc.
+친구들하고 눈사람을 만들고 사진을 찍었어요. | Tôi làm người tuyết và chụp ảnh với các bạn.
+장갑이 없었어요. 그래서 손이 아주 차가웠어요. | Tôi không có găng tay. Vì vậy tay rất lạnh.
+추웠지만 정말 아름다웠어요. | Lạnh nhưng đẹp thật.
+? Người viết thấy tuyết lần đầu ở đâu? | 한국 | 베트남 | 일본
+? Người viết đã làm gì với bạn? | 눈사람을 만들었어요 | 스키를 탔어요 | 우산을 샀어요
+? Vì sao tay lạnh? | 장갑이 없었어요 | 코트가 없었어요 | 비가 왔어요
 `);

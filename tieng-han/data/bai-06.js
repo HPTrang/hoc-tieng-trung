@@ -67,4 +67,70 @@ Dùng cho khoảng thời gian.
 두 시 ___ 분이에요. (20 phút) | 이십 | 스물 | 두십 | 2 giờ 20 phút.
 일곱 시___ 일어나요. | 에 | 에서 | 를 | Tôi dậy lúc 7 giờ.
 아홉 시부터 여섯 시___ 일해요. | 까지 | 부터 | 에서 | Tôi làm việc từ 9 giờ đến 6 giờ.
+= tu2 Tháng và ngày
+일월 | tháng một | nhất nguyệt
+이월 | tháng hai | nhị nguyệt
+삼월 | tháng ba | tam nguyệt
+사월 | tháng tư | tứ nguyệt
+오월 | tháng năm | ngũ nguyệt
+유월 | tháng sáu | lục nguyệt
+칠월 | tháng bảy | thất nguyệt
+팔월 | tháng tám | bát nguyệt
+구월 | tháng chín | cửu nguyệt
+시월 | tháng mười | thập nguyệt
+십일월 | tháng mười một | thập nhất nguyệt
+십이월 | tháng mười hai | thập nhị nguyệt
+날짜 | ngày tháng
+며칠 전 | mấy ngày trước
+= tu2 Từ chỉ thời gian
+모레 | ngày kia
+그저께 | hôm kia
+어젯밤 | tối qua, đêm qua
+오늘 밤 | đêm nay
+새벽 | rạng sáng
+낮 | ban ngày
+밤 | ban đêm
+정오 | giữa trưa, 12 giờ trưa | chính ngọ
+이번 주 | tuần này
+지난달 | tháng trước
+이번 달 | tháng này
+다음 달 | tháng sau
+작년 | năm ngoái | tạc niên
+올해 | năm nay
+내년 | sang năm | lai niên
+평일 | ngày thường | bình nhật
+= tu2 Lịch trình
+시간표 | thời khoá biểu | thời gian biểu
+쉬는 시간 | giờ giải lao
+점심시간 | giờ nghỉ trưa
+하루 | một ngày
+이틀 | hai ngày
+사흘 | ba ngày
+일주일 | một tuần | nhất chu nhật
+한 달 | một tháng
+일 년 | một năm | nhất niên
+요일 | thứ trong tuần | diệu nhật
+휴일 | ngày nghỉ | hưu nhật
+먼저 | trước tiên
+다음 | tiếp theo
+벌써 | đã (sớm vậy)
+아직 | vẫn chưa, vẫn còn
+= ht2 Lan hỏi giờ mở cửa thư viện
+란: 여보세요. 도서관은 몇 시부터 몇 시까지 해요? | A lô. Thư viện mở từ mấy giờ đến mấy giờ ạ?
+직원: 평일은 오전 아홉 시부터 오후 여덟 시까지 해요. | Ngày thường mở từ 9 giờ sáng đến 8 giờ tối ạ.
+란: 토요일도 해요? | Thứ bảy cũng mở ạ?
+직원: 네, 토요일은 오후 다섯 시까지 해요. | Vâng, thứ bảy đến 5 giờ chiều.
+란: 일요일은요? | Còn chủ nhật ạ?
+직원: 일요일은 휴일이에요. | Chủ nhật là ngày nghỉ ạ.
+란: 네, 감사합니다. | Vâng, cảm ơn anh.
+= doc2 란의 시간표 (Thời khoá biểu của Lan)
+한국어 수업은 월요일부터 금요일까지 있어요. | Lớp tiếng Hàn có từ thứ hai đến thứ sáu.
+수업은 오전 아홉 시에 시작해요. | Lớp học bắt đầu lúc 9 giờ sáng.
+쉬는 시간은 십 분이에요. | Giờ giải lao là 10 phút.
+오후 한 시에 수업이 끝나요. | 1 giờ chiều lớp học kết thúc.
+점심시간에 친구를 만나요. | Giờ nghỉ trưa tôi gặp bạn.
+시험은 유월 이십 일에 있어요. | Kỳ thi vào ngày 20 tháng 6.
+? Lớp học kết thúc lúc mấy giờ? | 오후 한 시 | 오전 아홉 시 | 오후 여섯 시
+? Giờ giải lao bao lâu? | 십 분 | 이십 분 | 한 시간
+? Kỳ thi vào tháng mấy? | 유월 | 구월 | 이월
 `);

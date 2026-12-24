@@ -2,7 +2,7 @@
   'use strict';
   const app = document.getElementById('app');
   const KEY = 'tieng-han-v1'; // dùng chung tên miền với app tiếng Trung nên phải có khoá riêng
-  let st = { best: {}, rom: true, slow: false, srs: {}, days: {}, xong: {}, mo: {}, tro: {}, giong: '' };
+  let st = { best: {}, rom: true, slow: false, srs: {}, days: {}, xong: {}, mo: {}, tro: {}, mr: {}, giong: '' };
   try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* dữ liệu hỏng thì bắt đầu lại */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* chế độ riêng tư */ } };
 
@@ -56,7 +56,7 @@
 
   // ---------- Ôn từ ngắt quãng và thống kê ----------
   const TU = new Map();
-  KR.lessons.forEach(b => b.tu.forEach(t => { if (!TU.has(t[0])) TU.set(t[0], t); }));
+  KR.lessons.forEach(b => KR.tuCua(b).forEach(t => { if (!TU.has(t[0])) TU.set(t[0], t); }));
   const CACH = [0, 1, 3, 7, 14, 30, 60]; // số ngày chờ theo từng mức nhớ
   const ngay = (d = new Date()) => { const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
   const cong = n => { const d = new Date(); d.setDate(d.getDate() + n); return ngay(d); };
@@ -98,7 +98,7 @@
   const moNut = id => { const i = iNut(id); return i <= 0 || duoc(NUT[i - 1].id) || !!st.mo[id] || duoc(id); };
   const hienTai = () => NUT.find(n => !duoc(n.id) && moNut(n.id)) || NUT[NUT.length - 1];
   const pct = c => { const n = nutCap(c); return Math.round(n.filter(x => duoc(x.id)).length / n.length * 100); };
-  const nhan = n => duoc(n.id) ? 'Đã đạt' : !moNut(n.id) ? 'Khoá' : n.bai && Object.keys(st.xong[n.id] || {}).length ? `${Object.keys(st.xong[n.id]).length}/${BUOC.length} bước` : 'Chưa học';
+  const nhan = n => duoc(n.id) ? 'Đã đạt' : !moNut(n.id) ? 'Khoá' : n.bai && Object.keys(st.xong[n.id] || {}).length ? `${Object.keys(st.xong[n.id]).length}/${buocCua(KR.lessons.find(b => b.id === n.id)).length} bước` : 'Chưa học';
 
   function home(c) {
     const ht = hienTai(), han = denHan().length;
@@ -165,6 +165,8 @@
   // ---------- Bài học theo bước ----------
   const tiepNut = id => { const n = NUT[iNut(id) + 1]; return n && { href: n.href, ten: n.ten }; };
   const BUOC = [['tu', 'Từ khoá'], ['nghe', 'Nghe'], ['cau', 'Câu mẫu'], ['np', 'Ngữ pháp'], ['ht', 'Hội thoại'], ['noi', 'Nói'], ['doc', 'Bài đọc'], ['chu', 'Viết chữ'], ['viet', 'Viết câu'], ['kt', 'Kiểm tra']];
+  // Bài có phần mở rộng thì thêm hai bước sau bài đọc
+  const buocCua = b => b.them.length ? [...BUOC.slice(0, 7), ['mr', 'Từ mở rộng'], ['hd2', 'Nghe đọc thêm'], ...BUOC.slice(7)] : BUOC;
   const THEM = [['them', 'Bài tập thêm'], ['tro', 'Trò chơi'], ['de', 'Đề thi thử']];
   // Bài luyện để qua từng bước: [mẫu câu hỏi, lời dặn]
   const MAU = {
@@ -175,13 +177,15 @@
     ht: [[['dapLai', 6], ['ngheDoan', 4]], 'Nghe cả đoạn, đóng vai từng người, rồi làm bài phản xạ.'],
     noi: [[['noiTu', 5], ['noi', 5], ['noiDich', 5]], 'Nói thành tiếng từng câu. Máy có hỗ trợ thì sẽ chấm phát âm, không thì bạn tự so với mẫu.'],
     doc: [[['docHieu', 12]], 'Đọc hết bài một lượt không nhìn nghĩa, sau đó mới mở nghĩa để kiểm tra.'],
+    hd2: [[['docHieu', 7], ['ngheDoan', 5], ['dapLai', 3]], 'Nghe hội thoại, đọc bài đọc, đoán nghĩa trước rồi mới mở nghĩa để kiểm tra.'],
     viet: [[['ghepChu', 4], ['goTu', 5], ['xep', 4], ['goCau', 5]], 'Gõ từ và câu bằng chữ Hàn. Có bàn phím ngay trên màn hình.']
   };
-  const xongBuoc = (id, k) => duoc(id) || !!(st.xong[id] || {})[k];
+  // Hai bước mở rộng thêm sau: bài đã đạt từ trước vẫn hiện là chưa làm
+  const xongBuoc = (id, k) => duoc(id) && k !== 'mr' && k !== 'hd2' || !!(st.xong[id] || {})[k];
   const ghiBuoc = (id, k) => { (st.xong[id] = st.xong[id] || {})[k] = 1; save(); };
   function lesson(b, tab) {
     if (!moNut(b.id)) return khoaTrang(b.id);
-    const goc = `#/bai/${b.id}`, moB = i => i === 0 || xongBuoc(b.id, BUOC[i - 1][0]) || xongBuoc(b.id, BUOC[i][0]) || st.mo[b.id + ':buoc'];
+    const BUOC = buocCua(b), goc = `#/bai/${b.id}`, moB = i => i === 0 || xongBuoc(b.id, BUOC[i - 1][0]) || xongBuoc(b.id, BUOC[i][0]) || st.mo[b.id + ':buoc'];
     if (!BUOC.concat(THEM).some(t => t[0] === tab)) { const j = BUOC.findIndex(t => !xongBuoc(b.id, t[0])); tab = BUOC[j < 0 ? 0 : j][0]; }
     const i = BUOC.findIndex(t => t[0] === tab);
     app.innerHTML = `<a href="#/cap/${b.cap}">← TOPIK ${b.cap}</a><h1>Bài ${b.so}. ${b.ten}</h1><p class="mute">${b.mota}</p>
@@ -191,7 +195,7 @@
     if (nutOn) nutOn.parentNode.scrollLeft = nutOn.offsetLeft - 60;
     const m = $('muc');
     if (tab === 'them') return baiTap([b], m, `${goc}/them`, b.id);
-    if (tab === 'tro') return KR.troChoi(m, b.tu, b.id, API);
+    if (tab === 'tro') return troBai(b, m);
     if (tab === 'de') return deThi(b, m, goc);
     if (!moB(i)) {
       m.innerHTML = `<div class="card"><h3>Bước này đang khoá</h3><p>Hãy xong bước "${BUOC[i - 1][1]}" trước để học chắc.</p><div class="row"><button class="btn" type="button" data-go="${goc}">Đến bước đang học</button><button class="btn alt" type="button" id="mo">Mở tất cả các bước</button></div></div>`;
@@ -200,7 +204,7 @@
     }
     const sau = BUOC[i + 1], lam = MAU[tab];
     m.innerHTML = `<h2>Bước ${i + 1}. ${BUOC[i][1]}</h2>${lam ? `<p class="mute">${lam[1]}</p>` : ''}<div id="nd"></div>${lam ? `<div class="card"><h3>Bài luyện của bước này</h3><p>${lam[0].reduce((a, x) => a + x[1], 0)} câu, đúng từ 80% là qua bước.</p>${bestText(`${b.id}/${tab}`)}<button class="btn" type="button" id="lam">Làm bài</button></div>` : ''}`;
-    if (lam) $('lam').onclick = () => quiz({ id: `${b.id}/${tab}`, ten: `Bài ${b.so}, ${BUOC[i][1]}`, ve: `${goc}/${tab}`, sinh: () => KR.bt.tron([b], lam[0]), dat: () => ghiBuoc(b.id, tab), tiep: { href: `${goc}/${sau[0]}`, ten: `Bước ${i + 2}, ${sau[1]}` } });
+    if (lam) $('lam').onclick = () => quiz({ id: `${b.id}/${tab}`, ten: `Bài ${b.so}, ${BUOC[i][1]}`, ve: `${goc}/${tab}`, sinh: () => KR.bt.tron([tab === 'hd2' ? KR.moRong(b) : b], lam[0]), dat: () => ghiBuoc(b.id, tab), tiep: { href: `${goc}/${sau[0]}`, ten: `Bước ${i + 2}, ${sau[1]}` } });
     const nd = $('nd');
     if (tab === 'tu') {
       nd.innerHTML = `<div class="card">${b.tu.map(t => line(...t)).join('')}</div><h3>Thẻ từ</h3><div id="the2"><button class="btn alt" type="button" id="mt">Lật thẻ ${b.tu.length} từ</button></div><br>`;
@@ -210,7 +214,15 @@
       $('vi').onclick = () => $('dlg').classList.toggle('hidevi');
     } else if (tab === 'cau') nd.innerHTML = `<div class="card">${b.cau.concat(b.np.flatMap(n => n.vd.slice(1))).map(c => line(...c)).join('')}</div>`;
     else if (tab === 'np') nd.innerHTML = b.np.map(n => `<div class="card"><h3>${mix(n.ten)}</h3><p>${mix(n.giai)}</p>${n.vd.map(v => line(...v)).join('')}</div>`).join('');
-    else if (tab === 'ht') dialog(b, nd);
+    else if (tab === 'ht') dialog(b.ht, nd);
+    else if (tab === 'mr') moRong(b, nd, goc);
+    else if (tab === 'hd2') {
+      nd.innerHTML = `<h3>Hội thoại 2</h3><div id="h2"></div><h3>Bài đọc 2: ${mix(b.doc2.ten)}</h3><div class="row"><button class="btn alt" type="button" id="all2">Nghe cả bài</button><button class="btn alt" type="button" id="vi2">Ẩn/hiện nghĩa</button></div>
+        <div class="card hidevi" id="dlg2">${b.doc2.doan.map(c => line(...c)).join('')}</div>`;
+      dialog(b.ht2, $('h2'));
+      $('all2').onclick = () => say(b.doc2.doan.map(c => c[0]).join(' '));
+      $('vi2').onclick = () => $('dlg2').classList.toggle('hidevi');
+    }
     else if (tab === 'doc') {
       nd.innerHTML = `<h3>${mix(b.doc.ten)}</h3><div class="row"><button class="btn alt" type="button" id="all">Nghe cả bài</button><button class="btn alt" type="button" id="vi">Ẩn/hiện nghĩa</button></div>
         <div class="card hidevi" id="dlg">${b.doc.doan.map(c => line(...c)).join('')}</div>`;
@@ -226,14 +238,48 @@
     }
   }
 
-  function dialog(b, m) {
-    const vai = [...new Set(b.ht.cau.map(c => c[0]))];
-    m.innerHTML = `<p>${mix(b.ht.canh)}</p>
+  // Từ mở rộng chia nhóm nhỏ, mỗi nhóm có thẻ và bài luyện riêng; đạt đủ các nhóm là xong bước
+  function moRong(b, m, goc) {
+    const xong = j => !!(st.mr[b.id] || {})[j], dau = b.them.findIndex((g, j) => !xong(j));
+    m.innerHTML = `<p class="mute">Mỗi lần chỉ học một nhóm. Đọc theo từng từ, lật thẻ, rồi làm bài. Đạt 80% cả ${b.them.length} nhóm là qua bước.</p>
+      ${b.them.map((g, j) => `<details class="card" ${j === Math.max(dau, 0) ? 'open' : ''}><summary><b>Nhóm ${j + 1}. ${g.ten}</b> <small>${g.tu.length} từ${xong(j) ? ', đã đạt ✓' : ''}</small></summary>
+        ${g.tu.map(t => line(...t)).join('')}<div id="mt${j}"><div class="row"><button class="btn alt" type="button" data-the="${j}">Lật thẻ</button><button class="btn" type="button" data-lam="${j}">Làm bài 15 câu</button></div></div>${bestText(`${b.id}/mr${j}`)}</details>`).join('')}
+      ${dau < 0 ? `<button class="btn" type="button" data-go="${goc}/hd2">Bước tiếp, Nghe đọc thêm</button>` : ''}`;
+    m.querySelectorAll('[data-the]').forEach(x => { x.onclick = () => cards($(`mt${x.dataset.the}`), b.them[x.dataset.the].tu.map(t => t[0])); });
+    m.querySelectorAll('[data-lam]').forEach(x => {
+      const j = +x.dataset.lam;
+      x.onclick = () => quiz({
+        id: `${b.id}/mr${j}`, ten: `Bài ${b.so}, ${b.them[j].ten}`, ve: `${goc}/mr`,
+        sinh: () => KR.bt.tron([Object.assign(KR.moRong(b, b.them[j].tu), { ht: { cau: [] }, doc: { doan: [], hoi: [] } })], [['tuNghia', 5], ['nghiaTu', 4], ['ngheTu', 3], ['goTu', 3]]),
+        dat: () => { const r = st.mr[b.id] = st.mr[b.id] || {}; r[j] = 1; save(); if (b.them.every((g, i) => r[i])) ghiBuoc(b.id, 'mr'); },
+        tiep: j + 1 < b.them.length ? { href: `${goc}/mr`, ten: `Nhóm ${j + 2}` } : { href: `${goc}/hd2`, ten: 'Nghe đọc thêm' }
+      });
+    });
+  }
+
+  // Trò chơi của bài: chọn chơi với tất cả hoặc từng nhóm từ
+  function troBai(b, m) {
+    if (!b.them.length) return KR.troChoi(m, b.tu, b.id, API);
+    const ds = [['', 'Tất cả', KR.tuCua(b)], [':k', 'Từ khoá', b.tu], ...b.them.map((g, j) => [`:n${j}`, g.ten, g.tu])];
+    m.innerHTML = `<div class="tabs" id="nh">${ds.map((d, j) => `<button type="button" data-n="${j}" aria-pressed="${!j}">${d[1]}</button>`).join('')}</div><div id="tr"></div>`;
+    const ve = j => {
+      [...$('nh').children].forEach((k, i) => k.setAttribute('aria-pressed', i === j));
+      $('tr').remove(); // ván đang chơi tự dừng khi khung cũ bị gỡ
+      m.insertAdjacentHTML('beforeend', '<div id="tr"></div>');
+      KR.troChoi($('tr'), ds[j][2], b.id + ds[j][0], API);
+    };
+    $('nh').onclick = e => { const x = e.target.closest('button'); if (x) ve(+x.dataset.n); };
+    ve(0);
+  }
+
+  function dialog(ht, m) {
+    const vai = [...new Set(ht.cau.map(c => c[0]))];
+    m.innerHTML = `<p>${mix(ht.canh)}</p>
       <div class="row"><button class="btn alt" type="button" id="all">Nghe cả đoạn</button><button class="btn alt" type="button" id="vi">Ẩn/hiện nghĩa</button></div>
       <p class="mute">Đóng vai: chọn một người, lời của người đó sẽ bị che. Nhìn nghĩa, tự nói ra, rồi bấm để kiểm tra.</p>
       <div class="tabs" id="vai"><button type="button" data-v="" aria-pressed="true">Không che</button>${vai.map(v => `<button type="button" data-v="${v}" aria-pressed="false">Tôi là ${ko(v)}</button>`).join('')}</div>
-      <div class="card dlg" id="dlg">${b.ht.cau.map(c => `<div data-ai="${c[0]}"><div class="who">${ko(c[0])}</div>${line(c[1], c[2], c[3])}</div>`).join('')}</div>`;
-    $('all').onclick = () => say(b.ht.cau.map(c => c[1]).join(' '));
+      <div class="card dlg" id="dlg">${ht.cau.map(c => `<div data-ai="${c[0]}"><div class="who">${ko(c[0])}</div>${line(c[1], c[2], c[3])}</div>`).join('')}</div>`;
+    $('all').onclick = () => say(ht.cau.map(c => c[1]).join(' '));
     $('vi').onclick = () => $('dlg').classList.toggle('hidevi');
     $('vai').onclick = e => {
       const x = e.target.closest('button');
@@ -274,7 +320,7 @@
     $('pv').value = chon;
     const ve = () => {
       const v = $('pv').value, bs = +v ? ds.filter(b => b.cap === +v) : ds.filter(b => b.id === v), m = $('muc');
-      if (kieu === 'tro') KR.troChoi(m, bs.flatMap(b => b.tu), +v ? `cap${v}` : v, API); else baiTap(bs, m, '#/luyen', +v ? `cap${v}` : v);
+      if (kieu === 'tro') KR.troChoi(m, bs.flatMap(KR.tuCua), +v ? `cap${v}` : v, API); else baiTap(bs, m, '#/luyen', +v ? `cap${v}` : v);
     };
     $('pv').onchange = () => { st.luyen = $('pv').value; save(); ve(); };
     ve();
@@ -360,6 +406,7 @@
         const la1 = v => v === 1;
         st.mo = laDt(d.mo) ? loc(d.mo, la1) : {}; st.tro = laDt(d.tro) ? loc(d.tro, so) : {};
         st.xong = laDt(d.xong) ? Object.fromEntries(Object.entries(loc(d.xong, laDt)).map(([k, v]) => [k, loc(v, la1)])) : {};
+        st.mr = laDt(d.mr) ? Object.fromEntries(Object.entries(loc(d.mr, laDt)).map(([k, v]) => [k, loc(v, la1)])) : {};
         save(); cay(); tienDo(); $('bao').textContent = 'Đã nhập tiến độ.';
       } catch (e) { $('bao').textContent = 'Mã không đúng. Hãy chép lại toàn bộ mã từ máy cũ.'; }
     };

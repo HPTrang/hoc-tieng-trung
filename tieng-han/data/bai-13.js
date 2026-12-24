@@ -61,4 +61,68 @@ Nói tần suất: 일주일에 두 번 (tuần 2 lần), 한 달에 한 번 (th
 점심을 ___ 가요. (먹다) | 먹으러 | 먹러 | 먹어러 | Tôi đi ăn trưa.
 한 달에 한 ___ 등산해요. | 번 | 개 | 명 | Tôi leo núi một lần mỗi tháng.
 저는 춤을 추는 ___ 좋아해요. | 것을 | 것이 | 것에 | Tôi thích nhảy múa.
+= tu2 Thú vui
+독서 | việc đọc sách | độc thư
+영화 감상 | xem phim (sở thích) | ánh hoạ giám thưởng
+음악 감상 | nghe nhạc (sở thích) | âm nhạc giám thưởng
+요리 | nấu nướng, món ăn | liệu lý
+뜨개질 | đan len
+낚시 | câu cá
+캠핑 | cắm trại
+바둑 | cờ vây
+장기 | cờ tướng | tướng kỳ
+우표 | con tem | bưu phiếu
+수집하다 | sưu tầm | thu tập
+춤추다 | nhảy múa
+사진기 | máy chụp ảnh | tả chân cơ
+악기 | nhạc cụ | nhạc khí
+동호회 | câu lạc bộ sở thích | đồng hảo hội
+= tu2 Thể thao
+스포츠 | thể thao
+수영 | bơi lội | thuỷ vịnh
+달리기 | môn chạy bộ
+요가 | yoga
+골프 | đánh gôn
+배구 | bóng chuyền | bài cầu
+볼링 | bowling
+선수 | vận động viên | tuyển thủ
+경기 | trận đấu | cạnh kỹ
+팀 | đội
+공 | quả bóng
+응원하다 | cổ vũ | ứng viện
+운동화 | giày thể thao | vận động hoá
+땀이 나다 | đổ mồ hôi
+경기장 | sân thi đấu | cạnh kỹ trường
+= tu2 Mức độ thường xuyên
+날마다 | mỗi ngày (thuần Hàn)
+주말마다 | mỗi cuối tuần
+매주 | hằng tuần | mỗi chu
+매달 | hằng tháng
+매년 | hằng năm | mỗi niên
+때때로 | thỉnh thoảng, có lúc
+별로 | không... lắm (đi với phủ định)
+전혀 | hoàn toàn không
+가장 | nhất
+제일 | số một, nhất | đệ nhất
+관심이 있다 | có quan tâm
+즐기다 | tận hưởng
+여러 번 | nhiều lần
+오랜만에 | lâu lắm rồi mới
+= ht2 Nam rủ Lan vào câu lạc bộ
+남: 란 씨는 취미가 뭐예요? | Sở thích của Lan là gì?
+란: 저는 사진 찍는 것을 좋아해요. 주말마다 사진을 찍으러 가요. | Tôi thích chụp ảnh. Cuối tuần nào tôi cũng đi chụp.
+남: 정말요? 저는 캠핑을 즐겨요. 한 달에 한 번 산에 가요. | Thật à? Tôi thích cắm trại. Mỗi tháng đi núi một lần.
+란: 혼자 가요? | Anh đi một mình à?
+남: 아니요, 동호회 친구들하고 가요. 란 씨도 같이 갈까요? | Không, đi với bạn trong câu lạc bộ. Lan đi cùng không?
+란: 좋아요. 산에서 별 사진을 찍고 싶어요. | Được. Tôi muốn chụp ảnh sao trên núi.
+= doc2 아버지의 취미 (Sở thích của bố)
+우리 아버지의 취미는 우표를 수집하는 것이에요. | Sở thích của bố tôi là sưu tầm tem.
+아버지는 한 달에 두 번 우체국에 우표를 사러 가세요. | Mỗi tháng bố đi bưu điện mua tem hai lần.
+집에 오래된 우표가 천 장쯤 있어요. | Ở nhà có khoảng một nghìn con tem cũ.
+저는 우표에 별로 관심이 없었어요. | Tôi vốn không quan tâm lắm đến tem.
+하지만 요즘 아버지하고 같이 우표를 정리해요. | Nhưng dạo này tôi cùng bố sắp xếp tem.
+아버지 이야기를 듣는 것이 재미있어요. | Nghe bố kể chuyện thật thú vị.
+? Bố đi mua tem bao lâu một lần? | 한 달에 두 번 | 일주일에 두 번 | 일 년에 한 번
+? Nhà có khoảng bao nhiêu con tem? | 천 장 | 백 장 | 만 장
+? Điều gì thú vị với người viết? | 아버지의 이야기 | 우체국 | 새 우표
 `);

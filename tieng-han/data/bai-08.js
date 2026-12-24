@@ -64,4 +64,68 @@ Món ăn đếm bằng 인분 (số Hán Hàn) khi gọi theo suất, hoặc 그
 불고기 이 ___ 주세요. | 인분 | 살 | 명 | Cho tôi 2 suất bulgogi.
 김치가 ___. (맵다) | 매워요 | 맵어요 | 매어요 | Kim chi cay.
 냉면을 ___. (thích) | 좋아해요 | 배고파요 | 맛있어요 | Tôi thích mì lạnh.
+= tu2 Món ăn Hàn Quốc
+김밥 | cơm cuộn rong biển
+떡볶이 | bánh gạo xào cay
+삼겹살 | thịt ba chỉ nướng
+갈비 | sườn nướng
+삼계탕 | gà hầm sâm | sâm kê thang
+된장찌개 | canh đậu tương
+김치찌개 | canh kim chi
+순두부찌개 | canh đậu phụ non
+국수 | mì sợi, bún
+만두 | há cảo, sủi cảo | man đầu
+치킨 | gà rán
+피자 | bánh pizza
+햄버거 | bánh hăm-bơ-gơ
+국 | canh
+반찬 | món ăn kèm | phạn soạn
+떡 | bánh gạo
+= tu2 Vị giác và cảm giác khi ăn
+시다 | chua
+싱겁다 | nhạt
+뜨겁다 | nóng (đồ vật)
+차갑다 | lạnh (đồ vật)
+신선하다 | tươi | tân tiên
+배부르다 | no bụng
+목마르다 | khát nước
+맛 | vị
+냄새 | mùi
+부드럽다 | mềm mại
+딱딱하다 | cứng
+진하다 | đậm, đặc
+= tu2 Ở quán ăn
+종업원 | nhân viên phục vụ | tòng nghiệp viên
+자리 | chỗ ngồi
+테이블 | bàn ăn
+접시 | cái đĩa
+컵 | cái cốc
+포크 | cái nĩa
+칼 | con dao
+계산하다 | tính tiền | kế toán
+계산서 | hoá đơn thanh toán | kế toán thư
+시키다 | gọi món
+포장하다 | gói mang về | bao trang
+배달 | giao hàng tận nơi | phối đạt
+더 | thêm, hơn
+덜 | bớt, ít hơn
+모두 | tất cả
+조금 | một chút
+= ht2 Lan và Ji-yeong gọi món
+지영: 란 씨, 뭐 먹고 싶어요? | Lan, chị muốn ăn gì?
+란: 김치찌개를 먹고 싶어요. 그런데 안 매워요? | Tôi muốn ăn canh kim chi. Nhưng có cay không?
+지영: 조금 매워요. 된장찌개는 안 매워요. | Hơi cay. Canh đậu tương thì không cay.
+란: 그럼 된장찌개를 먹어요. 여기요! | Vậy tôi ăn canh đậu tương. Em ơi!
+지영: 된장찌개 하나하고 갈비 이 인분 주세요. | Cho tôi một canh đậu tương và hai suất sườn.
+란: 물도 한 병 주세요. 반찬도 더 주세요. | Cho cả một chai nước. Cho thêm món kèm nữa ạ.
+= doc2 우리 동네 김밥집 (Quán kimbap khu tôi)
+우리 집 근처에 작은 식당이 있어요. | Gần nhà tôi có một quán ăn nhỏ.
+김밥하고 떡볶이가 아주 맛있어요. | Kimbap và bánh gạo cay rất ngon.
+김밥은 삼천 원이에요. 안 비싸요. | Kimbap 3.000 won. Không đắt.
+저는 매운 음식을 안 좋아해요. 그래서 떡볶이는 안 먹어요. | Tôi không thích đồ cay. Vì vậy tôi không ăn bánh gạo cay.
+오늘은 만두를 먹고 싶어요. | Hôm nay tôi muốn ăn há cảo.
+종업원에게 만두 이 인분을 시켜요. | Tôi gọi nhân viên hai suất há cảo.
+? Kimbap giá bao nhiêu? | 삼천 원 | 이천 원 | 만 원
+? Vì sao người viết không ăn 떡볶이? | 매운 음식을 안 좋아해요 | 비싸요 | 맛없어요
+? Hôm nay người viết ăn gì? | 만두 | 김밥 | 국수
 `);

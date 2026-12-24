@@ -16,7 +16,8 @@
   const ko = s => `<span lang="ko">${s}</span>`;
   const y = s => s.replace(/\(.*?\)/g, '').split(/[,;]/).map(x => x.trim()).filter(Boolean);
   // Hai từ có phần nghĩa trùng nhau thì không được làm đáp án nhiễu của nhau
-  const trung = (a, b) => a[0] === b[0] || y(a[2]).some(x => y(b[2]).includes(x));
+  const co = (x, z) => ` ${x} `.includes(` ${z} `);
+  const trung = (a, b) => a[0] === b[0] || y(a[2]).some(x => y(b[2]).some(z => co(x, z) || co(z, x)));
 
   function kho(bs) {
     const lay = f => bs.flatMap(f), sach = c => /[.?!]$/.test(c[0]) && !/"/.test(c[0]);
@@ -25,7 +26,7 @@
   }
   const batchim = w => { const n = w.charCodeAt(w.length - 1) - 0xAC00; return n < 0 || n > 11171 ? -1 : n % 28; };
   // Câu đáp lấy từ bài khác, bỏ câu quá chung chung vì có thể cũng đúng
-  const dapKhac = (b, tru) => shuffle(KR.lessons.filter(x => x !== b).flatMap(x => x.ht.cau)).filter(c => c[1] !== tru && c[1].length > 6 && !/^(네|아니|아,|와|그래|정말|응|어,|감사|고마)/.test(c[1])).slice(0, 3);
+  const dapKhac = (b, tru) => shuffle(KR.lessons.filter(x => x.id !== b.id).flatMap(x => x.ht.cau)).filter(c => c[1] !== tru && c[1].length > 6 && !/^(네|아니|아,|와|그래|정말|응|어,|감사|고마)/.test(c[1])).slice(0, 3);
   const nhieu = (k, t, n) => shuffle(k.tu.filter(u => !trung(t, u))).reduce((r, u) => r.length < n && !r.some(v => trung(u, v)) ? r.concat([u]) : r, []);
   const nhieuCau = (k, c, i) => uniq(shuffle(k.cau.filter(x => x[i] !== c[i] && x[2] !== c[2])), x => x[i]).slice(0, 3).map(x => x[i]);
   const gTu = t => `${ko(t[0])} (${t[1]}): ${t[2]}`;
@@ -33,7 +34,7 @@
   const dai = c => c[0].split(' ').length;
 
   let dt;
-  const DANH_TU = () => dt || (dt = new Set(KR.lessons.flatMap(b => b.tu).filter(t => !/(다|요)$/.test(t[0])).map(t => t[0])));
+  const DANH_TU = () => dt || (dt = new Set(KR.lessons.flatMap(KR.tuCua).filter(t => !/(다|요)$/.test(t[0])).map(t => t[0])));
 
   const LOAI = {
     ngheNghia: ['Nghe từ, chọn nghĩa', 'Nghe', k => k.tu.map(t => () => ({ de: 'Nghe và chọn nghĩa', nghe: t[0], hien: t[1], dung: t[2], sai: nhieu(k, t, 3).map(u => u[2]), giai: gTu(t), w: t[0] }))],
@@ -71,11 +72,11 @@
     dungSaiCau: ['Câu và nghĩa: đúng hay sai', 'Đọc', k => k.cau.map(c => () => { const d = rnd() < 0.5; return { de: 'Nghĩa này có đúng không?', cau: c[0], phu: d ? c[2] : nhieuCau(k, c, 2)[0], dung: d ? 'Đúng' : 'Sai', sai: [d ? 'Sai' : 'Đúng'], doc: c[0], giai: gCau(c) }; })],
     docHieu: ['Đọc hiểu đoạn văn', 'Đọc', k => k.bs.flatMap(b => {
       const doan = b.doc.doan.map(c => c[0]).join(' '), h = b.doc.hoi.map(x => () => ({ de: 'Đọc đoạn văn rồi trả lời', doan, cau: x[0], dung: x[1], sai: x[2], giai: `Đáp án: ${KR.mix(x[1])}` }));
-      const khac = () => shuffle(KR.lessons.filter(x => x !== b).flatMap(x => x.doc.doan)).slice(0, 3);
+      const khac = () => shuffle(KR.lessons.filter(x => x.id !== b.id).flatMap(x => x.doc.doan)).slice(0, 3);
       const y = b.doc.doan.map(c => () => ({ de: 'Ý nào có trong đoạn văn?', doan, cau: 'Chọn ý đúng với đoạn văn.', dung: c[2], sai: khac().map(x => x[2]), giai: gCau(c) }));
       const nt = b.doc.doan.slice(1).map((c, i) => () => ({ de: 'Câu nào đứng ngay sau?', doan, cau: b.doc.doan[i][0], dung: c[0], sai: shuffle(b.doc.doan.filter((x, j) => j !== i && j !== i + 1)).slice(0, 3).map(x => x[0]), giai: gCau(c) }));
       const ht = b.ht.cau.map(c => c[1]).join('<br>');
-      const yh = b.ht.cau.map(c => () => ({ de: 'Ý nào có trong hội thoại?', doan: ht, cau: 'Chọn câu nói đúng nghĩa với hội thoại.', dung: c[3], sai: shuffle(KR.lessons.filter(x => x !== b).flatMap(x => x.ht.cau)).filter(x => x[3] !== c[3] && x[3].length > 12).slice(0, 3).map(x => x[3]), giai: gCau(c.slice(1)) }));
+      const yh = b.ht.cau.map(c => () => ({ de: 'Ý nào có trong hội thoại?', doan: ht, cau: 'Chọn câu nói đúng nghĩa với hội thoại.', dung: c[3], sai: shuffle(KR.lessons.filter(x => x.id !== b.id).flatMap(x => x.ht.cau)).filter(x => x[3] !== c[3] && x[3].length > 12).slice(0, 3).map(x => x[3]), giai: gCau(c.slice(1)) }));
       const trong = b.doc.doan.map(c => () => {
         const w = c[0].split(' '), i = Math.floor(rnd() * w.length), g = x => x.replace(/[.,?!"]/g, ''), t = b.doc.doan.flatMap(x => x[0].split(' ').map(g));
         return { de: 'Chọn từ điền vào câu trong đoạn văn', cau: w.map((x, j) => j === i ? '___' : x).join(' '), phu: c[2], dung: g(w[i]), sai: uniq(shuffle(t.filter(x => x && x !== g(w[i]) && !w.map(g).includes(x))), x => x).slice(0, 3), giai: gCau(c) };
@@ -84,7 +85,7 @@
     })],
     ngheDoan: ['Nghe đoạn văn, trả lời', 'Nghe', k => k.bs.flatMap(b => {
       const doc = b.doc.doan.map(c => c[0]).join(' '), ht = b.ht.cau.map(c => c[1]).join(' ');
-      const khac = c => shuffle(KR.lessons.filter(x => x !== b).flatMap(x => x.cau)).filter(x => x[2] !== c).slice(0, 3).map(x => x[2]);
+      const khac = c => shuffle(KR.lessons.filter(x => x.id !== b.id).flatMap(x => x.cau)).filter(x => x[2] !== c).slice(0, 3).map(x => x[2]);
       return b.doc.hoi.map(h => () => ({ de: 'Nghe đoạn văn rồi trả lời', nghe: doc, cau: h[0], dung: h[1], sai: h[2], giai: `${ko(doc)}` }))
         .concat(b.doc.doan.map(c => () => ({ de: 'Nghe đoạn văn, chọn ý đã nghe', nghe: doc, dung: c[2], sai: khac(c[2]), giai: gCau(c) })), b.ht.cau.map(c => () => ({ de: 'Nghe hội thoại, chọn ý đã nghe', nghe: ht, dung: c[3], sai: khac(c[3]), giai: gCau(c.slice(1)) })),
           b.doc.doan.map(c => () => ({ de: 'Nghe câu trong bài đọc, chọn chữ', nghe: c[0], dung: c[0], sai: shuffle(b.doc.doan.filter(x => x !== c)).slice(0, 3).map(x => x[0]), giai: gCau(c) })));
@@ -96,8 +97,11 @@
     noiDich: ['Nhìn tiếng Việt, nói tiếng Hàn', 'Nói', k => k.cau.filter(c => dai(c) < 7).map(c => () => ({ de: 'Nói câu này bằng tiếng Hàn', cau: c[2], hien: c[1], noi: c[0], giai: gCau(c) }))]
   };
   // Lấy n câu. Bài không đủ câu thì thêm câu của các bài ngay trước để ôn lại, sau cùng mới lặp với đáp án nhiễu khác.
-  function sinh(loai, bs, n, du) {
-    const f = LOAI[loai][2], lay = x => { const ds = f(kho(x)); return loai === 'docHieu' ? ds : shuffle(ds); };
+  const rong = bs => bs.flatMap(b => b.ht2 ? [b, KR.moRong(b)] : [b]);
+  // Đọc hiểu giữ câu hỏi chính lên trước, lấy xen kẽ giữa các đoạn
+  const xen = ds => Array.from({ length: Math.max(...ds.map(d => d.length)) }, (_, i) => ds.map(d => d[i])).flat().filter(Boolean);
+  function sinh(loai, bs, n, du, mr) {
+    const f = LOAI[loai][2], lay = x => { const r = mr ? rong(x) : x; return loai === 'docHieu' ? xen(r.map(b => f(kho([b])))) : shuffle(f(kho(r))); };
     const rieng = lay(bs);
     let out = rieng.slice(0, n);
     if (du && out.length < n) {
@@ -113,17 +117,19 @@
     const co = batchim(t[0]) > 0, d = co ? a : b;
     return { de: 'Chọn trợ từ đúng dạng', cau: `${t[0]}___`, phu: t[2], dung: d, sai: co ? ['를', '는', '가'] : ['을', '은', '이'], doc: t[0] + d, giai: `${ko(t[0])} ${co ? 'có' : 'không có'} patchim nên dùng ${ko(d)}.` };
   }));
-  const tron = (bs, mau) => mau.flatMap(([l, n]) => sinh(l, bs, n));
+  const tron = (bs, mau) => mau.flatMap(([l, n]) => sinh(l, bs, n, false, true));
+
+  const tronDu = (bs, mau) => mau.flatMap(([l, n]) => sinh(l, bs, n, true, true));
 
   // Kiểm tra cuối bài: đủ nghe, đọc, ngữ pháp, viết
-  const mauBai = bs => KR.bt.tron(bs, [['ngheNghia', 4], ['ngheCau', 3], ['tuNghia', 3], ['nghiaTu', 3], ['dien', 5], ['dich', 2], ['xep', 3], ['goTu', 2]]);
+  const mauBai = bs => tronDu(bs, [['ngheNghia', 4], ['ngheCau', 3], ['tuNghia', 3], ['nghiaTu', 3], ['dien', 5], ['dich', 2], ['xep', 3], ['goTu', 2]]);
 
   KR.bt = {
     LOAI, seeded, shuffle: a => shuffle(a),
     sinh: (loai, bs, n) => sinh(loai, bs, n),
     // Chạy fn với bộ ngẫu nhiên cố định theo mã
     coDinh(ma, fn) { rnd = seeded(ma); try { return fn(); } finally { rnd = Math.random; } },
-    luyen: (loai, bs, n) => sinh(loai, bs, n || 30, true),
+    luyen: (loai, bs, n) => sinh(loai, bs, n || 30, true, true),
     tron: (bs, mau) => mau.flatMap(([l, n]) => sinh(l, bs, n, true)),
     chinh: b => mauBai([b]),
     onTap: bs => tron(bs, [['ngheNghia', 5], ['ngheCau', 5], ['tuNghia', 4], ['nghiaTu', 4], ['dien', 8], ['dienTu', 4], ['dich', 4], ['xep', 4], ['goTu', 2]]),

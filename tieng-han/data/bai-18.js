@@ -64,4 +64,69 @@ Không patchim hoặc patchim ㄹ dùng 면, còn lại dùng 으면.
 시간이 ___ 전화하세요. (있다) | 있으면 | 있면 | 있어면 | Nếu có thời gian hãy gọi điện.
 일이 ___ 집에 가요. (끝나다) | 끝나면 | 끝나으면 | 끝난 | Xong việc thì tôi về nhà.
 사장님은 회의하고 ___. | 계세요 | 가세요 | 주세요 | Giám đốc đang họp.
+= tu2 Nơi làm việc
+회의실 | phòng họp | hội nghị thất
+휴게실 | phòng nghỉ | hưu khế thất
+부장님 | trưởng phòng | bộ trưởng
+과장님 | trưởng nhóm | khoa trưởng
+직원 | nhân viên | chức viên
+신입 사원 | nhân viên mới | tân nhập xã viên
+명함 | danh thiếp | danh hàm
+복사기 | máy photocopy | phức tả cơ
+복사하다 | sao chép | phức tả
+프린터 | máy in
+팩스 | máy fax
+파일 | tệp, bìa hồ sơ
+자료 | tài liệu | tư liệu
+보고서 | báo cáo | báo cáo thư
+출장 | đi công tác | xuất trương
+회식 | liên hoan công ty | hội thực
+= tu2 Tìm việc và đãi ngộ
+아르바이트 | việc làm thêm
+일자리 | chỗ làm, việc làm
+이력서 | sơ yếu lý lịch | lý lịch thư
+면접 | phỏng vấn | diện tiếp
+경험 | kinh nghiệm | kinh nghiệm
+근무 시간 | giờ làm việc | cần vụ thời gian
+월급날 | ngày lĩnh lương
+보너스 | tiền thưởng
+휴가를 받다 | được nghỉ phép
+계약서 | bản hợp đồng | khế ước thư
+지각하다 | đi muộn | trì khắc
+결근하다 | nghỉ làm | khuyết cần
+은퇴하다 | nghỉ hưu | ẩn thoái
+사업 | kinh doanh | sự nghiệp
+= tu2 Khi làm việc
+맡다 | đảm nhận
+끝내다 | làm xong
+서두르다 | vội vàng
+실수하다 | mắc lỗi | thất thủ
+칭찬하다 | khen ngợi | xưng tán
+설명하다 | giải thích | thuyết minh
+발표하다 | thuyết trình | phát biểu
+결정하다 | quyết định | quyết định
+성공하다 | thành công | thành công
+실패하다 | thất bại | thất bại
+바꾸어 주다 | đổi cho
+스트레스를 받다 | bị căng thẳng
+참석하다 | tham dự | tham tịch
+계속 | liên tục | kế tục
+갑자기 | đột nhiên
+= ht2 Lan nhờ đồng nghiệp
+민수: 란 씨, 아직 일하고 있어요? | Lan, chị vẫn đang làm à?
+란: 네, 내일까지 보고서를 끝내야 해요. | Vâng, tôi phải xong báo cáo trước ngày mai.
+민수: 제가 도와줄게요. 뭘 하면 돼요? | Để tôi giúp. Tôi làm gì được?
+란: 고마워요. 그럼 이 자료를 열 장 복사해 주세요. | Cảm ơn anh. Vậy anh sao tài liệu này mười bản nhé.
+민수: 복사기가 고장이 났는데 삼 층에서 해 올게요. | Máy photo hỏng rồi, tôi lên tầng ba làm nhé.
+란: 정말 고마워요. 일이 끝나면 제가 커피를 살게요. | Cảm ơn anh nhiều. Xong việc tôi mời cà phê.
+= doc2 첫 아르바이트 (Việc làm thêm đầu tiên)
+저는 지난달부터 편의점에서 아르바이트를 하고 있어요. | Từ tháng trước tôi đang làm thêm ở cửa hàng tiện lợi.
+일주일에 세 번, 저녁 여섯 시부터 열 시까지 일해요. | Mỗi tuần ba lần, từ 6 giờ đến 10 giờ tối.
+첫날에는 거스름돈을 잘못 줘서 손님에게 사과해야 했어요. | Ngày đầu tôi thối nhầm tiền nên phải xin lỗi khách.
+하지만 사장님이 웃으면서 천천히 설명해 주셨어요. | Nhưng ông chủ vừa cười vừa từ tốn giải thích.
+지금은 물건을 정리하는 것도 계산하는 것도 쉬워요. | Bây giờ xếp hàng hay tính tiền đều dễ.
+첫 월급을 받으면 부모님께 선물을 보내고 싶어요. | Khi nhận tháng lương đầu tôi muốn gửi quà cho bố mẹ.
+? Người viết làm mấy buổi một tuần? | 세 번 | 여섯 번 | 네 번
+? Ngày đầu xảy ra chuyện gì? | 거스름돈을 잘못 줬어요 | 지각했어요 | 물건을 떨어뜨렸어요
+? Nhận lương sẽ làm gì? | 부모님께 선물을 보내요 | 여행을 가요 | 옷을 사요
 `);

@@ -65,4 +65,68 @@ Nói về kỹ năng đã học được.
 기타를 칠 줄 ___. (biết) | 알아요 | 봐요 | 있어요 | Tôi biết chơi ghi ta.
 물을 냄비에 ___. (cho vào) | 넣으세요 | 썰으세요 | 씻으세요 | Hãy cho nước vào nồi.
 음악을 ___ 운동해요. (듣다) | 들으면서 | 듣면서 | 들면서 | Tôi vừa nghe nhạc vừa tập thể dục.
+= tu2 Nguyên liệu
+쌀 | gạo
+밀가루 | bột mì
+배추 | cải thảo
+무 | củ cải
+당근 | cà rốt
+감자 | khoai tây
+고구마 | khoai lang
+오이 | dưa chuột
+호박 | bí đỏ, bí ngòi
+파 | hành lá
+버섯 | nấm
+두부 | đậu phụ | đậu phủ
+콩 | đậu (hạt)
+김 | rong biển khô
+새우 | tôm
+오징어 | mực
+= tu2 Gia vị và dụng cụ
+식용유 | dầu ăn | thực dụng du
+참기름 | dầu mè
+식초 | giấm | thực thố
+후추 | hạt tiêu
+고춧가루 | bột ớt
+고추장 | tương ớt Hàn
+된장 | tương đậu
+꿀 | mật ong
+프라이팬 | chảo rán
+도마 | cái thớt
+밥솥 | nồi cơm
+주전자 | ấm nước | tửu tiễn tử
+국자 | cái muôi
+쟁반 | cái khay
+오븐 | lò nướng
+= tu2 Thao tác nấu
+자르다 | cắt
+다지다 | băm nhỏ
+껍질을 벗기다 | gọt vỏ
+튀기다 | chiên ngập dầu
+찌다 | hấp
+삶다 | luộc
+데우다 | hâm nóng
+식히다 | làm nguội
+뿌리다 | rắc, rưới
+익다 | chín
+불을 끄다 | tắt bếp
+맛을 보다 | nếm thử
+차리다 | dọn, bày (bàn ăn)
+= ht2 Lan học nấu canh kim chi
+란: 김치찌개를 만들 줄 알아요? | Chị biết nấu canh kim chi không?
+지영: 네, 아주 쉬워요. 먼저 돼지고기를 볶으세요. | Có, dễ lắm. Đầu tiên xào thịt lợn.
+란: 고기가 익으면 김치를 넣어요? | Thịt chín thì cho kim chi vào à?
+지영: 네, 김치를 넣고 나서 물을 부으세요. | Vâng, cho kim chi xong thì đổ nước.
+란: 두부는 언제 넣어요? | Đậu phụ cho khi nào?
+지영: 십 분쯤 끓이고 나서 넣으세요. 맛을 보면서 소금을 조금씩 넣으면 돼요. | Đun khoảng mười phút rồi cho. Vừa nếm vừa thêm muối từng chút là được.
+= doc2 계란볶음밥 (Cơm rang trứng)
+저는 요리할 줄 모르는 사람에게 계란볶음밥을 추천해요. | Tôi gợi ý cơm rang trứng cho người không biết nấu ăn.
+재료는 밥, 계란, 파, 간장만 있으면 돼요. | Nguyên liệu chỉ cần cơm, trứng, hành lá và nước tương.
+먼저 파를 썰고 프라이팬에 식용유를 조금 부어요. | Trước tiên thái hành và cho ít dầu vào chảo.
+파를 볶고 나서 계란을 넣고 섞어요. | Phi hành xong cho trứng vào đảo.
+그다음에 밥을 넣고 볶으면서 간장을 뿌려요. | Tiếp theo cho cơm vào, vừa rang vừa rưới nước tương.
+마지막에 참기름을 넣으면 아주 맛있어요. | Cuối cùng thêm dầu mè thì rất ngon.
+? Món này hợp với ai? | 요리할 줄 모르는 사람 | 요리사 | 아이
+? Cho gì vào chảo trước? | 파 | 계란 | 밥
+? Cuối cùng thêm gì? | 참기름 | 간장 | 소금
 `);

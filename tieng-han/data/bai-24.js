@@ -64,4 +64,72 @@ Nêu mục tiêu, trang trọng hơn (으)려고. Danh từ thì dùng N을/를 
 시험에 합격하기 ___ 공부해요. | 위해서 | 때문에 | 전에 | Tôi học để thi đỗ.
 한글은 배우기 ___. (쉽다) | 쉬워요 | 쉽어요 | 쉬어요 | Hangul dễ học.
 건강___ 위해서 운동해요. | 을 | 를 | 이 | Tôi tập thể dục vì sức khoẻ.
+= tu2 Trường học
+유치원 | trường mẫu giáo | ấu trĩ viên
+중학교 | trường cấp hai | trung học hiệu
+고등학교 | trường cấp ba | cao đẳng học hiệu
+대학원 | cao học | đại học viện
+학원 | trung tâm dạy thêm | học viện
+학년 | năm học, lớp | học niên
+학기 | học kỳ | học kỳ
+과목 | môn học | khoa mục
+수학 | môn toán | số học
+과학 | khoa học | khoa học
+입학하다 | nhập học | nhập học
+교수님 | giáo sư | giáo thụ
+강의실 | giảng đường | giảng nghĩa thất
+장학금 | học bổng | tưởng học kim
+결석하다 | vắng học | khuyết tịch
+= tu2 Học ngoại ngữ
+문장 | câu văn | văn chương
+대화 | hội thoại | đối thoại
+뜻 | ý nghĩa
+글 | bài viết
+글씨 | nét chữ
+듣기 | việc nghe
+말하기 | việc nói
+읽기 | việc đọc
+쓰기 | việc viết
+예문 | câu ví dụ | lệ văn
+대답하다 | trả lời | đối đáp
+질문하다 | đặt câu hỏi | chất vấn
+틀리다 | sai
+맞추다 | đoán đúng, làm khớp
+따라 하다 | làm theo, nhắc theo
+실력 | thực lực | thực lực
+= tu2 Mục tiêu
+목표 | mục tiêu | mục tiêu
+희망 | hy vọng | hy vọng
+자격증 | chứng chỉ | tư cách chứng
+등급 | cấp bậc | đẳng cấp
+신청하다 | đăng ký | thân thỉnh
+결과 | kết quả | kết quả
+방법 | phương pháp | phương pháp
+기회 | cơ hội | cơ hội
+이루다 | đạt được
+늘다 | tăng lên, tiến bộ
+줄이다 | giảm bớt
+자신이 있다 | có tự tin
+자신이 없다 | không tự tin
+최선을 다하다 | cố gắng hết sức
+도전하다 | thử thách | khiêu chiến
+힘내세요 | cố lên nhé
+= ht2 Lan hỏi thầy cách học
+란: 선생님, 말하기가 듣기보다 더 어려워요. | Thưa thầy, nói khó hơn nghe ạ.
+선생님: 매일 십 분씩 소리 내서 읽어 보세요. | Em thử đọc thành tiếng mỗi ngày mười phút.
+란: 틀릴까 봐 말하기가 무서워요. | Em sợ sai nên ngại nói.
+선생님: 틀려도 괜찮아요. 틀리면서 배우는 거예요. | Sai cũng không sao. Sai rồi mới học được.
+란: 토픽 시험을 보기 위해서 뭘 준비해야 해요? | Để thi TOPIK em phải chuẩn bị gì ạ?
+선생님: 단어를 하루에 열 개씩 외우기로 해요. 할 수 있지요? | Mình quyết định mỗi ngày học thuộc mười từ nhé. Làm được chứ?
+란: 네, 최선을 다할게요. | Vâng, em sẽ cố hết sức.
+= doc2 일 년 후의 나에게 (Gửi tôi của một năm sau)
+일 년 후의 나에게 편지를 쓰기로 했어요. | Tôi quyết định viết thư cho mình của một năm sau.
+지금 나는 한국어로 짧은 글을 읽을 수 있어요. | Bây giờ tôi đọc được bài ngắn bằng tiếng Hàn.
+하지만 뉴스를 듣고 이해하기는 아직 어려워요. | Nhưng nghe hiểu tin tức thì vẫn còn khó.
+내 목표는 토픽 이 급에 합격하는 것이에요. | Mục tiêu của tôi là đỗ TOPIK cấp 2.
+목표를 이루기 위해서 매일 한 시간씩 공부하고 있어요. | Để đạt mục tiêu, tôi đang học mỗi ngày một tiếng.
+일 년 후에 이 편지를 읽으면서 웃으면 좋겠어요. | Mong một năm sau tôi sẽ cười khi đọc lá thư này.
+? Mục tiêu của người viết là gì? | 토픽 이 급 합격 | 한국 회사 취직 | 유학
+? Hiện giờ điều gì còn khó? | 뉴스를 이해하는 것 | 짧은 글을 읽는 것 | 편지를 쓰는 것
+? Mỗi ngày học bao lâu? | 한 시간 | 두 시간 | 십 분
 `);

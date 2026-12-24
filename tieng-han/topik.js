@@ -7,7 +7,7 @@
     1: { ten: 'TOPIK I', mota: 'Cấp 1 và 2. Nghe 30 câu, đọc 40 câu, 100 phút', max: 200, moc: [[140, 2], [80, 1]], phan: { nghe: 40, doc: 60 } },
     2: { ten: 'TOPIK II', mota: 'Cấp 3 đến 6. Nghe 50 câu, viết 4 câu, đọc 50 câu, 180 phút', max: 300, moc: [[230, 6], [190, 5], [150, 4], [120, 3]], phan: { nghe: 60, viet: 50, doc: 70 } }
   };
-  const TEN = { nghe: 'Nghe', viet: 'Viết', doc: 'Đọc' }, SO_DE = 5;
+  const TEN = { nghe: 'Nghe', viet: 'Viết', doc: 'Đọc' }, SO_DE = { 1: 6, 2: 5 };
 
   // ---------- Đọc dữ liệu đề ----------
   function docCau(t) {
@@ -28,7 +28,7 @@
     });
   }
   const VIET_TAY = {};
-  KR.deThi = (loai, t) => { VIET_TAY[loai] = t; };
+  KR.deThi = (loai, t, so) => { VIET_TAY[`${loai}-${so || 1}`] = t; };
 
   // Đề ghép từ bài học: mã đề cố định nên mở lại vẫn ra cùng câu
   function ghep(loai, so) {
@@ -67,9 +67,9 @@
     const k = `${loai}-${so}`;
     if (nho[k]) return nho[k];
     let d;
-    if (so === 1) {
+    if (VIET_TAY[k]) {
       d = {};
-      VIET_TAY[loai].trim().split(/^= /m).filter(Boolean).forEach(p => { const i = p.indexOf('\n'), t = p.slice(0, i).trim(); d[t] = (t === 'viet' ? docViet : docCau)(p.slice(i + 1)); });
+      VIET_TAY[k].trim().split(/^= /m).filter(Boolean).forEach(p => { const i = p.indexOf('\n'), t = p.slice(0, i).trim(); d[t] = (t === 'viet' ? docViet : docCau)(p.slice(i + 1)); });
     } else d = ghep(loai, so);
     // Đánh số và cố định thứ tự đáp án
     bt.coDinh(`dapan${k}`, () => ['nghe', 'doc'].forEach(p => {
@@ -92,7 +92,7 @@
   function trang(id, tab) {
     clearInterval(dongHo); stop();
     const m = /^([12])-(\d)$/.exec(id || '');
-    if (!m || +m[2] < 1 || +m[2] > SO_DE) return danhSach();
+    if (!m || +m[2] < 1 || +m[2] > SO_DE[m[1]]) return danhSach();
     const l = +m[1], s = +m[2];
     if (tab === 'lam' && lam && lam.l === l && lam.s === s) return lam.xong ? ketQua() : lamBai();
     gioiThieu(l, s);
@@ -102,7 +102,7 @@
     app.innerHTML = `<h1>Thi thử TOPIK</h1>
       ${lam && !lam.xong ? `<div class="note"><b>Bạn đang làm dở ${LOAI[lam.l].ten}, đề ${lam.s}</b><p class="mute">Đồng hồ vẫn chạy khi bạn rời trang.</p><a class="btn" href="#/topik/${lam.l}-${lam.s}/lam" style="display:inline-block;text-decoration:none">Làm tiếp</a></div>` : ''}
       ${[1, 2].map(l => { const L = LOAI[l]; return `<h2>${L.ten}</h2><p class="mute">${L.mota}. Tối đa ${L.max} điểm: ${[...L.moc].reverse().map(x => `${x[0]} điểm đạt cấp ${x[1]}`).join(', ')}.</p>
-        <div class="tp-ds">${Array.from({ length: SO_DE }, (_, i) => { const s = i + 1, d = st.best[khoa(l, s)]; return `<a href="#/topik/${l}-${s}"><b>Đề ${s}</b><small>${s === 1 ? 'Theo dạng câu của đề thật' : 'Ghép từ các bài học'}</small><small>${d == null ? 'Chưa làm' : `Cao nhất ${d}/${L.max}, ${capTen(l, d)}`}</small></a>`; }).join('')}</div>`; }).join('')}
+        <div class="tp-ds">${Array.from({ length: SO_DE[l] }, (_, i) => { const s = i + 1, d = st.best[khoa(l, s)]; return `<a href="#/topik/${l}-${s}"><b>Đề ${s}</b><small>${VIET_TAY[`${l}-${s}`] ? 'Theo dạng câu của đề thật' : 'Ghép từ các bài học'}</small><small>${d == null ? 'Chưa làm' : `Cao nhất ${d}/${L.max}, ${capTen(l, d)}`}</small></a>`; }).join('')}</div>`; }).join('')}
       <p class="mute">Đề do app tự soạn, không phải đề chính thức. Điểm chia đều cho các câu nên chỉ để ước lượng. Muốn làm đề thật các năm, xem mục đề đã công bố trên topik.go.kr.</p>`;
   }
 

@@ -66,4 +66,69 @@ Gắn vào người hoặc vật bị tác động. Có patchim dùng 을, khôn
 회사___ 일해요. | 에서 | 에 | 을 | Tôi làm việc ở công ty.
 음악을 ___. (듣다) | 들어요 | 듣어요 | 들아요 | Tôi nghe nhạc.
 친구가 ___. (오다) | 와요 | 오어요 | 워요 | Bạn tôi đến.
+= tu2 Động từ hằng ngày 1
+말하다 | nói
+앉다 | ngồi
+서다 | đứng
+주다 | cho
+팔다 | bán
+가르치다 | dạy
+열다 | mở
+닫다 | đóng (cửa)
+벗다 | cởi
+웃다 | cười
+울다 | khóc
+뛰다 | chạy, nhảy
+만들다 | làm ra, chế tạo
+이야기하다 | nói chuyện
+샤워하다 | tắm vòi sen
+= tu2 Động từ hằng ngày 2
+세수하다 | rửa mặt | tẩy thủ
+이를 닦다 | đánh răng
+목욕하다 | tắm | mộc dục
+산책하다 | đi dạo | tản sách
+다니다 | đi lại đều đặn (đi học, đi làm)
+들어가다 | đi vào
+나가다 | đi ra
+나오다 | đi ra đây, xuất hiện
+들어오다 | đi vào đây
+켜다 | bật (đèn, máy)
+끄다 | tắt (đèn, máy)
+놓다 | đặt, để
+들다 | cầm, xách
+찾다 | tìm
+사용하다 | sử dụng | sử dụng
+= tu2 Đồ uống và thú vui
+녹차 | trà xanh | lục trà
+홍차 | hồng trà | hồng trà
+콜라 | nước cô-ca
+맥주 | bia | mạch tửu
+소주 | rượu soju | thiêu tửu
+음료수 | nước giải khát | ẩm liệu thuỷ
+신문 | báo giấy | tân văn
+잡지 | tạp chí | tạp chí
+소설책 | sách tiểu thuyết
+드라마 | phim truyền hình
+노래 | bài hát
+춤 | điệu nhảy
+만화 | truyện tranh | mạn hoạ
+커피숍 | quán cà phê
+헬스장 | phòng tập gym
+= ht2 Min-su hỏi Lan về buổi tối
+민수: 란 씨, 저녁에 뭐 해요? | Lan ơi, buổi tối chị làm gì?
+란: 집에서 드라마를 봐요. 민수 씨는요? | Tôi xem phim truyền hình ở nhà. Còn anh?
+민수: 저는 공원에서 산책해요. | Tôi đi dạo ở công viên.
+란: 매일 산책해요? | Ngày nào anh cũng đi dạo à?
+민수: 네, 매일 산책해요. 그리고 집에서 신문을 읽어요. | Vâng, ngày nào cũng đi. Rồi tôi đọc báo ở nhà.
+란: 저는 녹차를 마셔요. 그리고 일찍 자요. | Tôi uống trà xanh. Rồi ngủ sớm.
+= doc2 어머니의 하루 (Một ngày của mẹ)
+어머니는 학교에서 한국어를 가르쳐요. | Mẹ tôi dạy tiếng Hàn ở trường.
+아침에 빵을 먹어요. 그리고 신문을 읽어요. | Buổi sáng mẹ ăn bánh mì. Rồi đọc báo.
+학교에서 학생들을 만나요. | Ở trường mẹ gặp học sinh.
+저녁에 집에서 음식을 만들어요. | Buổi tối mẹ nấu ăn ở nhà.
+우리는 같이 드라마를 봐요. 그리고 웃어요. | Chúng tôi cùng xem phim. Và cười.
+어머니는 책을 읽어요. 그리고 자요. | Mẹ đọc sách. Rồi ngủ.
+? Mẹ làm nghề gì? | 선생님 | 의사 | 요리사
+? Buổi sáng mẹ đọc gì? | 신문 | 잡지 | 만화
+? Buổi tối cả nhà cùng làm gì? | 드라마를 봐요 | 산책해요 | 노래를 들어요
 `);
