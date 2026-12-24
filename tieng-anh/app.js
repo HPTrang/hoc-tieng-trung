@@ -32,7 +32,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const dayKey = (off = 0) => { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dueAt = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + n); return d.getTime(); };
 const act = () => { S.days[dayKey()] = (S.days[dayKey()] || 0) + 1; save(); };
-const IE_ST = { g: ['Bài học', 'Hiểu bài chưa'], t: ['Đề và cách nói', 'Tự viết', 'Bài mẫu'], u: ['Từ vựng', 'Luyện từ', 'Reading', 'Listening', 'Speaking', 'Writing'], m: ['Đề tính giờ'] };
+const IE_ST = { g: ['Bài học', 'Hiểu bài chưa'], t: ['Đề và cách nói', 'Tự viết', 'Bài mẫu'], u: ['Từ vựng', 'Luyện từ', 'Reading', 'Listening', 'Speaking', 'Writing'], m: ['Đề tính giờ'], q: ['Xem và học', 'Luyện'], w: ['Chọn đề và viết'], s: ['Luyện nói theo thẻ'], f: ['Listening', 'Reading', 'Writing Task 1', 'Writing Task 2', 'Speaking'] };
 const steps = (l) => l.ie ? IE_ST[l.ie] : l.pron ? ['Lý thuyết', 'Luyện tai'] : l.review ? ['Kiểm tra'] : l.lv ? ['Từ vựng', 'Hội thoại', 'Câu mẫu', 'Ngữ pháp', 'Phản xạ', 'Viết câu', 'Kiểm tra'] : ['Cụm từ', 'Hội thoại', 'Nói tự nhiên', 'Bài tập', 'Đóng vai'];
 const doneN = (l) => steps(l).filter((_, i) => (S.done[l.id] || {})[i]).length;
 const isDone = (l) => doneN(l) === steps(l).length;
@@ -157,7 +157,7 @@ const V = {
   home() {
     const n = nextLesson(), d = due().length, k = streak();
     show('home', `<div><h1>Lộ trình</h1><p class="mute">${S.opt.lv === 'i' ? 'Mục tiêu IELTS 8.0' : 'Từ căn bản đến nói như người bản xứ'}${k ? ` · Chuỗi ${k} ngày` : ''}</p></div>
-    ${S.opt.lv === 'i' ? planCard() : ''}<div class="card next">${n ? `<h2>${n.t}</h2><p>${n.d}</p><button class="btn" data-les="${n.id}" data-step="${nextStep(n)}">${doneN(n) ? 'Học tiếp' : 'Bắt đầu'}: ${steps(n)[nextStep(n)]}</button>` : `<h2>Bạn đã học hết lộ trình</h2><p>Giữ phản xạ bằng cách ôn tập và luyện nói mỗi ngày.</p><button class="btn" data-go="speak">Luyện nói</button>`}</div>
+    ${S.opt.lv === 'i' ? weekCard() : `<div class="card next">${n ? `<h2>${n.t}</h2><p>${n.d}</p><button class="btn" data-les="${n.id}" data-step="${nextStep(n)}">${doneN(n) ? 'Học tiếp' : 'Bắt đầu'}: ${steps(n)[nextStep(n)]}</button>` : `<h2>Bạn đã học hết lộ trình</h2><p>Giữ phản xạ bằng cách ôn tập và luyện nói mỗi ngày.</p><button class="btn" data-go="speak">Luyện nói</button>`}</div>`}
     ${d ? `<div class="card"><h2>${d} từ cần ôn hôm nay</h2><div class="row"><button class="btn pri" data-go="review">Ôn ngay</button></div></div>` : ''}
     <div class="tabs" role="group" aria-label="Cấp học">${LEVELS.map((v) => { const L = v.st.flatMap((s) => s.L), k = L.filter(isDone).length; return `<button class="btn lv" data-lv="${v.id}" aria-pressed="${v.id === S.opt.lv}">${v.n}<small>${k}/${L.length}</small></button>`; }).join('')}</div>
     ${LEVELS.find((v) => v.id === S.opt.lv).st.map((s) => `<div class="stage"><b>${s.n}</b><h2>${s.t}</h2><p class="mute">${s.d}</p></div><div class="list">${s.L.map((l, i) => `<button class="les ${l.review || l.ie === 'm' ? 'rv' : ''}" data-les="${l.id}" data-step="${isDone(l) ? 0 : nextStep(l)}"><span class="g"><b>${l.lv && !l.review ? `Bài ${l.id.split('-')[1]} · ` : ''}${l.t}</b><span class="mute">${l.d}</span></span><span class="st ${isDone(l) ? 'ok' : ''}">${isDone(l) ? '✓ Xong' : l.review || l.ie === 'm' ? 'Chưa đạt' : doneN(l) + '/' + steps(l).length}</span></button>`).join('')}</div>`).join('')}`);
